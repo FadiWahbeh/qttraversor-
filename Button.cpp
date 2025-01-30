@@ -1,9 +1,8 @@
 #include "Button.h"
 
-Button::Button(const QString &text, QGraphicsItem *parent)
-    : QGraphicsRectItem(parent), backgroundColor(Qt::blue), hoverColor(Qt::darkBlue), textColor(Qt::white) {
-    setRect(0, 0, 100, 50);
-
+Button::Button(const QString &text, qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
+    : QGraphicsRectItem(0, 0, width, height, parent), backgroundColor(Qt::blue), hoverColor(Qt::darkBlue), textColor(Qt::white) {
+    setPos(x, y);
     textItem = new QGraphicsTextItem(text, this);
     QFont font("Arial", 14);
     textItem->setFont(font);

@@ -4,6 +4,10 @@
 
 #include "widget.h"
 
+#include <QObject>
+
+#include <QPropertyAnimation>
+
 SettingsMenu::SettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
     setup();
 }
@@ -28,8 +32,7 @@ void SettingsMenu::setup() {
     nameInput = new TextInput(250, 170, 200, 30);
     addToGroup(nameInput);
 
-    backButton = new Button("Retour");
-    backButton->setPos(200, 280);
+    backButton = new Button("Retour", 200, 280, 100, 50);
     addToGroup(backButton);
 
     QObject::connect(backButton, &Button::clicked, [this]() {
@@ -42,7 +45,7 @@ void SettingsMenu::setup() {
         qDebug() << "Volume réglé à :" << value;
     });
 
-    /*QObject::connect(nameInput, &TextInput::textChanged, [](const QString &text) {
+    QObject::connect(nameInput, &TextInput::textChanged, [](const QString &text) {
         qDebug() << "Pseudo changé :" << text;
-    });*/
+    });
 }

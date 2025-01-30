@@ -15,7 +15,7 @@ class Button : public QObject, public QGraphicsRectItem
     Q_OBJECT
 
 public:
-    explicit Button(const QString &text, QGraphicsItem *parent = nullptr);
+    explicit Button(const QString &text, qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
 
     void setText(const QString &text);
     void setColors(const QColor &bgColor, const QColor &hoverColor, const QColor &textColor);

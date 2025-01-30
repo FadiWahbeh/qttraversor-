@@ -4,8 +4,11 @@
 #include <QGraphicsRectItem>
 #include <QBrush>
 #include <QPixmap>
+#include <QObject>
 
-class Panel : public QGraphicsRectItem {
+class Panel : public QObject, public QGraphicsRectItem {
+    Q_OBJECT
+
 public:
     Panel(qreal x, qreal y, qreal width, qreal height, const QColor &color = Qt::gray, QGraphicsItem *parent = nullptr);
 

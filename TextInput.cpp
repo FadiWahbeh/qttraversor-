@@ -21,20 +21,23 @@ TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem 
 void TextInput::keyPressEvent(QKeyEvent *event) {
     if (!isActive) return;
 
+    QString text = textItem->toPlainText();
+
     if (event->key() == Qt::Key_Backspace) {
-        QString text = textItem->toPlainText();
         text.chop(1);
-        textItem->setPlainText(text);
     } else if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
         isActive = false;
         clearFocus();
     } else {
-        textItem->setPlainText(textItem->toPlainText() + event->text());
+        text += event->text();
     }
+
+    textItem->setPlainText(text);
+    emit textChanged(text);
 }
 
 void TextInput::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    qDebug() << getText();
+    qDebug() << "Texte actuel:" << getText();
     isActive = true;
     setFocus();
     QGraphicsRectItem::mousePressEvent(event);
@@ -46,4 +49,5 @@ QString TextInput::getText() const {
 
 void TextInput::setText(const QString &text) {
     textItem->setPlainText(text);
+    emit textChanged(text);
 }
