@@ -1,0 +1,88 @@
+#include "widget.h"
+#include "ui_widget.h"
+
+Widget::SceneData Widget::sceneData;
+
+Widget::Widget(QWidget *parent)
+    : QWidget(parent)
+    , ui(new Ui::Widget)
+    //, pos_x(0)
+    //, pos_z(0)
+{
+    ui->setupUi(this);
+
+    sceneData.scene = new QGraphicsScene(this);
+    sceneData.scene->setSceneRect(0, 0, 500, 500);
+
+    /*QPixmap tex("/textures/texture.png");
+
+    rect = scene->addRect(0, 0, 100, 100);
+    QBrush brush(tex);
+    brush.setTransform(QTransform().scale(rect->rect().width() / tex.width(),
+                                          rect->rect().height() / tex.height()));
+    rect->setBrush(brush);
+    rect->setPen(QPen(Qt::black, 2));
+    rect->setPos(pos_x, pos_z);
+
+    gridGroup = new QGraphicsItemGroup();
+    scene->addItem(gridGroup);
+
+    loadTextures();
+
+    grid = {
+        {CellType::Grass, CellType::Grass, CellType::Water, CellType::Water, CellType::Water, CellType::Water},
+        {CellType::Wall, CellType::Empty, CellType::Grass, CellType::Water, CellType::Water, CellType::Water},
+        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water},
+        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water},
+        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water},
+        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water}
+    };
+
+    updateGrid(grid);
+
+    */
+
+    /////////////////////////////////////////////////////
+
+    sceneData.menuManager = new MenuManager(sceneData.scene);
+
+    sceneData.menuManager->addMenu("MainMenu", new MainMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.menuManager->addMenu("Settings", new SettingsMenu(sceneData.scene, sceneData.menuManager));
+
+    sceneData.menuManager->switchMenu("MainMenu");
+
+    /*button = new Button("Click Me");
+    button->setPos(100, 125);
+    button->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+
+    QObject::connect(button, &Button::clicked, []() {
+        qDebug() << "Bouton cliqué !";
+
+        sceneData.menuManager->switchMenu("MainMenu");
+    });
+
+    sceneData.scene->addItem(button);*/
+
+    /////////////////////////////////////////////////////
+
+    sceneData.view = new QGraphicsView(sceneData.scene, this);
+    sceneData.view->resize(this->size());
+    sceneData.view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    sceneData.view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    sceneData.view->show();
+
+    //timer = new QTimer(this);
+    //connect(timer, &QTimer::timeout, this, &Widget::updateTrianglePosition);
+    //timer->start(100);
+}
+
+Widget::~Widget()
+{
+    delete ui;
+}
+
+/*void Widget::updateTrianglePosition()
+{
+
+}*/
