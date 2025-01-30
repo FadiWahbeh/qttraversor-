@@ -13,7 +13,11 @@ SOURCES += \
     MainMenu.cpp \
     Menu.cpp \
     MenuManager.cpp \
+    Panel.cpp \
     SettingsMenu.cpp \
+    Slider.cpp \
+    Text.cpp \
+    TextInput.cpp \
     main.cpp \
     widget.cpp
 
@@ -22,7 +26,11 @@ HEADERS += \
     MainMenu.h \
     Menu.h \
     MenuManager.h \
+    Panel.h \
     SettingsMenu.h \
+    Slider.h \
+    Text.h \
+    TextInput.h \
     widget.h
 
 FORMS += \

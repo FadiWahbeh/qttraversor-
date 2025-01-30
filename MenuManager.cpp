@@ -15,7 +15,6 @@ void MenuManager::addMenu(const QString &name, Menu *menu) {
 void MenuManager::switchMenu(const QString &name) {
     if (menus.contains(name)) {
         if (currentMenu) {
-            currentMenu->clear();
             scene->removeItem(currentMenu);
         }
 

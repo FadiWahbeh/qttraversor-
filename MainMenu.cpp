@@ -15,6 +15,14 @@ MainMenu::~MainMenu() {
 }
 
 void MainMenu::setup() {
+    panel = new Panel(50, 50, 200, 100, Qt::blue);
+    panel->setColor(Qt::red);
+    panel->setTexture(":/textures/water.png");
+    addToGroup(panel);
+
+    title = new Text("Bienvenue", 100, 50, 24);
+    addToGroup(title);
+
     playButton = new Button("Jouer");
     playButton->setPos(200, 150);
     playButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
@@ -29,6 +37,16 @@ void MainMenu::setup() {
     exitButton->setPos(200, 350);
     exitButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     addToGroup(exitButton);
+
+    inputField = new TextInput(450, 250, 200, 50);
+    addToGroup(inputField);
+
+    slider = new Slider(450, 200, 200, 20);
+    addToGroup(slider);
+
+    QObject::connect(slider, &Slider::valueChanged, [](qreal value) {
+        qDebug() << "Valeur du slider :" << value;
+    });
 
     // Connexions des boutons
     QObject::connect(playButton, &Button::clicked, []() {

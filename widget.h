@@ -59,14 +59,14 @@ public:
 
     void updateGrid(const QVector<QVector<CellType>> &grid) {
         for (QGraphicsItem *item : gridGroup->childItems()) {
-            scene->removeItem(item);
+            sceneData.scene->removeItem(item);
             delete item;
         }
 
         int rows = grid.size();
         int cols = grid[0].size();
-        qreal cellWidth = scene->width() / cols;
-        qreal cellHeight = scene->height() / rows;
+        qreal cellWidth = sceneData.scene->width() / cols;
+        qreal cellHeight = sceneData.scene->height() / rows;
 
         for (int row = 0; row < rows; ++row) {
             for (int col = 0; col < cols; ++col) {
@@ -138,7 +138,7 @@ private:
     //double pos_x;
     //double pos_z;
 
-    Button* button;
+    //Button* button;
 
     //QVector<QVector<CellType>> grid;
 

@@ -3,6 +3,12 @@
 
 #include "Menu.h"
 
+#include "Button.h"
+#include "TextInput.h"
+#include "Slider.h"
+#include "Text.h"
+#include "Panel.h"
+
 class MenuManager;
 
 class MainMenu : public Menu {
@@ -17,6 +23,14 @@ private:
     Button *playButton;
     Button *settingsButton;
     Button *exitButton;
+
+    TextInput *inputField;
+
+    Slider *slider;
+
+    Text *title;
+
+    Panel *panel;
 };
 
 #endif // MAINMENU_H

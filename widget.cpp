@@ -16,7 +16,7 @@ Widget::Widget(QWidget *parent)
 
     /*QPixmap tex("/textures/texture.png");
 
-    rect = scene->addRect(0, 0, 100, 100);
+    rect = sceneData.scene->addRect(0, 0, 100, 100);
     QBrush brush(tex);
     brush.setTransform(QTransform().scale(rect->rect().width() / tex.width(),
                                           rect->rect().height() / tex.height()));
@@ -25,7 +25,7 @@ Widget::Widget(QWidget *parent)
     rect->setPos(pos_x, pos_z);
 
     gridGroup = new QGraphicsItemGroup();
-    scene->addItem(gridGroup);
+    sceneData.scene->addItem(gridGroup);
 
     loadTextures();
 
@@ -38,9 +38,7 @@ Widget::Widget(QWidget *parent)
         {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water}
     };
 
-    updateGrid(grid);
-
-    */
+    updateGrid(grid);*/
 
     /////////////////////////////////////////////////////
 

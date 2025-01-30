@@ -3,7 +3,6 @@
 
 #include <QGraphicsItemGroup>
 #include <QGraphicsScene>
-#include "Button.h"
 
 class MenuManager;
 
