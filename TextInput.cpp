@@ -1,21 +1,31 @@
 #include "TextInput.h"
 
-#include <QBrush>
 #include <QPen>
 #include <QFont>
+
+#include <QPainter>
 #include <QGraphicsSceneMouseEvent>
 
 TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
-    : QGraphicsRectItem(x, y, width, height, parent), isActive(false) {
+    : QGraphicsRectItem(x, y, width, height, parent), isActive(false), brush(Qt::white) {
     setFlag(QGraphicsItem::ItemIsFocusable);
 
-    setBrush(QBrush(Qt::white));
+    setBrush(brush);
     setPen(QPen(Qt::black, 2));
 
     textItem = new QGraphicsTextItem(this);
     textItem->setDefaultTextColor(Qt::black);
     textItem->setFont(QFont("Arial", 14));
     textItem->setPos(rect().x() + 5, rect().y() + 5);
+}
+
+void TextInput::updateTextPosition() {
+    QFontMetricsF metrics(textItem->font());
+
+    qreal textHeight = metrics.height();
+    qreal yOffset = (rect().height() - textHeight) / 2;
+
+    textItem->setPos(rect().x() + 5, rect().y() + yOffset);
 }
 
 void TextInput::keyPressEvent(QKeyEvent *event) {
@@ -33,7 +43,26 @@ void TextInput::keyPressEvent(QKeyEvent *event) {
     }
 
     textItem->setPlainText(text);
+    updateTextPosition();
     emit textChanged(text);
+}
+
+void TextInput::setCornerRadius(qreal radius) {
+    cornerRadius = radius;
+    update();
+}
+
+void TextInput::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
+    Q_UNUSED(option);
+    Q_UNUSED(widget);
+
+    QPainterPath path;
+    path.addRoundedRect(rect(), cornerRadius, cornerRadius);
+
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setBrush(brush);
+    painter->setPen(QPen(Qt::black, 2));
+    painter->drawPath(path);
 }
 
 void TextInput::mousePressEvent(QGraphicsSceneMouseEvent *event) {
@@ -49,5 +78,6 @@ QString TextInput::getText() const {
 
 void TextInput::setText(const QString &text) {
     textItem->setPlainText(text);
+    updateTextPosition();
     emit textChanged(text);
 }

@@ -19,6 +19,9 @@ public:
 
     void setText(const QString &text);
     void setColors(const QColor &bgColor, const QColor &hoverColor, const QColor &textColor);
+    void setTexture(const QString &texturePath);
+
+    void setCornerRadius(qreal radius);
 
 signals:
     void clicked();
@@ -29,11 +32,18 @@ protected:
     void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override;
     void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override;
 
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+
 private:
     QGraphicsTextItem *textItem;
+
     QColor backgroundColor;
     QColor hoverColor;
     QColor textColor;
+
+    QBrush brush;
+
+    qreal cornerRadius;
 };
 
 #endif // BUTTON_H

@@ -5,6 +5,7 @@
 #include <QGraphicsTextItem>
 #include <QKeyEvent>
 #include <QObject>
+#include <QBrush>
 
 class TextInput : public QObject, public QGraphicsRectItem
 {
@@ -19,12 +20,24 @@ public:
     QString getText() const;
     void setText(const QString &text);
 
+    void setCornerRadius(qreal radius);
+
 signals:
     void textChanged(const QString &text);
+
+protected:
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+
+private:
+    void updateTextPosition();
 
 private:
     QGraphicsTextItem *textItem;
     bool isActive;
+
+    QBrush brush;
+
+    qreal cornerRadius;
 };
 
 #endif // TEXTINPUT_H

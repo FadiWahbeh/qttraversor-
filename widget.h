@@ -16,7 +16,6 @@
 #include <QMap>
 
 #include "MenuManager.h"
-#include "Button.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

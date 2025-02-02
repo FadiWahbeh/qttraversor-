@@ -1,37 +1,63 @@
 #include "Slider.h"
+
 #include <QGraphicsSceneMouseEvent>
-#include <QBrush>
 #include <QPen>
+#include <QPainter>
 
 Slider::Slider(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
-    : QGraphicsRectItem(x, y, width, height, parent), value(0.5) {
-
-    setBrush(QBrush(Qt::gray));
-    setPen(QPen(Qt::NoPen));
-
+    : QGraphicsRectItem(x, y, width, height, parent),
+    handleX(x + width / 2),
+    cornerRadius(5),
+    value(0.5)
+{
+    setRect(x, y, width, height);
     minX = x;
-    maxX = x + width;
-
-    handle = new QGraphicsRectItem(0, 0, height, height, this);
-    handle->setBrush(QBrush(Qt::blue));
-    handle->setPos(x + width / 2 - height / 2, y);
+    maxX = x + width - height;
 }
 
-void Slider::setValue(qreal newValue) {
-    value = qBound(0.0, newValue, 1.0);
-    qreal newX = minX + value * (maxX - minX);
-    handle->setX(newX - handle->rect().width() / 2);
-    emit valueChanged(value);
+void Slider::setCornerRadius(qreal radius) {
+    cornerRadius = radius;
+    update();
+}
+
+qreal Slider::getValue() const {
+    return value;
 }
 
 void Slider::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    if (handle->contains(event->pos())) {
-        handle->setBrush(QBrush(Qt::darkBlue));
-    }
+    qreal handleSize = rect().height();
+    handleX = qBound(minX, event->pos().x() - handleSize / 2, maxX);
+    value = (handleX - minX) / (maxX - minX);
+    emit valueChanged(value);
+    update();
 }
 
 void Slider::mouseMoveEvent(QGraphicsSceneMouseEvent *event) {
-    qreal newX = event->scenePos().x();
-    newX = qBound(minX, newX, maxX);
-    setValue((newX - minX) / (maxX - minX));
+    qreal handleSize = rect().height();
+    handleX = qBound(minX, event->pos().x() - handleSize / 2, maxX);
+    value = (handleX - minX) / (maxX - minX);
+    emit valueChanged(value);
+    update();
+}
+
+void Slider::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
+    Q_UNUSED(option);
+    Q_UNUSED(widget);
+
+    painter->setRenderHint(QPainter::Antialiasing);
+
+    QPainterPath barPath;
+    barPath.addRoundedRect(rect(), cornerRadius, cornerRadius);
+    painter->setBrush(Qt::gray);
+    painter->setPen(Qt::NoPen);
+    painter->drawPath(barPath);
+
+    qreal handleSize = rect().height();
+    QRectF handleRect(handleX, rect().y(), handleSize, handleSize);
+
+    QPainterPath handlePath;
+    handlePath.addRoundedRect(handleRect, cornerRadius, cornerRadius);
+    painter->setBrush(Qt::white);
+    painter->setPen(QPen(Qt::black, 1));
+    painter->drawPath(handlePath);
 }

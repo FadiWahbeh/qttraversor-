@@ -15,8 +15,15 @@ public:
     void setColor(const QColor &color);
     void setTexture(const QString &texturePath);
 
+    void setCornerRadius(qreal radius);
+
+protected:
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+
 private:
     QBrush brush;
+
+    qreal cornerRadius;
 };
 
 #endif // PANEL_H

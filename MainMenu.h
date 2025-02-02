@@ -8,6 +8,7 @@
 #include "Slider.h"
 #include "Text.h"
 #include "Panel.h"
+#include "DropdownMenu.h"
 
 class MenuManager;
 
