@@ -50,11 +50,25 @@ void MainMenu::setup() {
     slider->setCornerRadius(10);
     addToGroup(slider);
 
+    checkbox = new Checkbox(40, 40, 10, 250);
+    addToGroup(checkbox);
+
+    QStringList options = {"Option 1", "Option 2", "Option 3"};
+    dropdown = new DropdownMenu(10, 300, 200, 40, options);
+    addToGroup(dropdown);
+
+    QObject::connect(dropdown, &DropdownMenu::optionSelected, [](const QString &option) {
+        qDebug() << "Option sélectionnée:" << option;
+    });
+
+    QObject::connect(checkbox, &Checkbox::toggled, [](bool checked) {
+        qDebug() << "Checkbox toggled:" << (checked ? "Checked" : "Unchecked");
+    });
+
     QObject::connect(slider, &Slider::valueChanged, [](qreal value) {
         qDebug() << "Valeur du slider :" << value;
     });
 
-    // Connexions des boutons
     QObject::connect(playButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu";
     });

@@ -10,6 +10,7 @@ CONFIG += c++17
 
 SOURCES += \
     Button.cpp \
+    Checkbox.cpp \
     DropdownMenu.cpp \
     MainMenu.cpp \
     Menu.cpp \
@@ -24,6 +25,7 @@ SOURCES += \
 
 HEADERS += \
     Button.h \
+    Checkbox.h \
     DropdownMenu.h \
     MainMenu.h \
     Menu.h \

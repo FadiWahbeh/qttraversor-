@@ -13,7 +13,7 @@ public:
 
     void setCornerRadius(qreal radius);
 
-    qreal getValue() const; // Renvoie la valeur normalisée entre 0 et 1
+    qreal getValue() const;
 
 signals:
     void valueChanged(qreal newValue);
@@ -24,12 +24,12 @@ protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
-    qreal handleX;       // Position du curseur
-    qreal cornerRadius;  // Rayon des coins
-    qreal minX, maxX;    // Limites de déplacement du curseur
-    qreal value;         // Valeur entre 0 et 1
+    qreal handleX;
+    qreal cornerRadius;
+    qreal minX, maxX;
+    qreal value;
 
-    void updateHandlePosition(); // Mise à jour de la position du curseur
+    void updateHandlePosition();
 };
 
 #endif // SLIDER_H
