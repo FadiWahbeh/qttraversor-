@@ -47,10 +47,3 @@ private:
 };
 
 #endif // BUTTON_H
-
-/*
-            QPixmap tex(path);
-            QBrush brush(tex);
-            brush.setTransform(QTransform().scale(button_rect->rect().width() / tex.width(), button_rect->rect().height() / tex.height()));
-            button_rect->setBrush(brush);
-*/

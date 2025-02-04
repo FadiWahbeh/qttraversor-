@@ -9,6 +9,7 @@
 #include "Text.h"
 #include "Panel.h"
 #include "DropdownMenu.h"
+#include "Checkbox.h"
 
 class MenuManager;
 
@@ -32,6 +33,10 @@ private:
     Text *title;
 
     Panel *panel;
+
+    Checkbox *checkbox;
+
+    DropdownMenu *dropdown;
 };
 
 #endif // MAINMENU_H

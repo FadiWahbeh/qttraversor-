@@ -1,37 +1,33 @@
-/*#ifndef DROPDOWNMENU_H
+#ifndef DROPDOWNMENU_H
 #define DROPDOWNMENU_H
 
-#include <QGraphicsRectItem>
-#include <QGraphicsTextItem>
-#include <QGraphicsSceneMouseEvent>
-#include <QList>
+#include <QGraphicsItem>
 #include <QObject>
+#include <QPainter>
 
-class DropdownMenu : public QObject, public QGraphicsRectItem {
+class DropdownMenu : public QObject, public QGraphicsItem {
     Q_OBJECT
 
 public:
-    explicit DropdownMenu(QGraphicsItem *parent = nullptr);
-    ~DropdownMenu();
+    DropdownMenu(qreal x, qreal y, qreal width, qreal height, const QStringList &options, QGraphicsItem *parent = nullptr);
 
-    void addItem(const QString &text);  // Ajouter un élément au menu
-    void toggleMenu();  // Ouvrir/fermer le menu
-    bool isOpen() const { return open; }
+    QRectF boundingRect() const override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
-    void updateMenuItems();
+    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 
 signals:
-    void itemSelected(const QString &item);  // Signal émis lorsque l'utilisateur sélectionne un élément
-
-protected:
-    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;  // Gérer les clics
-    void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override;  // Gérer les clics sur les options
+    void optionSelected(const QString &option);
 
 private:
-    QList<QGraphicsRectItem*> optionItems;  // Liste des rectangles des options
-    QList<QGraphicsTextItem*> optionTextItems;  // Liste des textes des options
-    QList<QString> items;  // Liste des textes des options
-    bool open;  // État du menu (ouvert ou fermé)
+    void toggleMenu();
+    int getOptionIndexAt(const QPointF &pos) const;
+
+    QRectF buttonRect;
+    QVector<QRectF> optionRects;
+    QStringList options;
+    bool menuOpen;
+    QString selectedOption;
 };
 
-#endif // DROPDOWNMENU_H*/
+#endif // DROPDOWNMENU_H
