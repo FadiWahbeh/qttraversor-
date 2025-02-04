@@ -7,6 +7,8 @@
 #include "Menu.h"
 #include "MainMenu.h"
 #include "SettingsMenu.h"
+#include "SoundSettingsMenu.h"
+#include "DisplaySettingsMenu.h"
 
 class MenuManager {
 public:

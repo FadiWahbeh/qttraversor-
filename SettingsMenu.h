@@ -24,6 +24,26 @@ private:
     Text *nameLabel;
     TextInput *nameInput;
     Button *backButton;
+
+    Button *soundButton;
+    Button *displayButton;
+    Button *languageButton;
+    Button *controlButton;
+
+
+
+    Button *fullScreenButton;
+    Button *boarderScreenButton;
+    Button *colorButton;
+
+    Button *upButton;
+    Button *downButton;
+    Button *leftButton;
+    Button *rightButton;
+
+    Button *voiceButton;
+    Button *subtitleButton;
+
 };
 
 #endif // SETTINGSMENU_H

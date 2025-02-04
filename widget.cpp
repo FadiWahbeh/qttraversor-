@@ -46,6 +46,9 @@ Widget::Widget(QWidget *parent)
 
     sceneData.menuManager->addMenu("MainMenu", new MainMenu(sceneData.scene, sceneData.menuManager));
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.menuManager->addMenu("DisplaySettingsMenu", new DisplaySettingsMenu(sceneData.scene, sceneData.menuManager));
+
 
     sceneData.menuManager->switchMenu("MainMenu");
 
