@@ -16,3 +16,4 @@ void Text::setFontSize(int fontSize) {
     font.setPointSize(fontSize);
     setFont(font);
 }
+

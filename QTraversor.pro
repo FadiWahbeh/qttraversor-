@@ -10,6 +10,7 @@ CONFIG += c++17
 
 SOURCES += \
     Button.cpp \
+    DisplaySettingsMenu.cpp \
     DropdownMenu.cpp \
     MainMenu.cpp \
     Menu.cpp \
@@ -17,6 +18,7 @@ SOURCES += \
     Panel.cpp \
     SettingsMenu.cpp \
     Slider.cpp \
+    SoundSettingsMenu.cpp \
     Text.cpp \
     TextInput.cpp \
     main.cpp \
@@ -24,6 +26,7 @@ SOURCES += \
 
 HEADERS += \
     Button.h \
+    DisplaySettingsMenu.h \
     DropdownMenu.h \
     MainMenu.h \
     Menu.h \
@@ -31,6 +34,7 @@ HEADERS += \
     Panel.h \
     SettingsMenu.h \
     Slider.h \
+    SoundSettingsMenu.h \
     Text.h \
     TextInput.h \
     widget.h
