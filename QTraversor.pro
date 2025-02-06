@@ -9,36 +9,36 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    Button.cpp \
-    DisplaySettingsMenu.cpp \
-    Checkbox.cpp \
-    DropdownMenu.cpp \
-    MainMenu.cpp \
-    Menu.cpp \
-    MenuManager.cpp \
-    Panel.cpp \
-    SettingsMenu.cpp \
-    Slider.cpp \
-    SoundSettingsMenu.cpp \
-    Text.cpp \
-    TextInput.cpp \
+    Engine/Widgets/Button.cpp \
+    Game/Menus/DisplaySettingsMenu.cpp \
+    Engine/Widgets/Checkbox.cpp \
+    Engine/Widgets/DropdownMenu.cpp \
+    Game/Menus/MainMenu.cpp \
+    Engine/Menus/Menu.cpp \
+    Engine/Menus/MenuManager.cpp \
+    Engine/Widgets/Panel.cpp \
+    Game/Menus/SettingsMenu.cpp \
+    Engine/Widgets/Slider.cpp \
+    Game/Menus/SoundSettingsMenu.cpp \
+    Engine/Widgets/Text.cpp \
+    Engine/Widgets/TextInput.cpp \
     main.cpp \
     widget.cpp
 
 HEADERS += \
-    Button.h \
-    DisplaySettingsMenu.h \
-    Checkbox.h \
-    DropdownMenu.h \
-    MainMenu.h \
-    Menu.h \
-    MenuManager.h \
-    Panel.h \
-    SettingsMenu.h \
-    Slider.h \
-    SoundSettingsMenu.h \
-    Text.h \
-    TextInput.h \
+    Engine/Widgets/Button.h \
+    Game/Menus/DisplaySettingsMenu.h \
+    Engine/Widgets/Checkbox.h \
+    Engine/Widgets/DropdownMenu.h \
+    Game/Menus/MainMenu.h \
+    Engine/Menus/Menu.h \
+    Engine/Menus/MenuManager.h \
+    Engine/Widgets/Panel.h \
+    Game/Menus/SettingsMenu.h \
+    Engine/Widgets/Slider.h \
+    Game/Menus/SoundSettingsMenu.h \
+    Engine/Widgets/Text.h \
+    Engine/Widgets/TextInput.h \
     widget.h
 
 FORMS += \
@@ -55,5 +55,4 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 RESOURCES += \
-    resources.qrc \
     resources/resources.qrc

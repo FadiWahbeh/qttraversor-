@@ -1,6 +1,11 @@
 #include "widget.h"
 #include "ui_widget.h"
 
+#include "Game/Menus/MainMenu.h"
+#include "Game/Menus/SettingsMenu.h"
+#include "Game/Menus/SoundSettingsMenu.h"
+#include "Game/Menus/DisplaySettingsMenu.h"
+
 Widget::SceneData Widget::sceneData;
 
 Widget::Widget(QWidget *parent)
