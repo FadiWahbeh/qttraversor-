@@ -13,13 +13,45 @@ SettingsMenu::SettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Me
 }
 
 void SettingsMenu::setup() {
-    background = new Panel(100, 50, 400, 400, Qt::darkGray);
+    QColor transparentColor(0, 0, 0, 0);
+    QColor darkgrayColor(200, 200, 200, 255);
+    QColor grayColor(115, 115, 115, 255);
+
+    background = new Panel(0, 0, 300, 400, Qt::darkGray);
     background->setTexture(":/textures/water.png");
     addToGroup(background);
 
-    title = new Text("Paramètres", 200, 60, 24);
-    addToGroup(title);
+    settingButton = new Button("", 0, 0, 50, 50);
+    settingButton->setColors(transparentColor, transparentColor, nullptr);
+    settingButton->setTexture(":/textures/engrenage.png");
+    addToGroup(settingButton);
 
+
+    soundButton = new Button("Son", 60, 10, 150, 40);
+    soundButton->setColors(darkgrayColor, grayColor, Qt::white);
+    addToGroup(soundButton);
+
+    displayButton = new Button("Affichage", 60, 55, 150, 40);
+    displayButton->setColors(darkgrayColor, grayColor, Qt::white);
+    addToGroup(displayButton);
+
+    languageButton = new Button("Langue", 60, 60+40, 150, 40);
+    languageButton->setColors(darkgrayColor, grayColor, Qt::white);
+    addToGroup(languageButton);
+
+    controlButton = new Button("Control", 60, 105+40, 150, 40);
+    controlButton->setColors(darkgrayColor, grayColor, Qt::white);
+    addToGroup(controlButton);
+
+    backButton = new Button("Retour", 60, 150+40, 150, 40);
+    backButton->setColors(darkgrayColor, grayColor, Qt::white);
+    addToGroup(backButton);
+
+
+
+
+
+/*
     volumeLabel = new Text("Volume", 150, 120, 16);
     addToGroup(volumeLabel);
 
@@ -31,27 +63,7 @@ void SettingsMenu::setup() {
 
     nameInput = new TextInput(250, 170, 200, 30);
     addToGroup(nameInput);
-
-    soundButton = new Button("Son", 200, 210, 150, 40);
-    soundButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    addToGroup(soundButton);
-
-    displayButton = new Button("Affichage", 200, 250, 150, 40);
-    displayButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    addToGroup(displayButton);
-
-    languageButton = new Button("Langue", 200, 330, 150, 40);
-    languageButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    addToGroup(languageButton);
-
-    controlButton = new Button("Control", 200, 290, 150, 40);
-    controlButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    addToGroup(controlButton);
-
-    backButton = new Button("Retour", 200, 380, 150, 50);
-    addToGroup(backButton);
-
-
+*/
     QObject::connect(soundButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de son";
         Widget::sceneData.menuManager->switchMenu("SoundSettingsMenu");

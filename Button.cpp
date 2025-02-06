@@ -35,10 +35,13 @@ void Button::setColors(const QColor &bgColor, const QColor &hoverColor, const QC
 }
 
 void Button::setTexture(const QString &texturePath) {
-    QPixmap texture(texturePath);
-    if (!texture.isNull()) {
-        brush.setTexture(texture);
-        setBrush(brush);
+    QPixmap pixmap(texturePath);
+    if (!pixmap.isNull()) {
+        pixmap = pixmap.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        QGraphicsPixmapItem *pixmapItem = new QGraphicsPixmapItem(pixmap, this);
+        pixmapItem->setPos(this->rect().x(), this->rect().y());
+    } else {
+        qDebug() << "Erreur: Impossible de charger l'image" << texturePath;
     }
 }
 

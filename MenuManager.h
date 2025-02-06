@@ -17,7 +17,6 @@ public:
 
     void addMenu(const QString &name, Menu *menu);
     void switchMenu(const QString &name);
-
 private:
     QGraphicsScene *scene;
     QMap<QString, Menu*> menus;

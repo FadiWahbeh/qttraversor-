@@ -22,9 +22,12 @@ public:
     void setup() override;
 
 private:
-    Button *playButton;
     Button *settingsButton;
+
+    Button *playButton;
+    Button *aboutButton;
     Button *exitButton;
+
 
     TextInput *inputField;
 
