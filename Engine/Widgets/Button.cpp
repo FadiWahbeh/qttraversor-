@@ -39,8 +39,10 @@ void Button::setTexture(const QString &texturePath) {
     QPixmap pixmap(texturePath);
     if (!pixmap.isNull()) {
         pixmap = pixmap.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-        QGraphicsPixmapItem *pixmapItem = new QGraphicsPixmapItem(pixmap, this);
-        pixmapItem->setPos(this->rect().x(), this->rect().y());
+        //QGraphicsPixmapItem *pixmapItem = new QGraphicsPixmapItem(pixmap, this);
+        //pixmapItem->setPos(this->rect().x(), this->rect().y());
+
+        brush.setTexture(pixmap);
     } else {
         qDebug() << "Erreur: Impossible de charger l'image" << texturePath;
     }
