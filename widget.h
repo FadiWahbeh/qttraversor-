@@ -33,11 +33,14 @@ public:
         QGraphicsScene *scene;
         QGraphicsView *view;
         MenuManager *menuManager;
+
+        unsigned int width;
+        unsigned int height;
     };
     static SceneData sceneData;
 
 public:
-    Widget(QWidget *parent = nullptr);
+    Widget(unsigned int width, unsigned int height, QWidget *parent = nullptr);
     ~Widget();
 
     /*enum class CellType {

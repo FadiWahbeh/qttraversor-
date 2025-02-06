@@ -1,6 +1,8 @@
 #include "widget.h"
 #include "ui_widget.h"
 
+#include <iostream>
+
 #include "Game/Menus/MainMenu.h"
 #include "Game/Menus/SettingsMenu.h"
 #include "Game/Menus/SoundSettingsMenu.h"
@@ -8,7 +10,7 @@
 
 Widget::SceneData Widget::sceneData;
 
-Widget::Widget(QWidget *parent)
+Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Widget)
     //, pos_x(0)
@@ -16,8 +18,13 @@ Widget::Widget(QWidget *parent)
 {
     ui->setupUi(this);
 
+    sceneData.width = width;
+    sceneData.height = height;
+
+    setFixedSize(sceneData.width, sceneData.height);
+
     sceneData.scene = new QGraphicsScene(this);
-    sceneData.scene->setSceneRect(0, 0, 500, 500);
+    sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);
 
     /*QPixmap tex("/textures/texture.png");
 

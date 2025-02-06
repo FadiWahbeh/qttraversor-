@@ -17,7 +17,9 @@ int main(int argc, char *argv[])
             break;
         }
     }
-    Widget w;
+
+    Widget w(720, 480);
     w.show();
+
     return a.exec();
 }
