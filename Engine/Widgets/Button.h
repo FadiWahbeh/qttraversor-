@@ -19,7 +19,7 @@ public:
 
     void setText(const QString &text);
     void setColors(const QColor &bgColor, const QColor &hoverColor, const QColor &textColor);
-    void setTexture(const QString &texturePath);
+    void setTexture(const QString &bgTexturePath, const QString &hoverTexturePath, const QString &pressedTexturePath);
 
     void setCornerRadius(qreal radius);
 
@@ -44,6 +44,10 @@ private:
     QBrush brush;
 
     qreal cornerRadius;
+
+    QPixmap* bgTexture;
+    QPixmap* hoverTexture;
+    QPixmap* pressedTexture;
 };
 
 #endif // BUTTON_H

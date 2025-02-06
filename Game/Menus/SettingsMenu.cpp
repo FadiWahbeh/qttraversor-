@@ -21,27 +21,32 @@ void SettingsMenu::setup() {
 
     settingButton = new Button("", 0, 0, 50, 50);
     settingButton->setColors(transparentColor, transparentColor, Qt::white);
-    settingButton->setTexture(":/textures/engrenage.png");
+    settingButton->setTexture(":/textures/engrenage.png", "", "");
     addToGroup(settingButton);
 
     soundButton = new Button("Son", 60, 10, 150, 40);
     soundButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    soundButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
     addToGroup(soundButton);
 
     displayButton = new Button("Affichage", 60, 55, 150, 40);
     displayButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    displayButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
     addToGroup(displayButton);
 
     languageButton = new Button("Langue", 60, 60+40, 150, 40);
     languageButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    languageButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
     addToGroup(languageButton);
 
     controlButton = new Button("Control", 60, 105+40, 150, 40);
     controlButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    controlButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
     addToGroup(controlButton);
 
     backButton = new Button("Retour", 60, 150+40, 150, 40);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    backButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
     addToGroup(backButton);
 
     QObject::connect(soundButton, &Button::clicked, []() {

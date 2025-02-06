@@ -18,6 +18,8 @@ Button::Button(const QString &text, qreal x, qreal y, qreal width, qreal height,
     setBrush(brush);
 
     setAcceptHoverEvents(true);
+    setAcceptedMouseButtons(Qt::AllButtons);
+    setFlag(QGraphicsItem::ItemIsSelectable);
 }
 
 void Button::setText(const QString &text) {
@@ -35,16 +37,21 @@ void Button::setColors(const QColor &bgColor, const QColor &hoverColor, const QC
     update();
 }
 
-void Button::setTexture(const QString &texturePath) {
-    QPixmap pixmap(texturePath);
-    if (!pixmap.isNull()) {
-        pixmap = pixmap.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-        //QGraphicsPixmapItem *pixmapItem = new QGraphicsPixmapItem(pixmap, this);
-        //pixmapItem->setPos(this->rect().x(), this->rect().y());
+void Button::setTexture(const QString &bgTexturePath, const QString &hoverTexturePath, const QString &pressedTexturePath) {
+    bgTexture = new QPixmap(bgTexturePath);
+    if (!bgTexture->isNull()) {
+        bgTexture = new QPixmap(bgTexture->scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        brush.setTexture(*bgTexture);
+    }
 
-        brush.setTexture(pixmap);
-    } else {
-        qDebug() << "Erreur: Impossible de charger l'image" << texturePath;
+    hoverTexture = new QPixmap(hoverTexturePath);
+    if (!hoverTexture->isNull()) {
+        hoverTexture = new QPixmap(hoverTexture->scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+    }
+
+    pressedTexture = new QPixmap(pressedTexturePath);
+    if (!pressedTexture->isNull()) {
+        pressedTexture = new QPixmap(pressedTexture->scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
     }
 }
 
@@ -67,6 +74,9 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 }
 
 void Button::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+    if (!pressedTexture->isNull()) {
+        brush.setTexture(*pressedTexture);
+    }
     brush.setColor(hoverColor.darker(120));
     setBrush(brush);
     emit clicked();
@@ -74,18 +84,27 @@ void Button::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 }
 
 void Button::mouseReleaseEvent(QGraphicsSceneMouseEvent *event) {
+    if (!bgTexture->isNull()) {
+        brush.setTexture(*bgTexture);
+    }
     brush.setColor(backgroundColor);
     setBrush(brush);
     QGraphicsRectItem::mouseReleaseEvent(event);
 }
 
 void Button::hoverEnterEvent(QGraphicsSceneHoverEvent *event) {
+    if (!hoverTexture->isNull()) {
+        brush.setTexture(*hoverTexture);
+    }
     brush.setColor(hoverColor);
     setBrush(brush);
     QGraphicsRectItem::hoverEnterEvent(event);
 }
 
 void Button::hoverLeaveEvent(QGraphicsSceneHoverEvent *event) {
+    if (!bgTexture->isNull()) {
+        brush.setTexture(*bgTexture);
+    }
     brush.setColor(backgroundColor);
     setBrush(brush);
     QGraphicsRectItem::hoverLeaveEvent(event);
