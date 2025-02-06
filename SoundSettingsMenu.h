@@ -16,17 +16,21 @@ public:
     void setup() override;
 
     Text *volumeLabel;
-    Slider *gameSoundSlider;
     Button *backButton;
 
     Button *soundButton;
 
     Slider *musicSlider;
     Slider *soundEffectSlider;
+    Slider *gameSoundSlider;
 
     Text *gameSoundText;
     Text *musicText;
     Text *soundEffectText;
+
+    Text *gameSoundValue;
+    Text *musicValue;
+    Text *soundEffectValue;
 
     Panel *panel;
 };
