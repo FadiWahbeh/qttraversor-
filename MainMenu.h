@@ -27,19 +27,6 @@ private:
     Button *playButton;
     Button *aboutButton;
     Button *exitButton;
-
-
-    TextInput *inputField;
-
-    Slider *slider;
-
-    Text *title;
-
-    Panel *panel;
-
-    Checkbox *checkbox;
-
-    DropdownMenu *dropdown;
 };
 
 #endif // MAINMENU_H

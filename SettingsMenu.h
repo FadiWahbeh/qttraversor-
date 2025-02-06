@@ -27,11 +27,6 @@ private:
     Button *backButton;
 
     Panel *background;
-    Text *volumeLabel;
-    Slider *volumeSlider;
-    Text *nameLabel;
-    TextInput *nameInput;
-
 
     Button *fullScreenButton;
     Button *boarderScreenButton;

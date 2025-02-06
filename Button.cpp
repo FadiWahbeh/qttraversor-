@@ -30,6 +30,7 @@ void Button::setColors(const QColor &bgColor, const QColor &hoverColor, const QC
     this->backgroundColor = bgColor;
     this->hoverColor = hoverColor;
     this->textColor = textColor;
+    brush.setColor(backgroundColor);
     textItem->setDefaultTextColor(textColor);
     update();
 }
