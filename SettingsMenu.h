@@ -17,19 +17,20 @@ public:
     void setup() override;
 
 private:
+    Button *settingButton;
+
+    Button *soundButton;
+    Button *displayButton;
+    Button *controlButton;
+    Button *languageButton;
+
+    Button *backButton;
+
     Panel *background;
-    Text *title;
     Text *volumeLabel;
     Slider *volumeSlider;
     Text *nameLabel;
     TextInput *nameInput;
-    Button *backButton;
-
-    Button *soundButton;
-    Button *displayButton;
-    Button *languageButton;
-    Button *controlButton;
-
 
 
     Button *fullScreenButton;
