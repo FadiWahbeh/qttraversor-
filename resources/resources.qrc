@@ -6,5 +6,12 @@
         <file>textures/engrenage_trait.png</file>
         <file>textures/engrenage.png</file>
         <file>textures/oui.png</file>
+        <file>textures/engrenage_sombre.png</file>
+        <file>textures/nuage.png</file>
+        <file>textures/background_panel.png</file>
+        <file>textures/nuage_button.png</file>
+        <file>textures/gris.png</file>
+        <file>textures/gris_clair.jpg</file>
+        <file>textures/gris_plus_clair.png</file>
     </qresource>
 </RCC>

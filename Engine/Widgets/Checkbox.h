@@ -9,7 +9,7 @@ class Checkbox : public QObject, public QGraphicsRectItem {
     Q_OBJECT
 
 public:
-    Checkbox(qreal width, qreal height, qreal x, qreal y, QGraphicsItem *parent = nullptr);
+    Checkbox(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
     bool isChecked() const;
 
 signals:

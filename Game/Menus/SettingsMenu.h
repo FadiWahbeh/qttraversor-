@@ -17,29 +17,13 @@ public:
     void setup() override;
 
 private:
-    Button *settingButton;
+    Panel *background;
 
     Button *soundButton;
     Button *displayButton;
     Button *controlButton;
     Button *languageButton;
-
     Button *backButton;
-
-    Panel *background;
-
-    Button *fullScreenButton;
-    Button *boarderScreenButton;
-    Button *colorButton;
-
-    Button *upButton;
-    Button *downButton;
-    Button *leftButton;
-    Button *rightButton;
-
-    Button *voiceButton;
-    Button *subtitleButton;
-
 };
 
 #endif // SETTINGSMENU_H

@@ -24,9 +24,12 @@ public:
 private:
     Button *settingsButton;
 
-    Button *playButton;
+    Button *playSoloButton;
+    Button *playMultiButton;
     Button *aboutButton;
     Button *exitButton;
+
+    Panel *background;
 };
 
 #endif // MAINMENU_H

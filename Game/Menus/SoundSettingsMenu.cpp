@@ -12,44 +12,57 @@ SoundSettingsMenu::SoundSettingsMenu(QGraphicsScene *scene, MenuManager *menuMan
     setup();
 }
 
-
-
 void SoundSettingsMenu::setup() {
-    panel = new Panel(200, 220, 200, 100, Qt::blue);
-    panel->setColor(Qt::red);
-    //panel->setTexture(":/textures/grass.png");
-    panel->setCornerRadius(15);
-    addToGroup(panel);
+    int widthButton = Widget::sceneData.width/4;
+    int heightButton = Widget::sceneData.height/6 - 5;
 
-    gameSoundText = new Text("Game Sound", 200, 220, 16);
+    int widthSlider = 4 * widthButton / 5;
+    int heightSlider = heightButton / 4;
+
+    int middle = Widget::sceneData.width/2 -  widthButton;
+    int sliderPos = Widget::sceneData.width/2;
+
+    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
+    background->setTexture(":/textures/nuage.png");
+    addToGroup(background);
+
+    backgroundMenu = new Panel(middle, heightButton + 5, widthButton*2 , Widget::sceneData.height * 4/6);
+    backgroundMenu->setTexture(":/textures/gris.png");
+    backgroundMenu->setCornerRadius(15);
+    addToGroup(backgroundMenu);
+
+    gameSoundText = new Text("Game Sound", middle + 5, 3 * heightButton / 2 - 5, 16);
     addToGroup(gameSoundText);
 
-    musicText = new Text("Music", 200, 260, 16);
+    musicText = new Text("Music", middle + 5, 5 * heightButton / 2 - 5, 16);
     addToGroup(musicText);
 
-    soundEffectText = new Text("Sound Effect ", 200, 300, 16);
+    soundEffectText = new Text("Sound Effect", middle + 5, 7 * heightButton / 2 - 5, 16);
     addToGroup(soundEffectText);
 
-    gameSoundValue = new Text("50", 500, 220, 16);
-    addToGroup(gameSoundValue);
-
-    musicValue = new Text("50", 500, 260, 16);
-    addToGroup(musicValue);
-
-    soundEffectValue = new Text("50", 500, 300, 16);
-    addToGroup(soundEffectValue);
-
-    backButton = new Button("Retour", 200, 380, 150, 50);
+    backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
+    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    backButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    gameSoundSlider = new Slider(350, 220, 150, 20);
+    gameSoundSlider = new Slider(sliderPos, 3 * heightButton / 2 - 5, widthSlider, heightSlider);
     addToGroup(gameSoundSlider);
 
-    musicSlider = new Slider(350, 260, 150, 20);
+    gameSoundValue = new Text("0", sliderPos - widthButton/4, 3 * heightButton / 2 - 5,  16);
+    addToGroup(gameSoundValue);
+
+    musicSlider = new Slider(sliderPos, 5 * heightButton / 2, widthSlider, heightSlider);
     addToGroup(musicSlider);
 
-    soundEffectSlider = new Slider(350, 300, 150, 20);
+    gameSoundValue = new Text("0", sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
+    addToGroup(gameSoundValue);
+
+    soundEffectSlider = new Slider(sliderPos, 7 * heightButton / 2 + 5, widthSlider, heightSlider);
     addToGroup(soundEffectSlider);
+
+    gameSoundValue = new Text("0", sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
+    addToGroup(gameSoundValue);
 
     QObject::connect(backButton, &Button::clicked, [this]() {
         qDebug() << "Retour au menu principal";

@@ -4,7 +4,7 @@
 #include "Engine/Menus/Menu.h"
 
 #include "Engine/Widgets/Button.h"
-#include "Engine/Widgets/Slider.h"
+#include "Engine/Widgets/Checkbox.h"
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
@@ -15,9 +15,14 @@ public:
     explicit DisplaySettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
     void setup() override;
 
-    Button *fullScreenButton;
+    Panel *background;
+    Panel *backgroundMenu;
 
-    Button *borderScreenButton;
+    Text *fullScreenButton;
+    Checkbox *fullScreenCheckbox;
+
+    Text *borderScreenButton;
+    Text *choiceColorButton;
 
     Button *backButton;
 };

@@ -1,7 +1,7 @@
 #include "Checkbox.h"
 #include <QGraphicsSceneMouseEvent>
 
-Checkbox::Checkbox(qreal width, qreal height, qreal x, qreal y, QGraphicsItem *parent)
+Checkbox::Checkbox(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
     : QGraphicsRectItem(parent), checked(false) {
     setPos(x, y);
     setRect(0, 0, width, height);
