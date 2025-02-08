@@ -10,13 +10,35 @@ SplashScreen::SplashScreen() : Menu() {
 
 void SplashScreen::setup()
 {
-    splashScreen = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    splashScreen->setTexture(":/textures/oui.png");
+    QString splashScreenPath = Widget::sceneData.settings->value("splashscreen/path", ":/textures/oui.png").toString();
+
+    splashScreen = new Panel(0, 0, Widget::sceneData.width, Widget::sceneData.height);
+    splashScreen->setTexture(splashScreenPath);
+
     addToGroup(splashScreen);
 
-    QTimer* timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &SplashScreen::onTimeout);
-    timer->start(3000);
+    fadeAnimation = new QPropertyAnimation(splashScreen, "customOpacity");
+    fadeAnimation->setDuration(4000);
+
+    fadeIn();
+}
+
+void SplashScreen::fadeIn() {
+    fadeAnimation->stop();
+    fadeAnimation->setStartValue(0.0);
+    fadeAnimation->setEndValue(1.0);
+    fadeAnimation->start();
+
+    QTimer::singleShot(4000, this, &SplashScreen::fadeOut);
+}
+
+void SplashScreen::fadeOut() {
+    fadeAnimation->stop();
+    fadeAnimation->setStartValue(1.0);
+    fadeAnimation->setEndValue(0.0);
+    fadeAnimation->start();
+
+    connect(fadeAnimation, &QPropertyAnimation::finished, this, &SplashScreen::onTimeout);
 }
 
 void SplashScreen::onTimeout()

@@ -12,6 +12,10 @@
         <file>textures/gris.png</file>
         <file>textures/gris_clair.jpg</file>
         <file>textures/gris_plus_clair.png</file>
+        <file>textures/button.png</file>
+        <file>textures/button_pressed.png</file>
+        <file>textures/checkbox_blue.png</file>
+        <file>textures/checkbox_blue_crossed.png</file>
         <file>sounds/click.wav</file>
         <file>sounds/fire.wav</file>
         <file>sounds/water.wav</file>

@@ -3,7 +3,7 @@
 #include <QPainter>
 
 Panel::Panel(qreal x, qreal y, qreal width, qreal height, const QColor &color, QGraphicsItem *parent)
-    : QGraphicsRectItem(x, y, width, height, parent), brush(color), cornerRadius(5) {
+    : QGraphicsRectItem(x, y, width, height, parent), brush(color), cornerRadius(5), m_opacity(1.0) {
     setBrush(brush);
 }
 
@@ -27,6 +27,13 @@ void Panel::setCornerRadius(qreal radius) {
     update();
 }
 
+void Panel::setCustomOpacity(qreal opacity) {
+    if (m_opacity != opacity) {
+        m_opacity = opacity;
+        setOpacity(m_opacity);
+        emit opacityChanged();
+    }
+}
 void Panel::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
     Q_UNUSED(option);
     Q_UNUSED(widget);

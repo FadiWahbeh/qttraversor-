@@ -38,25 +38,25 @@ void MainMenu::setup() {
 
     playSoloButton = new Button("Solo", middle, heightButton +5, widthButton, heightButton);
     playSoloButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    playSoloButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    playSoloButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     playSoloButton->setCornerRadius(15);
     addToGroup(playSoloButton);
 
-    playMultiButton = new Button("Multi", middle, (heightButton + 5) * 2, widthButton, heightButton);
+    playMultiButton = new Button("Multiplayer", middle, (heightButton + 5) * 2, widthButton, heightButton);
     playMultiButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    playMultiButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    playMultiButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     playMultiButton->setCornerRadius(15);
     addToGroup(playMultiButton);
 
     aboutButton = new Button("About", middle, (heightButton + 5) * 3, widthButton, heightButton);
     aboutButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    aboutButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    aboutButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     aboutButton->setCornerRadius(15);
     addToGroup(aboutButton);
 
     exitButton = new Button("Quit", middle, (heightButton + 5) * 4, widthButton, heightButton);
     exitButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    exitButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    exitButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     exitButton->setCornerRadius(15);
     addToGroup(exitButton);
 

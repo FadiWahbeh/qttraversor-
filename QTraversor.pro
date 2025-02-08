@@ -10,8 +10,10 @@ CONFIG += c++17
 
 SOURCES += \
     Engine/Menus/SplashScreen.cpp \
+    Engine/Network/NetworkManager.cpp \
     Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
+    Game/Game.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
@@ -34,8 +36,10 @@ SOURCES += \
 
 HEADERS += \
     Engine/Menus/SplashScreen.h \
+    Engine/Network/NetworkManager.h \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
+    Game/Game.h \
     Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \

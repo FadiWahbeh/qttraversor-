@@ -8,6 +8,7 @@
 
 class Panel : public QObject, public QGraphicsRectItem {
     Q_OBJECT
+    Q_PROPERTY(qreal customOpacity READ customOpacity WRITE setCustomOpacity NOTIFY opacityChanged)
 
 public:
     Panel(qreal x, qreal y, qreal width, qreal height, const QColor &color = Qt::gray, QGraphicsItem *parent = nullptr);
@@ -17,6 +18,12 @@ public:
 
     void setCornerRadius(qreal radius);
 
+    qreal customOpacity() const { return m_opacity; }
+    void setCustomOpacity(qreal opacity);
+
+signals:
+    void opacityChanged();
+
 protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
@@ -24,6 +31,8 @@ private:
     QBrush brush;
 
     qreal cornerRadius;
+
+    qreal m_opacity;
 };
 
 #endif // PANEL_H

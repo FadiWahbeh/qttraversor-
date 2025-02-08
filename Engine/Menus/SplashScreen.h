@@ -5,6 +5,8 @@
 #include "Engine/Widgets/Panel.h"
 
 #include <QObject>
+#include <QGraphicsOpacityEffect>
+#include <QPropertyAnimation>
 
 class SplashScreen : public QObject, public Menu {
     Q_OBJECT
@@ -15,9 +17,12 @@ public:
 
 private slots:
     void onTimeout();
+    void fadeIn();
+    void fadeOut();
 
 private:
     Panel *splashScreen;
+    QPropertyAnimation *fadeAnimation;
 };
 
 #endif // SPLASHSCREEN_H

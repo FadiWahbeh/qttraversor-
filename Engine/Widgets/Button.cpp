@@ -38,21 +38,23 @@ void Button::setColors(const QColor &bgColor, const QColor &hoverColor, const QC
 }
 
 void Button::setTexture(const QString &bgTexturePath, const QString &hoverTexturePath, const QString &pressedTexturePath) {
-    bgTexture = QPixmap(bgTexturePath);
+    if (!bgTexturePath.isEmpty()) {
+        bgTexture = QPixmap(bgTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    }
+
+    if (!hoverTexturePath.isEmpty()) {
+        hoverTexture = QPixmap(hoverTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    }
+
+    if (!pressedTexturePath.isEmpty()) {
+        pressedTexture = QPixmap(pressedTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    }
+
     if (!bgTexture.isNull()) {
-        bgTexture = QPixmap(bgTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
         brush.setTexture(bgTexture);
     }
 
-    hoverTexture = QPixmap(hoverTexturePath);
-    if (!hoverTexture.isNull()) {
-        hoverTexture = QPixmap(hoverTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
-    }
-
-    pressedTexture = QPixmap(pressedTexturePath);
-    if (!pressedTexture.isNull()) {
-        pressedTexture = QPixmap(pressedTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
-    }
+    update();
 }
 
 void Button::setCornerRadius(qreal radius) {
@@ -71,6 +73,9 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     painter->setBrush(brush);
     painter->setPen(Qt::NoPen);
     painter->drawPath(path);
+
+    //painter->setPen(QPen(Qt::red, 2));
+    //painter->drawRect(rect());
 }
 
 void Button::mousePressEvent(QGraphicsSceneMouseEvent *event) {

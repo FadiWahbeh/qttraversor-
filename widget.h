@@ -12,11 +12,12 @@
 #include <QLabel>
 #include <QKeyEvent>
 #include <QResizeEvent>
-
+#include <QSettings>
 #include <QMap>
 
 #include "Engine/Menus/MenuManager.h"
 #include "Engine/Sounds/SoundManager.h"
+#include "Engine/Network/NetworkManager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -35,6 +36,8 @@ public:
         QGraphicsView *view;
         MenuManager *menuManager;
         SoundManager *soundManager;
+        QSettings *settings;
+        NetworkManager *networkManager;
 
         unsigned int width;
         unsigned int height;

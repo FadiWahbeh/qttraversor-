@@ -4,6 +4,7 @@
 #include <iostream>
 #include <QTranslator>
 #include <QLocale>
+#include <QFile>
 
 #include "Game/Menus/MainMenu.h"
 #include "Game/Menus/SettingsMenu.h"
@@ -33,6 +34,15 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.scene = new QGraphicsScene(this);
     sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);
 
+    QString configPath = "settings.conf";
+    sceneData.settings = new QSettings(configPath, QSettings::IniFormat);
+
+    if (!QFile::exists(configPath)) {
+        qDebug() << "Fichier de configuration non trouvé, création...";
+        sceneData.settings->setValue("splashscreen/path", ":/textures/oui.png");
+        sceneData.settings->sync();
+    }
+
     /*QPixmap tex("/textures/texture.png");
 
     rect = sceneData.scene->addRect(0, 0, 100, 100);
@@ -60,6 +70,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     updateGrid(grid);*/
 
     /////////////////////////////////////////////////////
+
+    sceneData.networkManager = new NetworkManager(this);
 
     sceneData.soundManager = new SoundManager();
 

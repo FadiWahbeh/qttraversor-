@@ -27,7 +27,8 @@ void DisplaySettingsMenu::setup() {
     fullScreenButton = new Text("FullScreen", middle + 5, 3 * heightButton / 2 - 5, 16);
     addToGroup(fullScreenButton);
 
-    fullScreenCheckbox = new Checkbox(middle + widthButton * 1.7, 3 * heightButton / 2, heightButton/4, heightButton/4);
+    fullScreenCheckbox = new Checkbox(middle + widthButton * 1.7, 3 * heightButton / 2, heightButton/3, heightButton/3);
+    fullScreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
     addToGroup(fullScreenCheckbox);
 
     borderScreenButton = new Text("Border Screen", middle + 5, 5 * heightButton / 2 - 5, 16);
