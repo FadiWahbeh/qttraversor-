@@ -43,6 +43,8 @@ public:
     Widget(unsigned int width, unsigned int height, QWidget *parent = nullptr);
     ~Widget();
 
+    void changeLanguage(const QString &languageCode);
+
     /*enum class CellType {
         Empty,
         Grass,

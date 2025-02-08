@@ -45,9 +45,9 @@ private:
 
     qreal cornerRadius;
 
-    QPixmap* bgTexture;
-    QPixmap* hoverTexture;
-    QPixmap* pressedTexture;
+    QPixmap bgTexture;
+    QPixmap hoverTexture;
+    QPixmap pressedTexture;
 };
 
 #endif // BUTTON_H

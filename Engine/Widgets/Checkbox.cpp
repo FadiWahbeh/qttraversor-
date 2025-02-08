@@ -1,10 +1,28 @@
 #include "Checkbox.h"
+
 #include <QGraphicsSceneMouseEvent>
 
-Checkbox::Checkbox(qreal width, qreal height, qreal x, qreal y, QGraphicsItem *parent)
+Checkbox::Checkbox(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
     : QGraphicsRectItem(parent), checked(false) {
     setPos(x, y);
     setRect(0, 0, width, height);
+
+    brush.setColor(Qt::white);
+    setBrush(brush);
+}
+
+void Checkbox::setTexture(const QString &checkboxTexturePath, const QString &activeCheckboxTexturePath)
+{
+    checkboxTexture = QPixmap(checkboxTexturePath);
+    if (!checkboxTexture.isNull()) {
+        checkboxTexture = QPixmap(checkboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        brush.setTexture(checkboxTexture);
+    }
+
+    activeCheckboxTexture = QPixmap(activeCheckboxTexturePath);
+    if (!activeCheckboxTexture.isNull()) {
+        activeCheckboxTexture = QPixmap(activeCheckboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+    }
 }
 
 void Checkbox::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
@@ -14,10 +32,10 @@ void Checkbox::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, 
     painter->setRenderHint(QPainter::Antialiasing);
 
     painter->setPen(QPen(Qt::black, 2));
-    painter->setBrush(Qt::white);
+    painter->setBrush(brush);
     painter->drawRect(rect());
 
-    if (checked) {
+    if (checked && activeCheckboxTexture.isNull()) {
         qreal centerX = rect().center().x();
         qreal centerY = rect().center().y();
         painter->setPen(QPen(Qt::black, rect().height() / 2));
@@ -35,6 +53,20 @@ bool Checkbox::isChecked() const {
 void Checkbox::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     if (rect().contains(event->pos())) {
         checked = !checked;
+        if (checked)
+        {
+            if (!activeCheckboxTexture.isNull())
+            {
+                brush.setTexture(activeCheckboxTexture);
+            }
+        }
+        else
+        {
+            if (!checkboxTexture.isNull())
+            {
+                brush.setTexture(checkboxTexture);
+            }
+        }
         emit toggled(checked);
         update();
     }

@@ -20,7 +20,7 @@ void MainMenu::setup() {
     settingsButton->setTexture(":/textures/engrenage.png", "", "");
     addToGroup(settingsButton);
 
-    playButton = new Button("Play", 200, 75, 200, 75);
+    playButton = new Button(QObject::tr("Play"), 200, 75, 200, 75);
     playButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     playButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
     playButton->setCornerRadius(15);

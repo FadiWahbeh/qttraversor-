@@ -2,6 +2,8 @@
 #include "ui_widget.h"
 
 #include <iostream>
+#include <QTranslator>
+#include <QLocale>
 
 #include "Game/Menus/MainMenu.h"
 #include "Game/Menus/SettingsMenu.h"
@@ -88,6 +90,18 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     //timer = new QTimer(this);
     //connect(timer, &QTimer::timeout, this, &Widget::updateTrianglePosition);
     //timer->start(100);
+
+    changeLanguage("fr_FR");
+}
+
+void Widget::changeLanguage(const QString &languageCode) {
+    static QTranslator translator;
+    QApplication::removeTranslator(&translator);
+
+    if (translator.load(":/translations/" + languageCode + ".qm")) {
+        QApplication::installTranslator(&translator);
+        qDebug() << "Langue changée en" << languageCode;
+    }
 }
 
 Widget::~Widget()

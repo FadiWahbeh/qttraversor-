@@ -1,0 +1,46 @@
+#ifndef MULTICHOICEBUTTON_H
+#define MULTICHOICEBUTTON_H
+
+#include <QGraphicsItem>
+#include <QObject>
+#include <QBrush>
+#include <QPainter>
+
+class MultiChoiceButton : public QObject, public QGraphicsItem {
+    Q_OBJECT
+
+public:
+    MultiChoiceButton(qreal x, qreal y, qreal width, qreal height, const QStringList &options, QGraphicsItem *parent = nullptr);
+
+    QRectF boundingRect() const override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+
+    void setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath);
+
+protected:
+    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+
+signals:
+    void optionChanged(const QString &option);
+
+private:
+    void previousOption();
+    void nextOption();
+    int getButtonClicked(const QPointF &pos) const;
+
+    QRectF leftButtonRect;
+    QRectF rightButtonRect;
+    QRectF textRect;
+    QStringList options;
+    int currentIndex;
+
+    QPixmap middleTexture;
+    QPixmap leftButtonTexture;
+    QPixmap rightButtonTexture;
+
+    QBrush middleRectBrush;
+    QBrush leftRectBrush;
+    QBrush rightRectBrush;
+};
+
+#endif // MULTICHOICEBUTTON_H

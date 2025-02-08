@@ -10,6 +10,7 @@
 #include "Engine/Widgets/Panel.h"
 #include "Engine/Widgets/DropdownMenu.h"
 #include "Engine/Widgets/Checkbox.h"
+#include "Engine/Widgets/MultiChoiceButton.h"
 
 class MenuManager;
 
@@ -27,6 +28,9 @@ private:
     Button *playButton;
     Button *aboutButton;
     Button *exitButton;
+
+    MultiChoiceButton* multiChoiceButton;
+    Checkbox* checkbox;
 };
 
 #endif // MAINMENU_H
