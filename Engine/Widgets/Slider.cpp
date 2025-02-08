@@ -28,6 +28,7 @@ void Slider::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     qreal handleSize = rect().height();
     handleX = qBound(minX, event->pos().x() - handleSize / 2, maxX);
     value = (handleX - minX) / (maxX - minX);
+
     emit valueChanged(value);
     update();
 }
@@ -52,8 +53,10 @@ void Slider::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     painter->setPen(Qt::NoPen);
     painter->drawPath(barPath);
 
-    qreal handleSize = rect().height();
-    QRectF handleRect(handleX, rect().y(), handleSize, handleSize);
+    qreal handleSizeY = rect().height();
+    qreal handleSizeX = value * rect().width();
+
+    QRectF handleRect(rect().x(), rect().y(), handleSizeX, handleSizeY);
 
     QPainterPath handlePath;
     handlePath.addRoundedRect(handleRect, cornerRadius, cornerRadius);
