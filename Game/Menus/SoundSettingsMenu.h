@@ -9,11 +9,9 @@
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
-class MenuManager;
-
 class SoundSettingsMenu : public Menu {
 public:
-    explicit SoundSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
+    explicit SoundSettingsMenu();
     void setup() override;
 
     Panel *background;

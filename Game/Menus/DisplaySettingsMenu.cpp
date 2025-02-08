@@ -1,12 +1,11 @@
 #include "DisplaySettingsMenu.h"
 
-#include "Engine/Menus/MenuManager.h"
 #include "widget.h"
 
 #include <QObject>
 #include <QPropertyAnimation>
 
-DisplaySettingsMenu::DisplaySettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
+DisplaySettingsMenu::DisplaySettingsMenu() : Menu() {
     setup();
 }
 

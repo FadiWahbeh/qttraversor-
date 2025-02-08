@@ -8,11 +8,9 @@
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
-class MenuManager;
-
 class DisplaySettingsMenu : public Menu {
 public:
-    explicit DisplaySettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
+    explicit DisplaySettingsMenu();
     void setup() override;
 
     Panel *background;

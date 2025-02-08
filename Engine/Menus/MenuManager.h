@@ -1,7 +1,6 @@
 #ifndef MENUMANAGER_H
 #define MENUMANAGER_H
 
-#include <QGraphicsScene>
 #include <QMap>
 #include <QString>
 
@@ -9,13 +8,12 @@
 
 class MenuManager {
 public:
-    explicit MenuManager(QGraphicsScene *scene);
+    explicit MenuManager();
     ~MenuManager();
 
     void addMenu(const QString &name, Menu *menu);
     void switchMenu(const QString &name);
 private:
-    QGraphicsScene *scene;
     QMap<QString, Menu*> menus;
     Menu *currentMenu;
 };

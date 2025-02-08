@@ -2,8 +2,10 @@
 
 #include "MenuManager.h"
 
-Menu::Menu(QGraphicsScene *scene, MenuManager *menuManager) : scene(scene), menuManager(menuManager) {
-    //scene->addItem(this);
+#include "../../widget.h"
+
+Menu::Menu()
+{
     setHandlesChildEvents(false);
 }
 
@@ -13,7 +15,7 @@ Menu::~Menu() {
 
 void Menu::clear() {
     for (QGraphicsItem *item : childItems()) {
-        scene->removeItem(item);
+        Widget::sceneData.scene->removeItem(item);
         delete item;
     }
 }

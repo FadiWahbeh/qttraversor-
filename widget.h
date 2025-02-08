@@ -16,6 +16,7 @@
 #include <QMap>
 
 #include "Engine/Menus/MenuManager.h"
+#include "Engine/Sounds/SoundManager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -33,6 +34,7 @@ public:
         QGraphicsScene *scene;
         QGraphicsView *view;
         MenuManager *menuManager;
+        SoundManager *soundManager;
 
         unsigned int width;
         unsigned int height;

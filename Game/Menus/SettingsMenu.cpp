@@ -1,14 +1,12 @@
 #include "SettingsMenu.h"
 
-#include "Engine/Menus/MenuManager.h"
-
 #include "widget.h"
 
 #include <QObject>
 
 #include <QPropertyAnimation>
 
-SettingsMenu::SettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
+SettingsMenu::SettingsMenu() : Menu() {
     setup();
 }
 

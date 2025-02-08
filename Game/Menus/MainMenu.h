@@ -12,12 +12,10 @@
 #include "Engine/Widgets/Checkbox.h"
 #include "Engine/Widgets/MultiChoiceButton.h"
 
-class MenuManager;
-
 class MainMenu : public Menu {
 
 public:
-    explicit MainMenu(QGraphicsScene *scene, MenuManager *menuManager);
+    explicit MainMenu();
     virtual ~MainMenu();
 
     void setup() override;

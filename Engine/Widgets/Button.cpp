@@ -79,7 +79,6 @@ void Button::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     }
     brush.setColor(hoverColor.darker(120));
     setBrush(brush);
-    emit clicked();
     QGraphicsRectItem::mousePressEvent(event);
 }
 
@@ -89,6 +88,7 @@ void Button::mouseReleaseEvent(QGraphicsSceneMouseEvent *event) {
     }
     brush.setColor(backgroundColor);
     setBrush(brush);
+    emit clicked();
     QGraphicsRectItem::mouseReleaseEvent(event);
 }
 

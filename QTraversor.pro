@@ -1,4 +1,4 @@
-QT       += core gui widgets
+QT       += core gui widgets multimedia
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -9,6 +9,8 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    Engine/Menus/SplashScreen.cpp \
+    Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
@@ -31,6 +33,8 @@ SOURCES += \
     widget.cpp
 
 HEADERS += \
+    Engine/Menus/SplashScreen.h \
+    Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \

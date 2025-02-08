@@ -1,12 +1,10 @@
 #include "MainMenu.h"
 
-#include "Engine/Menus/MenuManager.h"
-
 #include "widget.h"
 
 #include <QApplication>
 
-MainMenu::MainMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
+MainMenu::MainMenu() : Menu() {
     setup();
 }
 
@@ -64,6 +62,7 @@ void MainMenu::setup() {
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";
+        Widget::sceneData.soundManager->playSound("water");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 

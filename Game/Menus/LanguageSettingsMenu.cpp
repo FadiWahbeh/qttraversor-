@@ -1,12 +1,11 @@
 #include "LanguageSettingsMenu.h"
 
-#include "Engine/Menus/MenuManager.h"
 #include "widget.h"
 
 #include <QObject>
 #include <QPropertyAnimation>
 
-LanguageSettingsMenu::LanguageSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
+LanguageSettingsMenu::LanguageSettingsMenu() : Menu() {
     setup();
 }
 

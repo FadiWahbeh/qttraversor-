@@ -8,6 +8,7 @@
 
 class MultiChoiceButton : public QObject, public QGraphicsItem {
     Q_OBJECT
+    Q_INTERFACES(QGraphicsItem)
 
 public:
     MultiChoiceButton(qreal x, qreal y, qreal width, qreal height, const QStringList &options, QGraphicsItem *parent = nullptr);

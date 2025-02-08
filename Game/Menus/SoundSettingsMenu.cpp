@@ -1,14 +1,12 @@
 #include "SoundSettingsMenu.h"
 
-#include "Engine/Menus/MenuManager.h"
-
 #include "widget.h"
 
 #include <QObject>
 
 #include <QPropertyAnimation>
 
-SoundSettingsMenu::SoundSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
+SoundSettingsMenu::SoundSettingsMenu() : Menu() {
     setup();
 }
 

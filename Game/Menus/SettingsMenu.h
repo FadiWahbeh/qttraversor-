@@ -9,11 +9,9 @@
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
-class MenuManager;
-
 class SettingsMenu : public Menu {
 public:
-    explicit SettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
+    explicit SettingsMenu();
     void setup() override;
 
 private:

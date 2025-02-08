@@ -1,6 +1,8 @@
 #include "MenuManager.h"
 
-MenuManager::MenuManager(QGraphicsScene *scene) : scene(scene), currentMenu(nullptr) {}
+#include "../../widget.h"
+
+MenuManager::MenuManager() : currentMenu(nullptr) {}
 
 MenuManager::~MenuManager() {
     for (auto menu : menus) {
@@ -15,10 +17,10 @@ void MenuManager::addMenu(const QString &name, Menu *menu) {
 void MenuManager::switchMenu(const QString &name) {
     if (menus.contains(name)) {
         if (currentMenu) {
-            scene->removeItem(currentMenu);
+            Widget::sceneData.scene->removeItem(currentMenu);
         }
 
         currentMenu = menus[name];
-        scene->addItem(currentMenu);
+        Widget::sceneData.scene->addItem(currentMenu);
     }
 }

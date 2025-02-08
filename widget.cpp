@@ -14,6 +14,8 @@
 #include "Game/Menus/SoloSettingsMenu.h"
 #include "Game/Menus/MultiSettingsMenu.h"
 
+#include "Engine/Menus/SplashScreen.h"
+
 Widget::SceneData Widget::sceneData;
 
 Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
@@ -59,18 +61,28 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     /////////////////////////////////////////////////////
 
-    sceneData.menuManager = new MenuManager(sceneData.scene);
+    sceneData.soundManager = new SoundManager();
 
-    sceneData.menuManager->addMenu("MainMenu", new MainMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("DisplaySettingsMenu", new DisplaySettingsMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("LanguageSettingsMenu", new LanguageSettingsMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("ControlSettingsMenu", new ControlSettingsMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu(sceneData.scene, sceneData.menuManager));
-    sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.soundManager->addSound("water", "../../resources/sounds/water.wav", SoundManager::Effect);
+    sceneData.soundManager->addSound("fire", "../../resources/sounds/fire.wav", SoundManager::Effect);
+    sceneData.soundManager->addSound("click", "../../resources/sounds/click.wav", SoundManager::Effect);
 
-    sceneData.menuManager->switchMenu("MainMenu");
+    sceneData.menuManager = new MenuManager();
+
+    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    sceneData.menuManager->addMenu("MainMenu", new MainMenu());
+    sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
+    sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
+    sceneData.menuManager->addMenu("DisplaySettingsMenu", new DisplaySettingsMenu());
+    sceneData.menuManager->addMenu("LanguageSettingsMenu", new LanguageSettingsMenu());
+    sceneData.menuManager->addMenu("ControlSettingsMenu", new ControlSettingsMenu());
+    sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu());
+    sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
+
+    sceneData.menuManager->switchMenu("SplashScreen");
+
+    //sceneData.soundManager.playSound("explosion");
+    //sceneData.soundManager.playSound("npc_talk");
 
     /*button = new Button("Click Me");
     button->setPos(100, 125);

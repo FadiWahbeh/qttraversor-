@@ -8,11 +8,9 @@
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
-class MenuManager;
-
 class SoloSettingsMenu : public Menu {
 public:
-    explicit SoloSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
+    explicit SoloSettingsMenu();
     void setup() override;
 
     Panel *background;

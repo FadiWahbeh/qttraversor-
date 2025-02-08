@@ -1,12 +1,11 @@
 #include "SoloSettingsMenu.h"
 
-#include "Engine/Menus/MenuManager.h"
 #include "widget.h"
 
 #include <QObject>
 #include <QPropertyAnimation>
 
-SoloSettingsMenu::SoloSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Menu(scene, menuManager) {
+SoloSettingsMenu::SoloSettingsMenu() : Menu() {
     setup();
 }
 

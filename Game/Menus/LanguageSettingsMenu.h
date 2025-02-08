@@ -7,11 +7,9 @@
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
-class MenuManager;
-
 class LanguageSettingsMenu : public Menu {
 public:
-    explicit LanguageSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
+    explicit LanguageSettingsMenu();
     void setup() override;
 
     Panel *background;
