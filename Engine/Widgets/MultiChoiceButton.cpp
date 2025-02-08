@@ -3,15 +3,16 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QPen>
 
-MultiChoiceButton::MultiChoiceButton(qreal x, qreal y, qreal width, qreal height, const QStringList &options, QGraphicsItem *parent)
-    : QGraphicsItem(parent), options(options), currentIndex(0) {
+MultiChoiceButton::MultiChoiceButton(qreal x, qreal y, qreal width, qreal height, const QStringList &options, QGraphicsItem *parent) : QGraphicsItem(parent), options(options), currentIndex(0)
+{
+    setPos(x, y);
 
     qreal buttonWidth = width * 0.2;
     qreal textWidth = width * 0.6;
 
-    leftButtonRect = QRectF(x, y, buttonWidth, height);
-    textRect = QRectF(x + buttonWidth, y, textWidth, height);
-    rightButtonRect = QRectF(x + buttonWidth + textWidth, y, buttonWidth, height);
+    leftButtonRect = QRectF(0, 0, buttonWidth, height);
+    textRect = QRectF(0 + buttonWidth, 0, textWidth, height);
+    rightButtonRect = QRectF(0 + buttonWidth + textWidth, 0, buttonWidth, height);
 
     middleRectBrush.setColor(Qt::white);
     leftRectBrush.setColor(Qt::lightGray);
@@ -19,28 +20,25 @@ MultiChoiceButton::MultiChoiceButton(qreal x, qreal y, qreal width, qreal height
 }
 
 QRectF MultiChoiceButton::boundingRect() const {
-    return QRectF(leftButtonRect.x(), leftButtonRect.y(),
-                  leftButtonRect.width() + textRect.width() + rightButtonRect.width(),
-                  leftButtonRect.height());
+    return QRectF(leftButtonRect.x(), leftButtonRect.y(), leftButtonRect.width() + textRect.width() + rightButtonRect.width(), leftButtonRect.height());
 }
 
-void MultiChoiceButton::setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath)
-{
+void MultiChoiceButton::setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath) {
     middleTexture = QPixmap(middleTexturePath);
     if (!middleTexture.isNull()) {
-        middleTexture = QPixmap(middleTexture.scaled(textRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        middleTexture = middleTexture.scaled(textRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
         middleRectBrush.setTexture(middleTexture);
     }
 
     leftButtonTexture = QPixmap(leftButtonTexturePath);
     if (!leftButtonTexture.isNull()) {
-        leftButtonTexture = QPixmap(leftButtonTexture.scaled(leftButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        leftButtonTexture = leftButtonTexture.scaled(leftButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
         leftRectBrush.setTexture(leftButtonTexture);
     }
 
     rightButtonTexture = QPixmap(rightButtonTexturePath);
     if (!rightButtonTexture.isNull()) {
-        rightButtonTexture = QPixmap(rightButtonTexture.scaled(rightButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        rightButtonTexture = rightButtonTexture.scaled(rightButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
         rightRectBrush.setTexture(rightButtonTexture);
     }
 }
@@ -50,25 +48,33 @@ void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem 
     Q_UNUSED(widget);
 
     painter->setRenderHint(QPainter::Antialiasing);
-    QPen pen(Qt::black, 2);
-    painter->setPen(pen);
+    //QPen pen(Qt::black, 2);
+    //painter->setPen(pen);
 
     painter->setBrush(leftRectBrush);
     painter->drawRect(leftButtonRect);
-    painter->setPen(Qt::black);
+    //painter->setPen(Qt::black);
     if (leftButtonTexture.isNull())
     {
         painter->drawText(leftButtonRect, Qt::AlignCenter, "<");
     }
 
-    painter->setBrush(middleRectBrush);
-    painter->drawRect(textRect);
+    //painter->setBrush(middleRectBrush);
+    //painter->drawRect(textRect);
+    //painter->setPen(Qt::black);
+    //painter->drawText(textRect, Qt::AlignCenter, options.isEmpty() ? "N/A" : options[currentIndex]);
+
+    if (!middleTexture.isNull()) {
+        QRect textureRect = textRect.toRect();
+        painter->drawPixmap(textureRect, middleTexture);
+    }
+
     painter->setPen(Qt::black);
     painter->drawText(textRect, Qt::AlignCenter, options.isEmpty() ? "N/A" : options[currentIndex]);
 
     painter->setBrush(rightRectBrush);
     painter->drawRect(rightButtonRect);
-    painter->setPen(Qt::black);
+    //painter->setPen(Qt::black);
     if (rightButtonTexture.isNull())
     {
         painter->drawText(rightButtonRect, Qt::AlignCenter, ">");

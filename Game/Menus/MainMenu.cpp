@@ -60,6 +60,11 @@ void MainMenu::setup() {
     exitButton->setCornerRadius(15);
     addToGroup(exitButton);
 
+    QStringList options = { "Option 1", "Option 2", "Option 3" };
+    choice = new MultiChoiceButton(10, 300, 200, 40, options);
+    choice->setTexture(":/textures/button.png", ":/textures/checkbox_blue_crossed.png", ":/textures/checkbox_blue_crossed.png");
+    addToGroup(choice);
+
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";
         Widget::sceneData.soundManager->playSound("water");

@@ -29,6 +29,8 @@ private:
     Button *exitButton;
 
     Panel *background;
+
+    MultiChoiceButton* choice;
 };
 
 #endif // MAINMENU_H
