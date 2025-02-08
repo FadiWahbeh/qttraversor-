@@ -10,6 +10,7 @@
 #include "Engine/Widgets/Panel.h"
 #include "Engine/Widgets/DropdownMenu.h"
 #include "Engine/Widgets/Checkbox.h"
+#include "Engine/Widgets/MultiChoiceButton.h"
 
 class MenuManager;
 

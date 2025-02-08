@@ -11,6 +11,7 @@ CONFIG += c++17
 SOURCES += \
     Engine/Widgets/Button.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
+    Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
     Engine/Widgets/Checkbox.cpp \
     Engine/Widgets/DropdownMenu.cpp \
@@ -32,6 +33,7 @@ SOURCES += \
 HEADERS += \
     Engine/Widgets/Button.h \
     Game/Menus/ControlSettingsMenu.h \
+    Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
     Engine/Widgets/Checkbox.h \
     Engine/Widgets/DropdownMenu.h \

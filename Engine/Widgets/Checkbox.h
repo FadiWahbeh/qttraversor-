@@ -3,6 +3,7 @@
 
 #include <QGraphicsRectItem>
 #include <QObject>
+#include <QBrush>
 #include <QPainter>
 
 class Checkbox : public QObject, public QGraphicsRectItem {
@@ -11,6 +12,8 @@ class Checkbox : public QObject, public QGraphicsRectItem {
 public:
     Checkbox(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
     bool isChecked() const;
+
+    void setTexture(const QString &checkboxTexturePath, const QString &activeCheckboxTexturePath);
 
 signals:
     void toggled(bool checked);
@@ -21,6 +24,11 @@ protected:
 
 private:
     bool checked;
+
+    QBrush brush;
+
+    QPixmap checkboxTexture;
+    QPixmap activeCheckboxTexture;
 };
 
 #endif // CHECKBOX_H
