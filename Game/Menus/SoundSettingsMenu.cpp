@@ -55,14 +55,14 @@ void SoundSettingsMenu::setup() {
     musicSlider = new Slider(sliderPos, 5 * heightButton / 2, widthSlider, heightSlider);
     addToGroup(musicSlider);
 
-    gameSoundValue = new Text("0", sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
-    addToGroup(gameSoundValue);
+    musicValue = new Text("0", sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
+    addToGroup(musicValue);
 
     soundEffectSlider = new Slider(sliderPos, 7 * heightButton / 2 + 5, widthSlider, heightSlider);
     addToGroup(soundEffectSlider);
 
-    gameSoundValue = new Text("0", sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
-    addToGroup(gameSoundValue);
+    soundEffectValue = new Text("0", sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
+    addToGroup(soundEffectValue);
 
     QObject::connect(backButton, &Button::clicked, [this]() {
         qDebug() << "Retour au menu principal";
@@ -71,16 +71,16 @@ void SoundSettingsMenu::setup() {
 
     QObject::connect(gameSoundSlider, &Slider::valueChanged, [this](float value) {
         //qDebug() << "Volume réglé à :" << value*100;
-        gameSoundValue->setText(QString::number((value*100)));
+        gameSoundValue->setText(QString::number(int(value*100)));
     });
 
     QObject::connect(musicSlider, &Slider::valueChanged, [this](float value) {
         //qDebug() << "Volume réglé à :" << value*100;
-        musicValue->setText(QString::number((value*100)));
+        musicValue->setText(QString::number(int(value*100)));
     });
 
     QObject::connect(soundEffectSlider, &Slider::valueChanged, [this](float value) {
         //qDebug() << "Volume réglé à :" << value*100;
-        soundEffectValue->setText(QString::number((value*100)));
+        soundEffectValue->setText(QString::number(int(value*100)));
     });
 }
