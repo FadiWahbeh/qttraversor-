@@ -10,16 +10,20 @@ CONFIG += c++17
 
 SOURCES += \
     Engine/Widgets/Button.cpp \
+    Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
     Engine/Widgets/Checkbox.cpp \
     Engine/Widgets/DropdownMenu.cpp \
+    Game/Menus/LanguageSettingsMenu.cpp \
     Game/Menus/MainMenu.cpp \
     Engine/Menus/Menu.cpp \
     Engine/Menus/MenuManager.cpp \
     Engine/Widgets/Panel.cpp \
+    Game/Menus/MultiSettingsMenu.cpp \
     Game/Menus/SettingsMenu.cpp \
     Engine/Widgets/Slider.cpp \
+    Game/Menus/SoloSettingsMenu.cpp \
     Game/Menus/SoundSettingsMenu.cpp \
     Engine/Widgets/Text.cpp \
     Engine/Widgets/TextInput.cpp \
@@ -28,16 +32,20 @@ SOURCES += \
 
 HEADERS += \
     Engine/Widgets/Button.h \
+    Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
     Engine/Widgets/Checkbox.h \
     Engine/Widgets/DropdownMenu.h \
+    Game/Menus/LanguageSettingsMenu.h \
     Game/Menus/MainMenu.h \
     Engine/Menus/Menu.h \
     Engine/Menus/MenuManager.h \
     Engine/Widgets/Panel.h \
+    Game/Menus/MultiSettingsMenu.h \
     Game/Menus/SettingsMenu.h \
     Engine/Widgets/Slider.h \
+    Game/Menus/SoloSettingsMenu.h \
     Game/Menus/SoundSettingsMenu.h \
     Engine/Widgets/Text.h \
     Engine/Widgets/TextInput.h \

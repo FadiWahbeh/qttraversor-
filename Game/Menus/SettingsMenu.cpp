@@ -13,46 +13,48 @@ SettingsMenu::SettingsMenu(QGraphicsScene *scene, MenuManager *menuManager) : Me
 }
 
 void SettingsMenu::setup() {
-    QColor transparentColor(0, 0, 0, 0);
+    int widthButton = Widget::sceneData.width/4;
+    int heightButton = Widget::sceneData.height/7 - 5;
 
-    background = new Panel(0, 0, 300, 400, Qt::darkGray);
-    background->setTexture(":/textures/water.png");
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+
+    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
+    background->setTexture(":/textures/nuage.png");
     addToGroup(background);
 
-    settingButton = new Button("", 0, 0, 50, 50);
-    settingButton->setColors(transparentColor, transparentColor, Qt::white);
-    settingButton->setTexture(":/textures/engrenage.png", "", "");
-    addToGroup(settingButton);
-
-    soundButton = new Button("Son", 60, 10, 150, 40);
+    soundButton = new Button("Sound",middle, heightButton + 5, widthButton, heightButton);
     soundButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     soundButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    soundButton->setCornerRadius(15);
     addToGroup(soundButton);
 
-    displayButton = new Button("Affichage", 60, 55, 150, 40);
+    displayButton = new Button("Display",middle, (heightButton + 5) * 2, widthButton, heightButton);
     displayButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     displayButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    displayButton->setCornerRadius(15);
     addToGroup(displayButton);
 
-    languageButton = new Button("Langue", 60, 60+40, 150, 40);
+    languageButton = new Button("Language",middle, (heightButton + 5) * 3, widthButton, heightButton);
     languageButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     languageButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    languageButton->setCornerRadius(15);
     addToGroup(languageButton);
 
-    controlButton = new Button("Control", 60, 105+40, 150, 40);
+    controlButton = new Button("Control",middle, (heightButton + 5) * 4, widthButton, heightButton);
     controlButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     controlButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    controlButton->setCornerRadius(15);
     addToGroup(controlButton);
 
-    backButton = new Button("Retour", 60, 150+40, 150, 40);
+    backButton = new Button("Back",middle, (heightButton + 5) * 5, widthButton, heightButton);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     backButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setCornerRadius(15);
     addToGroup(backButton);
 
     QObject::connect(soundButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de son";
         Widget::sceneData.menuManager->switchMenu("SoundSettingsMenu");
-
     });
 
     QObject::connect(displayButton, &Button::clicked, []() {
@@ -62,6 +64,12 @@ void SettingsMenu::setup() {
 
     QObject::connect(languageButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de langue";
+        Widget::sceneData.menuManager->switchMenu("LanguageSettingsMenu");
+    });
+
+    QObject::connect(controlButton, &Button::clicked, []() {
+        qDebug() << "Accéder aux paramètres de Controle";
+        Widget::sceneData.menuManager->switchMenu("ControlSettingsMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, [this]() {

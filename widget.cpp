@@ -9,6 +9,10 @@
 #include "Game/Menus/SettingsMenu.h"
 #include "Game/Menus/SoundSettingsMenu.h"
 #include "Game/Menus/DisplaySettingsMenu.h"
+#include "Game/Menus/LanguageSettingsMenu.h"
+#include "Game/Menus/ControlSettingsMenu.h"
+#include "Game/Menus/SoloSettingsMenu.h"
+#include "Game/Menus/MultiSettingsMenu.h"
 
 Widget::SceneData Widget::sceneData;
 
@@ -23,8 +27,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.width = width;
     sceneData.height = height;
 
-    setFixedSize(sceneData.width, sceneData.height);
-
+    setFixedSize(sceneData.width, sceneData.height);    
     sceneData.scene = new QGraphicsScene(this);
     sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);
 
@@ -62,7 +65,10 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu(sceneData.scene, sceneData.menuManager));
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu(sceneData.scene, sceneData.menuManager));
     sceneData.menuManager->addMenu("DisplaySettingsMenu", new DisplaySettingsMenu(sceneData.scene, sceneData.menuManager));
-
+    sceneData.menuManager->addMenu("LanguageSettingsMenu", new LanguageSettingsMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.menuManager->addMenu("ControlSettingsMenu", new ControlSettingsMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu(sceneData.scene, sceneData.menuManager));
+    sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu(sceneData.scene, sceneData.menuManager));
 
     sceneData.menuManager->switchMenu("MainMenu");
 

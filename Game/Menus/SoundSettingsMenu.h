@@ -16,23 +16,23 @@ public:
     explicit SoundSettingsMenu(QGraphicsScene *scene, MenuManager *menuManager);
     void setup() override;
 
-    Text *volumeLabel;
-    Button *backButton;
-
-    Button *soundButton;
-
-    Slider *musicSlider;
-    Slider *soundEffectSlider;
-    Slider *gameSoundSlider;
+    Panel *background;
+    Panel *backgroundMenu;
 
     Text *gameSoundText;
     Text *musicText;
     Text *soundEffectText;
 
-    Text *gameSoundValue;
-    Text *musicValue;
-    Text *soundEffectValue;
+    Button *gameSoundButton;
+    Button *musicButton;
+    Button *soundEffectButton;
+    Button *backButton;
 
-    Panel *panel;
+    Slider *gameSoundSlider;
+    Text *gameSoundValue;
+    Slider *musicSlider;
+    Text *musicValue;
+    Slider *soundEffectSlider;
+    Text *soundEffectValue;
 };
 #endif // SOUNDSETTINGSMENU_H
