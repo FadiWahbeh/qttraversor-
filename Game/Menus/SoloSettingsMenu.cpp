@@ -11,7 +11,7 @@ SoloSettingsMenu::SoloSettingsMenu(QGraphicsScene *scene, MenuManager *menuManag
 }
 
 void SoloSettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/2;
+    int widthButton = Widget::sceneData.width/3;
     int heightButton = Widget::sceneData.height/6 - 5;
 
     int middle = Widget::sceneData.width/2 -  widthButton/2;
@@ -20,12 +20,34 @@ void SoloSettingsMenu::setup() {
     background->setTexture(":/textures/nuage.png");
     addToGroup(background);
 
-    backgroundMenu = new Panel(middle - 15, heightButton - 10, widthButton + 30 , Widget::sceneData.height * 4/6 + heightButton/2 + 30);
+    int nbButtons = 3;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
     backgroundMenu->setTexture(":/textures/gris.png");
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
+    newGameButton = new Button("New Game", middle, backgroudMenuY + offset, widthButton, heightButton);
+    newGameButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    newGameButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    newGameButton->setCornerRadius(15);
+    addToGroup(newGameButton);
 
+    loadSaveButton = new Button("Load Save", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
+    loadSaveButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    loadSaveButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    loadSaveButton->setCornerRadius(15);
+    addToGroup(loadSaveButton);
+
+    backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 2 + offset, widthButton, heightButton);
+    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    backButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setCornerRadius(15);
+    addToGroup(backButton);
+
+    /*
     difficultyPanel = new Panel(middle, (heightButton + 5) * 2, widthButton, heightButton);
     difficultyPanel->setTexture(":/textures/gris_clair.png");
     difficultyPanel->setCornerRadius(15);
@@ -36,29 +58,11 @@ void SoloSettingsMenu::setup() {
     mapLevelPanel->setCornerRadius(15);
     addToGroup(mapLevelPanel);
 
-    newGameButton = new Button("New Game", middle, (heightButton + 5), widthButton, heightButton);
-    newGameButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    newGameButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
-    newGameButton->setCornerRadius(15);
-    addToGroup(newGameButton);
-
     difficultyText = new Text("Difficulty", middle + 5, (heightButton + 5) * 2 + heightButton / 3, 16);
     addToGroup(difficultyText);
 
     mapLevelText = new Text("Map/Level", middle + 5, (heightButton + 5) * 3 + heightButton / 3, 16);
-    addToGroup(mapLevelText);
-
-    loadSaveButton = new Button("Load Save", middle, (heightButton +5) * 4, widthButton, heightButton);
-    loadSaveButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    loadSaveButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
-    loadSaveButton->setCornerRadius(15);
-    addToGroup(loadSaveButton);
-
-    backButton = new Button("Back", middle, (heightButton + 5) * 5, widthButton, heightButton/2);
-    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
-    backButton->setCornerRadius(15);
-    addToGroup(backButton);
+    addToGroup(mapLevelText);*/
 
     QObject::connect(newGameButton, &Button::clicked, [this]() {
         qDebug() << "Lancement du jeu...";

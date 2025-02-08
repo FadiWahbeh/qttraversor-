@@ -20,12 +20,34 @@ void MultiSettingsMenu::setup() {
     background->setTexture(":/textures/nuage.png");
     addToGroup(background);
 
-    backgroundMenu = new Panel(middle - 15, heightButton - 10, widthButton + 30 , Widget::sceneData.height * 4/6 + heightButton/2 + 30);
+    int nbButtons = 3;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset , backgroudMenuHeight);
     backgroundMenu->setTexture(":/textures/gris.png");
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    numberPanel = new Panel(middle, (heightButton + 5) * 2, widthButton, heightButton);
+    createPartyButton = new Button("Create Party", middle, backgroudMenuY + offset, widthButton, heightButton);
+    createPartyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    createPartyButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    createPartyButton->setCornerRadius(15);
+    addToGroup(createPartyButton);
+
+    joinPartyButton = new Button("Join Party", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
+    joinPartyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    joinPartyButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    joinPartyButton->setCornerRadius(15);
+    addToGroup(joinPartyButton);
+
+    backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 2 + offset, widthButton, heightButton);
+    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    backButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setCornerRadius(15);
+    addToGroup(backButton);
+
+    /*numberPanel = new Panel(middle, (heightButton + 5) * 2, widthButton, heightButton);
     numberPanel->setTexture(":/textures/gris_clair.png");
     numberPanel->setCornerRadius(15);
     addToGroup(numberPanel);
@@ -40,12 +62,6 @@ void MultiSettingsMenu::setup() {
     mapLevelPanel->setCornerRadius(15);
     addToGroup(mapLevelPanel);
 
-    createGameButton = new Button("Create Game", middle, (heightButton + 5), widthButton, heightButton);
-    createGameButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    createGameButton->setTexture(":/textures/gris_plus_clair.png", ":/textures/gris_clair.png", ":/textures/wall.png");
-    createGameButton->setCornerRadius(15);
-    addToGroup(createGameButton);
-
     numberText = new Text("number", middle + 5, (heightButton + 5) * 2 + heightButton / 3, 16);
     addToGroup(numberText);
 
@@ -53,16 +69,10 @@ void MultiSettingsMenu::setup() {
     addToGroup(difficultyText);
 
     mapLevelText = new Text("Map/Level", middle + 5, (heightButton + 5) * 4 + heightButton / 3, 16);
-    addToGroup(mapLevelText);
+    addToGroup(mapLevelText);*/
 
-    backButton = new Button("Back", middle, (heightButton + 5) * 5, widthButton, heightButton/2);
-    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/gris_plus_clair.png", ":/textures/gris_clair.png", ":/textures/wall.png");
-    backButton->setCornerRadius(15);
-    addToGroup(backButton);
-
-    QObject::connect(createGameButton, &Button::clicked, []() {
-        qDebug() << "Création du serveur";
+    QObject::connect(createPartyButton, &Button::clicked, []() {
+        qDebug() << "Création de la partie";
     });
 
     QObject::connect(backButton, &Button::clicked, []() {

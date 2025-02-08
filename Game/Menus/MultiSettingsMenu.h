@@ -18,15 +18,16 @@ public:
     Panel *background;
     Panel *backgroundMenu;
 
-    Panel *numberPanel;
+    Button *createPartyButton;
+    Button *joinPartyButton;
+
+    /*Panel *numberPanel;
     Panel *difficultyPanel;
     Panel *mapLevelPanel;
-
-    Button *createGameButton;
     
     Text *numberText;
     Text *difficultyText;
-    Text *mapLevelText;
+    Text *mapLevelText;*/
 
     Button *backButton;
 };
