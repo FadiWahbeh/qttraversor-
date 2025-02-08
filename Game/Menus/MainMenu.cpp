@@ -38,7 +38,7 @@ void MainMenu::setup() {
 
     playSoloButton = new Button("Solo", middle, heightButton +5, widthButton, heightButton);
     playSoloButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    playSoloButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    playSoloButton->setTexture(":/textures/broken_button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playSoloButton->setCornerRadius(15);
     addToGroup(playSoloButton);
 
@@ -50,7 +50,7 @@ void MainMenu::setup() {
 
     aboutButton = new Button("About", middle, (heightButton + 5) * 3, widthButton, heightButton);
     aboutButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    aboutButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    aboutButton->setTexture(":/textures/broken_button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     aboutButton->setCornerRadius(15);
     addToGroup(aboutButton);
 
@@ -60,10 +60,10 @@ void MainMenu::setup() {
     exitButton->setCornerRadius(15);
     addToGroup(exitButton);
 
-    QStringList options = { "Option 1", "Option 2", "Option 3" };
+    /*QStringList options = { "Option 1", "Option 2", "Option 3" };
     choice = new MultiChoiceButton(10, 300, 200, 40, options);
     choice->setTexture(":/textures/button.png", ":/textures/checkbox_blue_crossed.png", ":/textures/checkbox_blue_crossed.png");
-    addToGroup(choice);
+    addToGroup(choice);*/
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";

@@ -17,3 +17,18 @@ void Text::setFontSize(int fontSize) {
     setFont(font);
 }
 
+void Text::setFontFamily(const QString &fontFamily) {
+    QFont font = this->font();
+    font.setFamily(fontFamily);
+    setFont(font);
+}
+
+void Text::setTextColor(const QColor &color) {
+    setDefaultTextColor(color);
+}
+
+void Text::setBold(bool bold) {
+    QFont font = this->font();
+    font.setBold(bold);
+    setFont(font);
+}

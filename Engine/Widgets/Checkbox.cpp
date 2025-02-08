@@ -15,13 +15,13 @@ void Checkbox::setTexture(const QString &checkboxTexturePath, const QString &act
 {
     checkboxTexture = QPixmap(checkboxTexturePath);
     if (!checkboxTexture.isNull()) {
-        checkboxTexture = QPixmap(checkboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        checkboxTexture = QPixmap(checkboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation));
         brush.setTexture(checkboxTexture);
     }
 
     activeCheckboxTexture = QPixmap(activeCheckboxTexturePath);
     if (!activeCheckboxTexture.isNull()) {
-        activeCheckboxTexture = QPixmap(activeCheckboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+        activeCheckboxTexture = QPixmap(activeCheckboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation));
     }
 }
 

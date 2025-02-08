@@ -26,19 +26,19 @@ QRectF MultiChoiceButton::boundingRect() const {
 void MultiChoiceButton::setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath) {
     middleTexture = QPixmap(middleTexturePath);
     if (!middleTexture.isNull()) {
-        middleTexture = middleTexture.scaled(textRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        middleTexture = middleTexture.scaled(textRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
         middleRectBrush.setTexture(middleTexture);
     }
 
     leftButtonTexture = QPixmap(leftButtonTexturePath);
     if (!leftButtonTexture.isNull()) {
-        leftButtonTexture = leftButtonTexture.scaled(leftButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        leftButtonTexture = leftButtonTexture.scaled(leftButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
         leftRectBrush.setTexture(leftButtonTexture);
     }
 
     rightButtonTexture = QPixmap(rightButtonTexturePath);
     if (!rightButtonTexture.isNull()) {
-        rightButtonTexture = rightButtonTexture.scaled(rightButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        rightButtonTexture = rightButtonTexture.scaled(rightButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
         rightRectBrush.setTexture(rightButtonTexture);
     }
 }
@@ -69,7 +69,7 @@ void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem 
         painter->drawPixmap(textureRect, middleTexture);
     }
 
-    painter->setPen(Qt::black);
+    //painter->setPen(Qt::black);
     painter->drawText(textRect, Qt::AlignCenter, options.isEmpty() ? "N/A" : options[currentIndex]);
 
     painter->setBrush(rightRectBrush);

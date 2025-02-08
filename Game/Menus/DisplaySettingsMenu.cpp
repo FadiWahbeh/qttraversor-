@@ -24,18 +24,18 @@ void DisplaySettingsMenu::setup() {
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    fullScreenButton = new Text("FullScreen", middle + 5, 3 * heightButton / 2 - 5, 16);
-    addToGroup(fullScreenButton);
+    //fullScreenButton = new Text("FullScreen", middle + 5, 3 * heightButton / 2 - 5, 16);
+    //addToGroup(fullScreenButton);
 
     fullScreenCheckbox = new Checkbox(middle + widthButton * 1.7, 3 * heightButton / 2, heightButton/3, heightButton/3);
     fullScreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
     addToGroup(fullScreenCheckbox);
 
-    borderScreenButton = new Text("Border Screen", middle + 5, 5 * heightButton / 2 - 5, 16);
-    addToGroup(borderScreenButton);
+    //borderScreenButton = new Text("Border Screen", middle + 5, 5 * heightButton / 2 - 5, 16);
+    //addToGroup(borderScreenButton);
 
-    choiceColorButton = new Text("Choice Color", middle + 5, 7 * heightButton / 2 - 5, 16);
-    addToGroup(choiceColorButton);
+    //choiceColorButton = new Text("Choice Color", middle + 5, 7 * heightButton / 2 - 5, 16);
+    //addToGroup(choiceColorButton);
 
     backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);

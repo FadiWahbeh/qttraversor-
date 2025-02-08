@@ -30,8 +30,8 @@ void ControlSettingsMenu::setup() {
     UpButton->setCornerRadius(15);
     addToGroup(UpButton);
 
-    UpButtonValue = new Text("Z", middle + 5 + widthButton*1.5, 3 * heightButton / 2 - 5, 16);
-    addToGroup(UpButtonValue);
+    //UpButtonValue = new Text("Z", middle + 5 + widthButton*1.5, 3 * heightButton / 2 - 5, 16);
+    //addToGroup(UpButtonValue);
 
     DownButton = new Button("DownButton", middle + 5, 4 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
     DownButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
@@ -39,8 +39,8 @@ void ControlSettingsMenu::setup() {
     DownButton->setCornerRadius(15);
     addToGroup(DownButton);
 
-    DownButtonValue = new Text("S", middle + 5 + widthButton*1.5, 4 * heightButton / 2 - 5, 16);
-    addToGroup(DownButtonValue);
+    //DownButtonValue = new Text("S", middle + 5 + widthButton*1.5, 4 * heightButton / 2 - 5, 16);
+    //addToGroup(DownButtonValue);
 
     LeftButton = new Button("LeftButton", middle + 5, 5 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
     LeftButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
@@ -48,8 +48,8 @@ void ControlSettingsMenu::setup() {
     LeftButton->setCornerRadius(15);
     addToGroup(LeftButton);
 
-    LeftButtonValue = new Text("Q", middle + 5 + widthButton*1.5, 5 * heightButton / 2 - 5, 16);
-    addToGroup(LeftButtonValue);
+    //LeftButtonValue = new Text("Q", middle + 5 + widthButton*1.5, 5 * heightButton / 2 - 5, 16);
+    //addToGroup(LeftButtonValue);
 
     RightButton = new Button("RightButton", middle + 5, 6 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
     RightButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
@@ -57,8 +57,8 @@ void ControlSettingsMenu::setup() {
     RightButton->setCornerRadius(15);
     addToGroup(RightButton);
 
-    RightButtonValue = new Text("D", middle + 5 + widthButton*1.5, 6 * heightButton / 2 - 5, 16);
-    addToGroup(RightButtonValue);
+    //RightButtonValue = new Text("D", middle + 5 + widthButton*1.5, 6 * heightButton / 2 - 5, 16);
+    //addToGroup(RightButtonValue);
 
     backButton = new Button("Retour", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);

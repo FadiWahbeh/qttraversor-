@@ -10,6 +10,9 @@ public:
 
     void setText(const QString &text);
     void setFontSize(int fontSize);
+    void setFontFamily(const QString &fontFamily);
+    void setTextColor(const QColor &color);
+    void setBold(bool bold);
 };
 
 #endif // TEXT_H

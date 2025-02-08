@@ -16,7 +16,7 @@ void Panel::setColor(const QColor &color) {
 void Panel::setTexture(const QString &texturePath) {
     QPixmap texture(texturePath);
     if (!texture.isNull()) {
-        texture = texture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        texture = texture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
         brush.setTexture(texture);
         setBrush(brush);
     }

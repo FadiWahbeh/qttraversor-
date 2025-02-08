@@ -7,7 +7,6 @@
 #include <QBrush>
 #include <QFont>
 #include <QObject>
-#include <QGraphicsTextItem>
 #include <QString>
 
 class Button : public QObject, public QGraphicsRectItem
@@ -35,7 +34,7 @@ protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
-    QGraphicsTextItem *textItem;
+    QString buttonText;
 
     QColor backgroundColor;
     QColor hoverColor;

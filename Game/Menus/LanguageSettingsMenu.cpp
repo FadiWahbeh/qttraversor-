@@ -24,11 +24,11 @@ void LanguageSettingsMenu::setup() {
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    voiceText = new Text("Voice", middle + 5, 3 * heightButton / 2 - 5, 16);
-    addToGroup(voiceText);
+    //voiceText = new Text("Voice", middle + 5, 3 * heightButton / 2 - 5, 16);
+    //addToGroup(voiceText);
 
-    subTittleText = new Text("SubTittle", middle + 5, 5 * heightButton / 2 - 5, 16);
-    addToGroup(subTittleText);
+    //subTittleText = new Text("SubTittle", middle + 5, 5 * heightButton / 2 - 5, 16);
+    //addToGroup(subTittleText);
 
     backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);

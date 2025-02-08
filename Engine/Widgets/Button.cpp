@@ -3,17 +3,11 @@
 #include <QPainter>
 
 Button::Button(const QString &text, qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
-    : QGraphicsRectItem(0, 0, width, height, parent), backgroundColor(Qt::blue), hoverColor(Qt::darkBlue), textColor(Qt::white), brush(Qt::blue), cornerRadius(5) {
+    : QGraphicsRectItem(0, 0, width, height, parent), buttonText(text), backgroundColor(Qt::blue), hoverColor(Qt::darkBlue), textColor(Qt::black), brush(Qt::blue), cornerRadius(5)
+{
     setPos(x, y);
-    textItem = new QGraphicsTextItem(text, this);
-    QFont font("Arial", 14);
-    textItem->setFont(font);
-    textItem->setDefaultTextColor(textColor);
 
-    QRectF textRect = textItem->boundingRect();
-    textItem->setPos((rect().width() - textRect.width()) / 2, (rect().height() - textRect.height()) / 2);
-
-    setColors(backgroundColor, hoverColor, textColor);
+    //setColors(backgroundColor, hoverColor, textColor);
     brush.setColor(backgroundColor);
     setBrush(brush);
 
@@ -23,31 +17,30 @@ Button::Button(const QString &text, qreal x, qreal y, qreal width, qreal height,
 }
 
 void Button::setText(const QString &text) {
-    textItem->setPlainText(text);
-    QRectF textRect = textItem->boundingRect();
-    textItem->setPos((rect().width() - textRect.width()) / 2, (rect().height() - textRect.height()) / 2);
+    buttonText = text;
 }
 
 void Button::setColors(const QColor &bgColor, const QColor &hoverColor, const QColor &textColor) {
     this->backgroundColor = bgColor;
     this->hoverColor = hoverColor;
     this->textColor = textColor;
+
     brush.setColor(backgroundColor);
-    textItem->setDefaultTextColor(textColor);
+
     update();
 }
 
 void Button::setTexture(const QString &bgTexturePath, const QString &hoverTexturePath, const QString &pressedTexturePath) {
     if (!bgTexturePath.isEmpty()) {
-        bgTexture = QPixmap(bgTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        bgTexture = QPixmap(bgTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
     }
 
     if (!hoverTexturePath.isEmpty()) {
-        hoverTexture = QPixmap(hoverTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        hoverTexture = QPixmap(hoverTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
     }
 
     if (!pressedTexturePath.isEmpty()) {
-        pressedTexture = QPixmap(pressedTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        pressedTexture = QPixmap(pressedTexturePath).scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
     }
 
     if (!bgTexture.isNull()) {
@@ -73,6 +66,18 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     painter->setBrush(brush);
     painter->setPen(Qt::NoPen);
     painter->drawPath(path);
+
+    QFont font("Times New Roman", 14);
+    font.setBold(true);
+
+    painter->setPen(QPen(textColor));
+    painter->setFont(font);
+
+    QRectF textRect = painter->fontMetrics().boundingRect(buttonText);
+    qreal xPos = (rect().width() - textRect.width()) / 2;
+    qreal yPos = (rect().height() - textRect.height()) / 2 + textRect.height()/2;
+
+    painter->drawText(xPos, yPos, buttonText);
 
     //painter->setPen(QPen(Qt::red, 2));
     //painter->drawRect(rect());
