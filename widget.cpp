@@ -47,7 +47,9 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     if (!QFile::exists(configPath)) {
         qDebug() << "Fichier de configuration non trouvé, création...";
-        sceneData.settings->setValue("splashscreen/path", ":/textures/oui.png");
+        sceneData.settings->setValue("splashscreen/path", ":/textures/splash_screen.png");
+        sceneData.settings->setValue("application/fullscreen", false);
+        sceneData.settings->setValue("application/resolution", "720x480");
         sceneData.settings->sync();
     }
 
@@ -162,12 +164,17 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
         } else {
             sceneData.widget->showNormal();
         }
+
+        sceneData.settings->setValue("application/fullscreen", fullscreen);
     }
 
     if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
         sceneData.widget->setFixedSize(newSize.first, newSize.second); // or resize
         sceneData.width = newSize.first;
         sceneData.height = newSize.second;
+
+        sceneData.settings->setValue("application/resolution", resolution);
+
         sceneData.menuManager->resizeMenu();
     }
 }
