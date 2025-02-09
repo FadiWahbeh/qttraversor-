@@ -12,6 +12,7 @@ public:
     virtual ~Menu();
 
     virtual void setup() = 0;
+    virtual void resize() = 0;
     void clear();
 };
 

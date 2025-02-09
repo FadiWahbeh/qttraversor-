@@ -43,6 +43,31 @@ void MultiChoiceButton::setTexture(const QString &middleTexturePath, const QStri
     }
 }
 
+void MultiChoiceButton::setMultiChoiceButtonPos(qreal x, qreal y)
+{
+    QGraphicsItem::setPos(x, y);
+}
+
+void MultiChoiceButton::setMultiChoiceButtonSize(qreal width, qreal height)
+{
+    qreal buttonWidth = width * 0.2;
+    qreal textWidth = width * 0.6;
+
+    leftButtonRect = QRectF(0, 0, buttonWidth, height);
+    textRect = QRectF(0 + buttonWidth, 0, textWidth, height);
+    rightButtonRect = QRectF(0 + buttonWidth + textWidth, 0, buttonWidth, height);
+
+    if (!leftButtonTexture.isNull()) {
+        leftButtonTexture = leftButtonTexture.scaled(leftButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+        leftRectBrush.setTexture(leftButtonTexture);
+    }
+
+    if (!rightButtonTexture.isNull()) {
+        rightButtonTexture = rightButtonTexture.scaled(rightButtonRect.size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+        rightRectBrush.setTexture(rightButtonTexture);
+    }
+}
+
 void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
     Q_UNUSED(option);
     Q_UNUSED(widget);
@@ -71,7 +96,7 @@ void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem 
         painter->drawPixmap(textureRect, middleTexture);
     }
 
-    QFont font("Times New Roman", 12);
+    QFont font("Times New Roman", textRect.size().width()/8);
     font.setBold(true);
 
     painter->setFont(font);

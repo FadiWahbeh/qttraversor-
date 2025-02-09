@@ -15,6 +15,9 @@ public:
 
     void setTexture(const QString &checkboxTexturePath, const QString &activeCheckboxTexturePath);
 
+    void setCheckboxPos(qreal x, qreal y);
+    void setCheckboxSize(qreal width, qreal height);
+
 signals:
     void toggled(bool checked);
 

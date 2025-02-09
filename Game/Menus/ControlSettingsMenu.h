@@ -11,6 +11,7 @@ class ControlSettingsMenu : public Menu {
 public:
     explicit ControlSettingsMenu();
     void setup() override;
+    void resize() override;
 
     Panel *background;
     Panel *backgroundMenu;

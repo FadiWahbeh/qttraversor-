@@ -55,6 +55,34 @@ void Button::setCornerRadius(qreal radius) {
     update();
 }
 
+void Button::setButtonPos(qreal x, qreal y)
+{
+    QGraphicsRectItem::setPos(x, y);
+}
+
+void Button::setButtonSize(qreal width, qreal height)
+{
+    QRectF rect = this->rect();
+    rect.setSize(QSizeF(width, height));
+    this->setRect(rect);
+
+    if (!bgTexture.isNull()) {
+        bgTexture = bgTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+    }
+
+    if (!hoverTexture.isNull()) {
+        hoverTexture = hoverTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+    }
+
+    if (!pressedTexture.isNull()) {
+        pressedTexture = pressedTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+    }
+
+    if (!bgTexture.isNull()) {
+        brush.setTexture(bgTexture);
+    }
+}
+
 void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
     Q_UNUSED(option);
     Q_UNUSED(widget);
@@ -67,7 +95,7 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     painter->setPen(Qt::NoPen);
     painter->drawPath(path);
 
-    QFont font("Times New Roman", 14);
+    QFont font("Times New Roman", rect().width()/12);
     font.setBold(true);
 
     painter->setPen(QPen(textColor));

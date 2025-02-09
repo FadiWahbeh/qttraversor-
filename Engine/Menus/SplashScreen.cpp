@@ -10,7 +10,7 @@ SplashScreen::SplashScreen() : Menu() {
 
 void SplashScreen::setup()
 {
-    QString splashScreenPath = Widget::sceneData.settings->value("splashscreen/path", ":/textures/oui.png").toString();
+    QString splashScreenPath = Widget::sceneData.settings->value("splashscreen/path", ":/textures/splash_screen.jpg").toString();
 
     splashScreen = new Panel(0, 0, Widget::sceneData.width, Widget::sceneData.height);
     splashScreen->setTexture(splashScreenPath);
@@ -44,4 +44,9 @@ void SplashScreen::fadeOut() {
 void SplashScreen::onTimeout()
 {
     Widget::sceneData.menuManager->switchMenu("MainMenu");
+}
+
+void SplashScreen::resize()
+{
+
 }

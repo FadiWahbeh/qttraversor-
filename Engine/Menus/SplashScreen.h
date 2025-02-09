@@ -13,7 +13,9 @@ class SplashScreen : public QObject, public Menu {
 
 public:
     explicit SplashScreen();
+
     void setup() override;
+    void resize() override;
 
 private slots:
     void onTimeout();

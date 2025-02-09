@@ -24,3 +24,19 @@ void MenuManager::switchMenu(const QString &name) {
         Widget::sceneData.scene->addItem(currentMenu);
     }
 }
+
+void MenuManager::resizeMenu()
+{
+    qDebug() << "Nombre de menus:" << menus.size();
+
+    for (auto it = menus.begin(); it != menus.end(); ++it) {
+        qDebug() << "Vérification du menu:" << it.key();
+
+        if (!it.value()) {  // Vérifie si le pointeur est nul
+            qWarning() << "Menu invalide (nullptr) détecté pour:" << it.key();
+            continue;
+        }
+
+        it.value()->resize();  // Appel de la méthode resize() de Menu
+    }
+}

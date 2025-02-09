@@ -16,6 +16,9 @@ public:
     void setColor(const QColor &color);
     void setTexture(const QString &texturePath);
 
+    void setPanelPos(qreal x, qreal y);
+    void setPanelSize(qreal width, qreal height);
+
     void setCornerRadius(qreal radius);
 
     qreal customOpacity() const { return m_opacity; }
@@ -29,9 +32,8 @@ protected:
 
 private:
     QBrush brush;
-
+    QPixmap texture;
     qreal cornerRadius;
-
     qreal m_opacity;
 };
 

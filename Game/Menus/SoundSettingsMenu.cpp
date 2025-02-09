@@ -82,3 +82,8 @@ void SoundSettingsMenu::setup() {
         soundEffectValue->setText(QString::number(int(value*100)));
     });
 }
+
+void SoundSettingsMenu::resize()
+{
+
+}

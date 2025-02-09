@@ -13,6 +13,7 @@ public:
 
     void addMenu(const QString &name, Menu *menu);
     void switchMenu(const QString &name);
+    void resizeMenu();
 private:
     QMap<QString, Menu*> menus;
     Menu *currentMenu;

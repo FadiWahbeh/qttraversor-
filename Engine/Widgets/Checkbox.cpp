@@ -25,6 +25,41 @@ void Checkbox::setTexture(const QString &checkboxTexturePath, const QString &act
     }
 }
 
+void Checkbox::setCheckboxPos(qreal x, qreal y)
+{
+    QGraphicsRectItem::setPos(x, y);
+}
+
+void Checkbox::setCheckboxSize(qreal width, qreal height)
+{
+    QRectF rect = this->rect();
+    rect.setSize(QSizeF(width, height));
+    this->setRect(rect);
+
+    if (!checkboxTexture.isNull()) {
+        checkboxTexture = checkboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+    }
+
+    if (!activeCheckboxTexture.isNull()) {
+        activeCheckboxTexture = activeCheckboxTexture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+    }
+
+    if (checked)
+    {
+        if (!activeCheckboxTexture.isNull())
+        {
+            brush.setTexture(activeCheckboxTexture);
+        }
+    }
+    else
+    {
+        if (!checkboxTexture.isNull())
+        {
+            brush.setTexture(checkboxTexture);
+        }
+    }
+}
+
 void Checkbox::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
     Q_UNUSED(option);
     Q_UNUSED(widget);

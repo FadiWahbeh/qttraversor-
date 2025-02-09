@@ -13,6 +13,7 @@ public:
     void setFontFamily(const QString &fontFamily);
     void setTextColor(const QColor &color);
     void setBold(bool bold);
+    void setTextPos(int x, int y);
 };
 
 #endif // TEXT_H

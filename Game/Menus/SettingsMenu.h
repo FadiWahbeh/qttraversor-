@@ -4,15 +4,14 @@
 #include "Engine/Menus/Menu.h"
 
 #include "Engine/Widgets/Button.h"
-#include "Engine/Widgets/TextInput.h"
-#include "Engine/Widgets/Slider.h"
-#include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
 class SettingsMenu : public Menu {
 public:
     explicit SettingsMenu();
+
     void setup() override;
+    void resize() override;
 
 private:
     Panel *background;

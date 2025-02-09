@@ -36,6 +36,12 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.scene = new QGraphicsScene(this);
     sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);
 
+    sceneData.view = new QGraphicsView(sceneData.scene, this);
+    sceneData.view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    sceneData.view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    //sceneData.view->setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
+    //sceneData.view->translate(sceneData.view->width() / 2, sceneData.view->height() / 2);
+
     QString configPath = "settings.conf";
     sceneData.settings = new QSettings(configPath, QSettings::IniFormat);
 
@@ -76,8 +82,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.resolutions.insert("720x480", qMakePair(720, 480));
     sceneData.resolutions.insert("1280x720", qMakePair(1280, 720));
     sceneData.resolutions.insert("1920x1080", qMakePair(1920, 1080));
-
-    setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
+    sceneData.resolutions.insert("2560x1440", qMakePair(2560, 1440));
 
     sceneData.networkManager = new NetworkManager(this);
 
@@ -89,7 +94,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.menuManager = new MenuManager();
 
-    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
     sceneData.menuManager->addMenu("MainMenu", new MainMenu());
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
@@ -99,8 +104,10 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu());
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
 
-    sceneData.menuManager->switchMenu("SplashScreen");
-    //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
+    //sceneData.menuManager->switchMenu("SplashScreen");
+    sceneData.menuManager->switchMenu("DisplaySettingsMenu");
+
+    setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
 
     //sceneData.soundManager.playSound("explosion");
     //sceneData.soundManager.playSound("npc_talk");
@@ -119,11 +126,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     /////////////////////////////////////////////////////
 
-    sceneData.view = new QGraphicsView(sceneData.scene, this);
     sceneData.view->resize(this->size());
-    sceneData.view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    sceneData.view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-
     sceneData.view->show();
 
     //timer = new QTimer(this);
@@ -163,6 +166,9 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
 
     if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
         sceneData.widget->setFixedSize(newSize.first, newSize.second); // or resize
+        sceneData.width = newSize.first;
+        sceneData.height = newSize.second;
+        sceneData.menuManager->resizeMenu();
     }
 }
 

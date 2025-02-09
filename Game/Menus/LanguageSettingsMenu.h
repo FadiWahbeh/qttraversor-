@@ -11,6 +11,7 @@ class LanguageSettingsMenu : public Menu {
 public:
     explicit LanguageSettingsMenu();
     void setup() override;
+    void resize() override;
 
     Panel *background;
     Panel *backgroundMenu;

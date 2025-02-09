@@ -75,3 +75,9 @@ void SettingsMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });
 }
+
+void SettingsMenu::resize()
+{
+
+}
+

@@ -71,3 +71,8 @@ void ControlSettingsMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 }
+
+void ControlSettingsMenu::resize()
+{
+
+}

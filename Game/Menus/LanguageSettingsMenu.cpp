@@ -41,3 +41,8 @@ void LanguageSettingsMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 }
+
+void LanguageSettingsMenu::resize()
+{
+
+}

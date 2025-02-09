@@ -72,3 +72,8 @@ void SoloSettingsMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });
 }
+
+void SoloSettingsMenu::resize()
+{
+
+}

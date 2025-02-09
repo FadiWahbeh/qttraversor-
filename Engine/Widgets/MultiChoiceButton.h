@@ -18,6 +18,9 @@ public:
 
     void setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath);
 
+    void setMultiChoiceButtonPos(qreal x, qreal y);
+    void setMultiChoiceButtonSize(qreal width, qreal height);
+
     const QString& getCurrentOption();
 
 protected:

@@ -14,7 +14,7 @@ void Panel::setColor(const QColor &color) {
 }
 
 void Panel::setTexture(const QString &texturePath) {
-    QPixmap texture(texturePath);
+    texture = QPixmap(texturePath);
     if (!texture.isNull()) {
         texture = texture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
         brush.setTexture(texture);
@@ -34,6 +34,26 @@ void Panel::setCustomOpacity(qreal opacity) {
         emit opacityChanged();
     }
 }
+
+void Panel::setPanelPos(qreal x, qreal y)
+{
+    QRectF rect = this->rect();
+    rect.setRect(x, y, rect.width(), rect.height());
+    this->setRect(rect);
+}
+
+void Panel::setPanelSize(qreal width, qreal height)
+{
+    QRectF rect = this->rect();
+    rect.setSize(QSizeF(width, height));
+    this->setRect(rect);
+
+    if (!texture.isNull()) {
+        texture = texture.scaled(this->rect().size().toSize(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+        brush.setTexture(texture);
+    }
+}
+
 void Panel::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
     Q_UNUSED(option);
     Q_UNUSED(widget);

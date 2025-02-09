@@ -13,6 +13,7 @@ class DisplaySettingsMenu : public Menu {
 public:
     explicit DisplaySettingsMenu();
     void setup() override;
+    void resize() override;
 
     Panel *background;
     Panel *backgroundMenu;

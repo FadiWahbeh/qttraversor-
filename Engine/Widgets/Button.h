@@ -22,6 +22,9 @@ public:
 
     void setCornerRadius(qreal radius);
 
+    void setButtonPos(qreal x, qreal y);
+    void setButtonSize(qreal width, qreal height);
+
 signals:
     void clicked();
 

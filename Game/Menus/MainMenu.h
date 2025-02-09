@@ -4,12 +4,7 @@
 #include "Engine/Menus/Menu.h"
 
 #include "Engine/Widgets/Button.h"
-#include "Engine/Widgets/TextInput.h"
-#include "Engine/Widgets/Slider.h"
-#include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
-#include "Engine/Widgets/DropdownMenu.h"
-#include "Engine/Widgets/Checkbox.h"
 #include "Engine/Widgets/MultiChoiceButton.h"
 
 class MainMenu : public Menu {
@@ -19,6 +14,7 @@ public:
     virtual ~MainMenu();
 
     void setup() override;
+    void resize() override;
 
 private:
     Button *settingsButton;

@@ -87,3 +87,8 @@ void MultiSettingsMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });
 }
+
+void MultiSettingsMenu::resize()
+{
+
+}

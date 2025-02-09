@@ -87,3 +87,9 @@ void MainMenu::setup() {
         QApplication::quit();
     });
 }
+
+void MainMenu::resize()
+{
+
+}
+

@@ -32,3 +32,8 @@ void Text::setBold(bool bold) {
     font.setBold(bold);
     setFont(font);
 }
+
+void Text::setTextPos(int x, int y) {
+    //this->setPos(x - this->boundingRect().width() / 2, y - this->boundingRect().height() / 2);
+    QGraphicsTextItem::setPos(x, y);
+}
