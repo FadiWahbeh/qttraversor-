@@ -72,7 +72,7 @@ void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem 
     Q_UNUSED(option);
     Q_UNUSED(widget);
 
-    painter->setRenderHint(QPainter::Antialiasing);
+    //painter->setRenderHint(QPainter::NonCosmeticBrushPatterns);
     //QPen pen(Qt::black, 2);
     //painter->setPen(pen);
 
