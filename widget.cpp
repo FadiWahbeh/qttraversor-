@@ -27,10 +27,12 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 {
     ui->setupUi(this);
 
+    sceneData.widget = this;
+
     sceneData.width = width;
     sceneData.height = height;
 
-    setFixedSize(sceneData.width, sceneData.height);    
+    //setFixedSize(sceneData.width, sceneData.height);
     sceneData.scene = new QGraphicsScene(this);
     sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);
 
@@ -71,6 +73,12 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     /////////////////////////////////////////////////////
 
+    sceneData.resolutions.insert("720x480", qMakePair(720, 480));
+    sceneData.resolutions.insert("1280x720", qMakePair(1280, 720));
+    sceneData.resolutions.insert("1920x1080", qMakePair(1920, 1080));
+
+    setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
+
     sceneData.networkManager = new NetworkManager(this);
 
     sceneData.soundManager = new SoundManager();
@@ -92,6 +100,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
 
     sceneData.menuManager->switchMenu("SplashScreen");
+    //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     //sceneData.soundManager.playSound("explosion");
     //sceneData.soundManager.playSound("npc_talk");
@@ -131,6 +140,29 @@ void Widget::changeLanguage(const QString &languageCode) {
     if (translator.load(":/translations/" + languageCode + ".qm")) {
         QApplication::installTranslator(&translator);
         qDebug() << "Langue changée en" << languageCode;
+    }
+}
+
+void Widget::setResolution(bool fullscreen, const QString &resolution) {
+    if (!sceneData.resolutions.contains(resolution)) {
+        qWarning() << "Résolution non reconnue:" << resolution;
+        return;
+    }
+
+    QPair<int, int> newSize = sceneData.resolutions[resolution];
+    QSize currentSize = sceneData.widget->size();
+    bool isCurrentlyFullscreen = sceneData.widget->isFullScreen();
+
+    if (isCurrentlyFullscreen != fullscreen) {
+        if (fullscreen) {
+            sceneData.widget->showFullScreen();
+        } else {
+            sceneData.widget->showNormal();
+        }
+    }
+
+    if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
+        sceneData.widget->setFixedSize(newSize.first, newSize.second); // or resize
     }
 }
 

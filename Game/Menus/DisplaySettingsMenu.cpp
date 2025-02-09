@@ -10,42 +10,60 @@ DisplaySettingsMenu::DisplaySettingsMenu() : Menu() {
 }
 
 void DisplaySettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
+    int widthButton = Widget::sceneData.width/3;
+    int heightButton = Widget::sceneData.height/7 - 5;
 
-    int middle = Widget::sceneData.width/2 -  widthButton;
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/nuage.png");
     addToGroup(background);
 
-    backgroundMenu = new Panel(middle, heightButton + 5, widthButton*2 , Widget::sceneData.height * 4/6);
+    int nbButtons = 4;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
     backgroundMenu->setTexture(":/textures/gris.png");
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    //fullScreenButton = new Text("FullScreen", middle + 5, 3 * heightButton / 2 - 5, 16);
-    //addToGroup(fullScreenButton);
+    fullscreenText = new Text("Fullscreen", middle, backgroudMenuY + offset, 16);
+    addToGroup(fullscreenText);
 
-    fullScreenCheckbox = new Checkbox(middle + widthButton * 1.7, 3 * heightButton / 2, heightButton/3, heightButton/3);
-    fullScreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
-    addToGroup(fullScreenCheckbox);
+    fullscreenCheckbox = new Checkbox(middle * 1.5, backgroudMenuY + offset, heightButton/2.5, heightButton/2.5);
+    fullscreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
+    addToGroup(fullscreenCheckbox);
 
-    //borderScreenButton = new Text("Border Screen", middle + 5, 5 * heightButton / 2 - 5, 16);
-    //addToGroup(borderScreenButton);
+    resolutionText = new Text("Resolution", middle, backgroudMenuY + offset + heightButton + offset/2, 16);
+    addToGroup(resolutionText);
 
-    //choiceColorButton = new Text("Choice Color", middle + 5, 7 * heightButton / 2 - 5, 16);
-    //addToGroup(choiceColorButton);
+    QStringList resolutionOptions = { "720x480", "1280x720", "1920x1080" };
+    resolutionChoiceButton = new MultiChoiceButton(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2, widthButton/2, heightButton/2, resolutionOptions);
+    resolutionChoiceButton->setTexture(":/textures/button.png", ":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
+    addToGroup(resolutionChoiceButton);
 
-    backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
+    applyButton = new Button("Apply", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
+    applyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    applyButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    applyButton->setCornerRadius(15);
+    addToGroup(applyButton);
+
+    backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
+    QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
+    });
+
+    QObject::connect(applyButton, &Button::clicked, [this]() {
+        qDebug() << "Application des paramètres";
+        Widget::setResolution(fullscreenCheckbox->isChecked(), resolutionChoiceButton->getCurrentOption());
     });
 }
 

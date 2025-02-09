@@ -18,6 +18,8 @@ public:
 
     void setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath);
 
+    const QString& getCurrentOption();
+
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 

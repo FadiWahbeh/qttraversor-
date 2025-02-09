@@ -7,6 +7,7 @@
 #include "Engine/Widgets/Checkbox.h"
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
+#include "Engine/Widgets/MultiChoiceButton.h"
 
 class DisplaySettingsMenu : public Menu {
 public:
@@ -16,11 +17,16 @@ public:
     Panel *background;
     Panel *backgroundMenu;
 
-    Text *fullScreenButton;
-    Checkbox *fullScreenCheckbox;
+    Text *fullscreenText;
+    Checkbox *fullscreenCheckbox;
 
-    Text *borderScreenButton;
-    Text *choiceColorButton;
+    Text *resolutionText;
+    MultiChoiceButton *resolutionChoiceButton;
+
+    //Text *borderScreenButton;
+    //Text *choiceColorButton;
+
+    Button *applyButton;
 
     Button *backButton;
 };

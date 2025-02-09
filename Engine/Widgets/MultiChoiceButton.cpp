@@ -51,6 +51,8 @@ void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem 
     //QPen pen(Qt::black, 2);
     //painter->setPen(pen);
 
+    painter->setPen(Qt::NoPen);
+
     painter->setBrush(leftRectBrush);
     painter->drawRect(leftButtonRect);
     //painter->setPen(Qt::black);
@@ -69,8 +71,14 @@ void MultiChoiceButton::paint(QPainter *painter, const QStyleOptionGraphicsItem 
         painter->drawPixmap(textureRect, middleTexture);
     }
 
-    //painter->setPen(Qt::black);
+    QFont font("Times New Roman", 12);
+    font.setBold(true);
+
+    painter->setFont(font);
+    painter->setPen(Qt::black);
     painter->drawText(textRect, Qt::AlignCenter, options.isEmpty() ? "N/A" : options[currentIndex]);
+
+    painter->setPen(Qt::NoPen);
 
     painter->setBrush(rightRectBrush);
     painter->drawRect(rightButtonRect);
@@ -116,4 +124,9 @@ int MultiChoiceButton::getButtonClicked(const QPointF &pos) const {
         return 1;
     }
     return -1;
+}
+
+const QString& MultiChoiceButton::getCurrentOption()
+{
+    return options[currentIndex];
 }

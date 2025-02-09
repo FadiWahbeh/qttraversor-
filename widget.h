@@ -41,6 +41,10 @@ public:
 
         unsigned int width;
         unsigned int height;
+
+        QMap<QString, QPair<int, int>> resolutions;
+
+        Widget* widget;
     };
     static SceneData sceneData;
 
@@ -49,6 +53,8 @@ public:
     ~Widget();
 
     void changeLanguage(const QString &languageCode);
+
+    static void setResolution(bool fullscreen, const QString &resolution);
 
     /*enum class CellType {
         Empty,
