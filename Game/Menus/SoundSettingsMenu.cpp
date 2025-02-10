@@ -29,14 +29,14 @@ void SoundSettingsMenu::setup() {
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    //gameSoundText = new Text("Game Sound", middle + 5, 3 * heightButton / 2 - 5, 16);
-    //addToGroup(gameSoundText);
+    gameSoundText = new Text("Game Sound", middle + 5, 3 * heightButton / 2 - 5, 16);
+    addToGroup(gameSoundText);
 
-    //musicText = new Text("Music", middle + 5, 5 * heightButton / 2 - 5, 16);
-    //addToGroup(musicText);
+    musicText = new Text("Music", middle + 5, 5 * heightButton / 2 - 5, 16);
+    addToGroup(musicText);
 
-    //soundEffectText = new Text("Sound Effect", middle + 5, 7 * heightButton / 2 - 5, 16);
-    //addToGroup(soundEffectText);
+    soundEffectText = new Text("Sound Effect", middle + 5, 7 * heightButton / 2 - 5, 16);
+    addToGroup(soundEffectText);
 
     backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
@@ -47,20 +47,20 @@ void SoundSettingsMenu::setup() {
     gameSoundSlider = new Slider(sliderPos, 3 * heightButton / 2 - 5, widthSlider, heightSlider);
     addToGroup(gameSoundSlider);
 
-    //gameSoundValue = new Text("0", sliderPos - widthButton/4, 3 * heightButton / 2 - 5,  16);
-    //addToGroup(gameSoundValue);
+    gameSoundValue = new Text("0", sliderPos - widthButton/4, 3 * heightButton / 2 - 5,  16);
+    addToGroup(gameSoundValue);
 
     musicSlider = new Slider(sliderPos, 5 * heightButton / 2, widthSlider, heightSlider);
     addToGroup(musicSlider);
 
-    //musicValue = new Text("0", sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
-    //addToGroup(musicValue);
+    musicValue = new Text("0", sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
+    addToGroup(musicValue);
 
     soundEffectSlider = new Slider(sliderPos, 7 * heightButton / 2 + 5, widthSlider, heightSlider);
     addToGroup(soundEffectSlider);
 
-    //soundEffectValue = new Text("0", sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
-    //addToGroup(soundEffectValue);
+    soundEffectValue = new Text("0", sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
+    addToGroup(soundEffectValue);
 
     QObject::connect(backButton, &Button::clicked, [this]() {
         qDebug() << "Retour au menu principal";

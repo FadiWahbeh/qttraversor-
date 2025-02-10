@@ -16,15 +16,15 @@ public:
     Panel *background;
     Panel *backgroundMenu;
 
-    Button *UpButton;
-    Button *DownButton;
-    Button *LeftButton;
-    Button *RightButton;
+    Text *upButton;
+    Text *downButton;
+    Text *leftButton;
+    Text *rightButton;
 
-    Text *UpButtonValue;
-    Text *DownButtonValue;
-    Text *LeftButtonValue;
-    Text *RightButtonValue;
+    Button *upButtonValue;
+    Button *downButtonValue;
+    Button *leftButtonValue;
+    Button *rightButtonValue;
 
     Button *backButton;
 };

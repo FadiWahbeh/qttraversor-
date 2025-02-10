@@ -24,41 +24,42 @@ void ControlSettingsMenu::setup() {
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    UpButton = new Button("UpButton", middle + 5, 3 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
-    UpButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    UpButton->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
-    UpButton->setCornerRadius(15);
-    addToGroup(UpButton);
+    upButton = new Text("UpButton", middle + 5 + widthButton/4, 3 * heightButton / 2 - 5, 16);
+    addToGroup(upButton);
 
-    //UpButtonValue = new Text("Z", middle + 5 + widthButton*1.5, 3 * heightButton / 2 - 5, 16);
-    //addToGroup(UpButtonValue);
+    upButtonValue = new Button("Z", middle + 5 + widthButton*1.25, 3 * heightButton / 2 - 5, widthButton/2, heightButton/2 - 3);
+    upButtonValue->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    upButtonValue->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
+    upButtonValue->setCornerRadius(15);
+    addToGroup(upButtonValue);
 
-    DownButton = new Button("DownButton", middle + 5, 4 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
-    DownButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    DownButton->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
-    DownButton->setCornerRadius(15);
-    addToGroup(DownButton);
+    downButton = new Text("DownButton", middle + 5 + widthButton/4, 4 * heightButton / 2 - 5, 16);
+    addToGroup(downButton);
 
-    //DownButtonValue = new Text("S", middle + 5 + widthButton*1.5, 4 * heightButton / 2 - 5, 16);
-    //addToGroup(DownButtonValue);
+    downButtonValue = new Button("S", middle + 5 + widthButton*1.25, 4 * heightButton / 2 - 5, widthButton/2, heightButton/2 - 3 );
+    downButtonValue->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    downButtonValue->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
+    downButtonValue->setCornerRadius(15);
+    addToGroup(downButtonValue);
 
-    LeftButton = new Button("LeftButton", middle + 5, 5 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
-    LeftButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    LeftButton->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
-    LeftButton->setCornerRadius(15);
-    addToGroup(LeftButton);
+    leftButton = new Text("LeftButton", middle + 5 + widthButton/4, 5 * heightButton / 2 - 5, 16);
+    addToGroup(leftButton);
 
-    //LeftButtonValue = new Text("Q", middle + 5 + widthButton*1.5, 5 * heightButton / 2 - 5, 16);
-    //addToGroup(LeftButtonValue);
+    leftButtonValue = new Button("Q",  middle + 5 + widthButton*1.25, 5 * heightButton / 2 - 5, widthButton/2, heightButton/2 - 3);
+    leftButtonValue->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    leftButtonValue->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
+    leftButtonValue->setCornerRadius(15);
+    addToGroup(leftButtonValue);
 
-    RightButton = new Button("RightButton", middle + 5, 6 * heightButton / 2 - 5, widthButton, heightButton/2 - 3);
-    RightButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    RightButton->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
-    RightButton->setCornerRadius(15);
-    addToGroup(RightButton);
+    rightButton = new Text("RightButton", middle + 5 + widthButton/4, 6 * heightButton / 2 - 5, 16);
+    addToGroup(rightButton);
 
-    //RightButtonValue = new Text("D", middle + 5 + widthButton*1.5, 6 * heightButton / 2 - 5, 16);
-    //addToGroup(RightButtonValue);
+    rightButtonValue = new Button("D", middle + 5 + widthButton*1.25, 6 * heightButton / 2 - 5, widthButton/2, heightButton/2 - 3);
+    rightButtonValue->setColors(Qt::blue, Qt::darkBlue, Qt::white);
+    rightButtonValue->setTexture(":/textures/gris_clair.jpg", ":/textures/water.png", ":/textures/wall.png");
+    rightButtonValue->setCornerRadius(15);
+    addToGroup(rightButtonValue);
+
 
     backButton = new Button("Retour", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
