@@ -78,6 +78,30 @@ void SettingsMenu::setup() {
 
 void SettingsMenu::resize()
 {
+    int widthButton = Widget::sceneData.width/4;
+    int heightButton = Widget::sceneData.height/6 - 5;
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+    int nbButtons = 5;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+
+    soundButton->setButtonPos(middle, backgroudMenuY + offset + offset/2);
+    soundButton->setButtonSize(widthButton, heightButton);
+
+    displayButton->setButtonPos(middle, backgroudMenuY + offset + (heightButton + offset/2));
+    displayButton->setButtonSize(widthButton, heightButton);
+
+    languageButton->setButtonPos(middle, backgroudMenuY + offset + 2 * heightButton + offset/2);
+    languageButton->setButtonSize(widthButton, heightButton);
+
+    controlButton->setButtonPos(middle, backgroudMenuY + offset + 3 * heightButton + offset/2);
+    controlButton->setButtonSize(widthButton, heightButton);
+
+    backButton->setButtonPos(middle, backgroudMenuY + offset + 4 * heightButton + offset/2);
+    backButton->setButtonSize(widthButton, heightButton);
 
 }
 

@@ -14,6 +14,8 @@ public:
     void setCornerRadius(qreal radius);
 
     qreal getValue() const;
+    void setSliderPos(qreal x, qreal y);
+    void setSliderSize(qreal width, qreal height);
 
 signals:
     void valueChanged(qreal newValue);

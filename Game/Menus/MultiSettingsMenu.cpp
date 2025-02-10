@@ -30,19 +30,19 @@ void MultiSettingsMenu::setup() {
 
     createPartyButton = new Button("Create Party", middle, backgroudMenuY + offset, widthButton, heightButton);
     createPartyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    createPartyButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    createPartyButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     createPartyButton->setCornerRadius(15);
     addToGroup(createPartyButton);
 
     joinPartyButton = new Button("Join Party", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
     joinPartyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    joinPartyButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    joinPartyButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     joinPartyButton->setCornerRadius(15);
     addToGroup(joinPartyButton);
 
     backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 2 + offset, widthButton, heightButton);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/oui.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
@@ -90,5 +90,26 @@ void MultiSettingsMenu::setup() {
 
 void MultiSettingsMenu::resize()
 {
+    int widthButton = Widget::sceneData.width/4;
+    int heightButton = Widget::sceneData.height/6 - 5;
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+    int nbButtons = 3;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
+    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+
+    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
+    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
+
+    createPartyButton->setButtonPos(middle, backgroudMenuY + offset);
+    createPartyButton->setButtonSize(widthButton, heightButton);
+
+    joinPartyButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
+    joinPartyButton->setButtonSize(widthButton, heightButton);
+
+
+    backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
+    backButton->setButtonSize(widthButton, heightButton);
 }

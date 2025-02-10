@@ -40,26 +40,26 @@ void SoundSettingsMenu::setup() {
 
     backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setTexture(":/textures/broken_button.png", ":/textures/water.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
     gameSoundSlider = new Slider(sliderPos, 3 * heightButton / 2 - 5, widthSlider, heightSlider);
     addToGroup(gameSoundSlider);
 
-    gameSoundValue = new Text("0", sliderPos - widthButton/4, 3 * heightButton / 2 - 5,  16);
+    gameSoundValue = new Text(QString::number(gameSoundSlider->getValue() * 100), sliderPos - widthButton/4, 3 * heightButton / 2 - 5,  16);
     addToGroup(gameSoundValue);
 
     musicSlider = new Slider(sliderPos, 5 * heightButton / 2, widthSlider, heightSlider);
     addToGroup(musicSlider);
 
-    musicValue = new Text("0", sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
+    musicValue = new Text(QString::number(musicSlider->getValue() * 100), sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
     addToGroup(musicValue);
 
     soundEffectSlider = new Slider(sliderPos, 7 * heightButton / 2 + 5, widthSlider, heightSlider);
     addToGroup(soundEffectSlider);
 
-    soundEffectValue = new Text("0", sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
+    soundEffectValue = new Text(QString::number(soundEffectSlider->getValue() * 100), sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
     addToGroup(soundEffectValue);
 
     QObject::connect(backButton, &Button::clicked, [this]() {
@@ -85,5 +85,53 @@ void SoundSettingsMenu::setup() {
 
 void SoundSettingsMenu::resize()
 {
+    int widthButton = Widget::sceneData.width/4;
+    int heightButton = Widget::sceneData.height/6 - 5;
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+    int nbButtons = 4;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+
+    backgroundMenu->setPanelPos(middle - offset/2 - widthButton/2, backgroudMenuY);
+    backgroundMenu->setPanelSize(widthButton * 2 + offset, backgroudMenuHeight);
+
+    gameSoundText->setTextPos(middle - widthButton/2, 3 * heightButton / 2 - 5);
+    gameSoundText->setFontSize(widthButton/14);
+
+    musicText->setTextPos(middle - widthButton/2, 5 * heightButton / 2 - 5);
+    musicText->setFontSize(widthButton/14);
+
+    soundEffectText->setTextPos(middle - widthButton/2, 7 * heightButton / 2 - 5);
+    soundEffectText->setFontSize(widthButton/14);
+
+    gameSoundSlider->setSliderPos(middle - widthButton/2, heightButton / 2 - 5);
+
+    //-----------------------//
+
+    gameSoundValue->setTextPos(middle + widthButton/3, 3 * heightButton / 2 - 5);
+
+    musicValue->setTextPos(middle + widthButton/3, 5 * heightButton / 2 - 5);
+
+    soundEffectValue->setTextPos(middle + widthButton/3, 7 * heightButton / 2 - 5);
+
+    //-----------------------//
+
+    gameSoundSlider->setSliderPos(middle - widthButton/2, heightButton / 2 - 5);
+    gameSoundSlider->setSliderSize(widthButton/2, heightButton/4);
+
+    musicSlider->setSliderPos(middle - widthButton/2, 2 * heightButton / 2 - 5);
+    musicSlider->setSliderSize(widthButton/2, heightButton/4);
+
+    soundEffectSlider->setSliderPos(middle - widthButton/2, 3 * heightButton / 2 - 5);
+    soundEffectSlider->setSliderSize(widthButton/2, heightButton/4);
+
+    // Le problème est au dessus les 3 truc marche pas ou il sont dans les vapes
+
+
+    backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
+    backButton->setButtonSize(widthButton, heightButton);
 
 }

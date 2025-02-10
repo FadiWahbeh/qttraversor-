@@ -60,10 +60,9 @@ void ControlSettingsMenu::setup() {
     rightButtonValue->setCornerRadius(15);
     addToGroup(rightButtonValue);
 
-
     backButton = new Button("Retour", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
     backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/nuage_button.png", ":/textures/water.png", ":/textures/wall.png");
+    backButton->setTexture(":/textures/broken_button.png", ":/textures/water.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
@@ -75,5 +74,43 @@ void ControlSettingsMenu::setup() {
 
 void ControlSettingsMenu::resize()
 {
+    int widthButton = Widget::sceneData.width/4;
+    int heightButton = Widget::sceneData.height/6 - 5;
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+    int nbButtons = 4;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
+    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+
+    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
+    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
+
+    upButton->setTextPos(middle, backgroudMenuY + offset);
+    upButton->setFontSize(widthButton / 14);
+
+    upButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY + offset);
+    upButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
+
+    downButton->setTextPos(middle, backgroudMenuY * 2 + offset);
+    downButton->setFontSize(widthButton / 14);
+
+    downButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY * 2 + offset);
+    downButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
+
+    leftButton->setTextPos(middle, backgroudMenuY * 3 + offset);
+    leftButton->setFontSize(widthButton / 14);
+
+    leftButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY * 3 + offset);
+    leftButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
+
+    rightButton->setTextPos(middle, backgroudMenuY * 4 + offset);
+    rightButton->setFontSize(widthButton / 14);
+
+    rightButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY * 4 + offset);
+    rightButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
+
+    backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
+    backButton->setButtonSize(widthButton, heightButton);
 }
