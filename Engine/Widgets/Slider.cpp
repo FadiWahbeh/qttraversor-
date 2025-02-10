@@ -24,6 +24,19 @@ qreal Slider::getValue() const {
     return value;
 }
 
+void Slider::setSliderPos(qreal x, qreal y)
+{
+    QGraphicsRectItem::setPos(x, y);
+}
+
+void Slider::setSliderSize(qreal width, qreal height)
+{
+    QRectF rect = this->rect();
+    rect.setSize(QSizeF(width, height));
+    this->setRect(rect);
+}
+
+
 void Slider::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     qreal handleSize = rect().height();
     handleX = qBound(minX, event->pos().x() - handleSize / 2, maxX);
