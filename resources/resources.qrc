@@ -21,9 +21,16 @@
         <file>textures/checkbox_blue_left.png</file>
         <file>textures/checkbox_blue_right.png</file>
         <file>textures/gear.png</file>
-        <file>textures/splash_screen.jpg</file>
+        <file>textures/splash_screen.png</file>
+        <file>textures/background.png</file>
+
         <file>sounds/click.wav</file>
         <file>sounds/fire.wav</file>
         <file>sounds/water.wav</file>
+
+        <file>levels/level1.txt</file>
+        <file>levels/level2.txt</file>
+        <file>levels/level3.txt</file>
+        <file>levels/level4.txt</file>
     </qresource>
 </RCC>

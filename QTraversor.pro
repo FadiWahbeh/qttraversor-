@@ -14,11 +14,14 @@ SOURCES += \
     Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
     Game/Game.cpp \
+    Game/Level.cpp \
+    Game/Map.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
     Engine/Widgets/Checkbox.cpp \
     Engine/Widgets/DropdownMenu.cpp \
+    Game/Menus/GameMenu.cpp \
     Game/Menus/LanguageSettingsMenu.cpp \
     Game/Menus/MainMenu.cpp \
     Engine/Menus/Menu.cpp \
@@ -40,11 +43,14 @@ HEADERS += \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Game/Game.h \
+    Game/Level.h \
+    Game/Map.h \
     Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
     Engine/Widgets/Checkbox.h \
     Engine/Widgets/DropdownMenu.h \
+    Game/Menus/GameMenu.h \
     Game/Menus/LanguageSettingsMenu.h \
     Game/Menus/MainMenu.h \
     Engine/Menus/Menu.h \

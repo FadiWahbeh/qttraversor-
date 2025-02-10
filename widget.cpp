@@ -14,6 +14,7 @@
 #include "Game/Menus/ControlSettingsMenu.h"
 #include "Game/Menus/SoloSettingsMenu.h"
 #include "Game/Menus/MultiSettingsMenu.h"
+#include "Game/Menus/GameMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -96,7 +97,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.menuManager = new MenuManager();
 
-    //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
     sceneData.menuManager->addMenu("MainMenu", new MainMenu());
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
@@ -105,9 +106,10 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("ControlSettingsMenu", new ControlSettingsMenu());
     sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu());
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
+    sceneData.menuManager->addMenu("GameMenu", new GameMenu());
 
-    //sceneData.menuManager->switchMenu("SplashScreen");
-    sceneData.menuManager->switchMenu("DisplaySettingsMenu");
+    sceneData.menuManager->switchMenu("SplashScreen");
+    //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
 

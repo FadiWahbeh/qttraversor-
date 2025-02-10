@@ -15,39 +15,38 @@ MainMenu::~MainMenu() {
 void MainMenu::setup() {
     int widthButton = Widget::sceneData.width/4;
     int heightButton = Widget::sceneData.height/6 - 5;
-
     int middle = Widget::sceneData.width/2 -  widthButton/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    background->setTexture(":/textures/nuage.png");
+    background->setTexture(":/textures/background.png");
     addToGroup(background);
 
     settingsButton = new Button("", 0, 0, 60, 60);
     settingsButton->setColors(Qt::transparent, Qt::transparent, Qt::transparent);
-    settingsButton->setTexture(":/textures/engrenage.png", ":/textures/engrenage_sombre.png", "");
+    settingsButton->setTexture(":/textures/gear.png", ":/textures/gear.png", "");
     addToGroup(settingsButton);
 
     playSoloButton = new Button("Solo", middle, heightButton +5, widthButton, heightButton);
     playSoloButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    playSoloButton->setTexture(":/textures/broken_button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    playSoloButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playSoloButton->setCornerRadius(15);
     addToGroup(playSoloButton);
 
     playMultiButton = new Button("Multiplayer", middle, (heightButton + 5) * 2, widthButton, heightButton);
     playMultiButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    playMultiButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    playMultiButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playMultiButton->setCornerRadius(15);
     addToGroup(playMultiButton);
 
     aboutButton = new Button("About", middle, (heightButton + 5) * 3, widthButton, heightButton);
     aboutButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    aboutButton->setTexture(":/textures/broken_button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    aboutButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     aboutButton->setCornerRadius(15);
     addToGroup(aboutButton);
 
     exitButton = new Button("Quit", middle, (heightButton + 5) * 4, widthButton, heightButton);
     exitButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    exitButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    exitButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     exitButton->setCornerRadius(15);
     addToGroup(exitButton);
 
@@ -78,8 +77,6 @@ void MainMenu::resize() {
     int widthButton = Widget::sceneData.width/4;
     int heightButton = Widget::sceneData.height/6 - 5;
     int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
-    int offset = 30;
 
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 

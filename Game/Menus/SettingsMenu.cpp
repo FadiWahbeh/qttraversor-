@@ -17,7 +17,7 @@ void SettingsMenu::setup() {
     int middle = Widget::sceneData.width/2 -  widthButton/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    background->setTexture(":/textures/nuage.png");
+    background->setTexture(":/textures/background.png");
     addToGroup(background);
 
     soundButton = new Button("Sound",middle, heightButton + 5, widthButton, heightButton);

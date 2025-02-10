@@ -10,7 +10,7 @@ SplashScreen::SplashScreen() : Menu() {
 
 void SplashScreen::setup()
 {
-    QString splashScreenPath = Widget::sceneData.settings->value("splashscreen/path", ":/textures/splash_screen.jpg").toString();
+    QString splashScreenPath = Widget::sceneData.settings->value("splashscreen/path", ":/textures/splash_screen.png").toString();
 
     splashScreen = new Panel(0, 0, Widget::sceneData.width, Widget::sceneData.height);
     splashScreen->setTexture(splashScreenPath);

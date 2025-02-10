@@ -16,7 +16,7 @@ void SoloSettingsMenu::setup() {
     int middle = Widget::sceneData.width/2 -  widthButton/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    background->setTexture(":/textures/nuage.png");
+    background->setTexture(":/textures/background.png");
     addToGroup(background);
 
     int nbButtons = 3;
@@ -63,11 +63,12 @@ void SoloSettingsMenu::setup() {
     mapLevelText = new Text("Map/Level", middle + 5, (heightButton + 5) * 3 + heightButton / 3, 16);
     addToGroup(mapLevelText);*/
 
-    QObject::connect(newGameButton, &Button::clicked, [this]() {
+    QObject::connect(newGameButton, &Button::clicked, []() {
         qDebug() << "Lancement du jeu...";
+        Widget::sceneData.menuManager->switchMenu("GameMenu");
     });
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
+    QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });
