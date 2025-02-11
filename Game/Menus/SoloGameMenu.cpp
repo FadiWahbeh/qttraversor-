@@ -55,7 +55,7 @@ void SoloGameMenu::setup() {
     difficultyText = new Text("Difficulty", middle, backgroudMenuY + offset + 2 * (heightButton + offset) - heightButton/4, 16);
     addToGroup(difficultyText);
 
-    QStringList difficultyChoiceOption = { "Easy", "Normal", "Hard" };
+    QStringList difficultyChoiceOption = { "Normal", "Hard", "Easy" };
 
     difficultyChoiceButton = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + 2 * offset + 2 * heightButton, widthButton * 1/2, heightButton * 1/2, difficultyChoiceOption);
     difficultyChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
