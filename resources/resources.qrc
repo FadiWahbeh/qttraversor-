@@ -33,4 +33,14 @@
         <file>levels/level3.txt</file>
         <file>levels/level4.txt</file>
     </qresource>
+	<qresource prefix="/">
+		<file>textures/maps/grass_1.png</file>
+		<file>textures/maps/grass_top_1.png</file>
+		<file>textures/maps/grass_right_1.png</file>
+		<file>textures/maps/grass_bottom_1.png</file>
+		<file>textures/maps/grass_right_bottom_1.png</file>
+		<file>textures/maps/grass_right_top_1.png</file>
+		<file>textures/maps/grass_left_top_1.png</file>
+		<file>textures/maps/grass_left_bottom_1.png</file>
+    </qresource>
 </RCC>

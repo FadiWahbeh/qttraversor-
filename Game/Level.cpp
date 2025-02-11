@@ -21,43 +21,21 @@ void Level::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWi
     Q_UNUSED(option);
     Q_UNUSED(widget);
 
+    painter->setRenderHint(QPainter::SmoothPixmapTransform, false);
+
     for (int row = 0; row < tileData.size(); ++row) {
         for (int col = 0; col < tileData[row].size(); ++col) {
             int tileIndex = tileData[row][col];
             if (tileIndex >= 0 && tileIndex < textures.size()) {
-                //painter->drawPixmap(col * tileSize, row * tileSize, tileSize, tileSize, textures[tileIndex]);
-
                 int rows = tileData.size();
                 int cols = tileData[row].size();
-                qreal cellWidth = Widget::sceneData.scene->width() / cols;
-                qreal cellHeight = Widget::sceneData.scene->height() / rows;
+                int cellWidth = std::round(Widget::sceneData.scene->width() / cols);
+                int cellHeight = std::round(Widget::sceneData.scene->height() / rows);
 
-                painter->drawPixmap(col * cellWidth, row * cellHeight, cellWidth, cellHeight, textures[tileIndex]);
+                painter->drawPixmap(int(col * cellWidth), int(row * cellHeight), cellWidth, cellHeight, textures[tileIndex]);
             }
         }
     }
-    /*
-    int rows = grid.size();
-    int cols = grid[0].size();
-    qreal cellWidth = sceneData.scene->width() / cols;
-    qreal cellHeight = sceneData.scene->height() / rows;
-
-    for (int row = 0; row < rows; ++row) {
-        for (int col = 0; col < cols; ++col) {
-            CellType cellType = grid[row][col];
-
-            QGraphicsRectItem *cell = new QGraphicsRectItem(col * cellWidth, row * cellHeight, cellWidth, cellHeight);
-
-            QPixmap texture = textures[cellType];
-            QBrush brush(texture);
-            brush.setTransform(QTransform().scale(cellWidth / texture.width(), cellHeight / texture.height()));
-            cell->setBrush(brush);
-            cell->setPen(Qt::NoPen);
-
-            gridGroup->addToGroup(cell);
-        }
-    }
-*/
 }
 
 void Level::loadLevel(const QString &filePath) {
@@ -85,6 +63,15 @@ void Level::loadLevel(const QString &filePath) {
         QPixmap(":/textures/nuage.png"),
         QPixmap(":/textures/water.png"),
         QPixmap(":/textures/oui.png"),
-        QPixmap(":/textures/wall.png")
+        QPixmap(":/textures/wall.png"),
+
+        QPixmap(":/textures/maps/grass_1.png"),
+        QPixmap(":/textures/maps/grass_top_1.png"),
+        QPixmap(":/textures/maps/grass_right_1.png"),
+        QPixmap(":/textures/maps/grass_bottom_1.png"),
+        QPixmap(":/textures/maps/grass_right_bottom_1.png"),
+        QPixmap(":/textures/maps/grass_right_top_1.png"),
+        QPixmap(":/textures/maps/grass_left_top_1.png"),
+        QPixmap(":/textures/maps/grass_left_bottom_1.png")
     };
 }
