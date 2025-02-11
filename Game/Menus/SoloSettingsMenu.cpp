@@ -30,20 +30,17 @@ void SoloSettingsMenu::setup() {
     addToGroup(backgroundMenu);
 
     newGameButton = new Button("New Game", middle, backgroudMenuY + offset, widthButton, heightButton);
-    newGameButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    newGameButton->setTexture(":/textures/broken_button.png", ":/textures/water.png", ":/textures/broken_button_pressed.png");
+    newGameButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     newGameButton->setCornerRadius(15);
     addToGroup(newGameButton);
 
     loadSaveButton = new Button("Load Save", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
-    loadSaveButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    loadSaveButton->setTexture(":/textures/broken_button.png", ":/textures/water.png", ":/textures/broken_button_pressed.png");
+    loadSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     loadSaveButton->setCornerRadius(15);
     addToGroup(loadSaveButton);
 
     backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 2 + offset, widthButton, heightButton);
-    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 

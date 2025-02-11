@@ -29,20 +29,17 @@ void MultiSettingsMenu::setup() {
     addToGroup(backgroundMenu);
 
     createPartyButton = new Button("Create Party", middle, backgroudMenuY + offset, widthButton, heightButton);
-    createPartyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    createPartyButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    createPartyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     createPartyButton->setCornerRadius(15);
     addToGroup(createPartyButton);
 
     joinPartyButton = new Button("Join Party", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
-    joinPartyButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    joinPartyButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    joinPartyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     joinPartyButton->setCornerRadius(15);
     addToGroup(joinPartyButton);
 
     backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 2 + offset, widthButton, heightButton);
-    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 

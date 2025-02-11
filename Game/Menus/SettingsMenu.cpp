@@ -21,32 +21,27 @@ void SettingsMenu::setup() {
     addToGroup(background);
 
     soundButton = new Button("Sound",middle, heightButton + 5, widthButton, heightButton);
-    soundButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    soundButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    soundButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     soundButton->setCornerRadius(15);
     addToGroup(soundButton);
 
     displayButton = new Button("Display",middle, (heightButton + 5) * 2, widthButton, heightButton);
-    displayButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    displayButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    displayButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     displayButton->setCornerRadius(15);
     addToGroup(displayButton);
 
     languageButton = new Button("Language",middle, (heightButton + 5) * 3, widthButton, heightButton);
-    languageButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    languageButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    languageButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     languageButton->setCornerRadius(15);
     addToGroup(languageButton);
 
     controlButton = new Button("Control",middle, (heightButton + 5) * 4, widthButton, heightButton);
-    controlButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    controlButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    controlButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     controlButton->setCornerRadius(15);
     addToGroup(controlButton);
 
     backButton = new Button("Back",middle, (heightButton + 5) * 5, widthButton, heightButton);
-    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 

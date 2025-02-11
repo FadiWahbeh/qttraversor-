@@ -46,12 +46,12 @@ void DisplaySettingsMenu::setup() {
     addToGroup(resolutionChoiceButton);
 
     applyButton = new Button("Apply", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
-    applyButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    applyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/button_pressed.png");
     applyButton->setCornerRadius(15);
     addToGroup(applyButton);
 
     backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
-    backButton->setTexture(":/textures/button.png", ":/textures/button.png", ":/textures/button_pressed.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 

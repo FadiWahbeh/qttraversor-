@@ -48,5 +48,5 @@ void SplashScreen::onTimeout()
 
 void SplashScreen::resize()
 {
-
+    splashScreen->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 }

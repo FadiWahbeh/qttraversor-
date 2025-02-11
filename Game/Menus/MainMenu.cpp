@@ -22,30 +22,25 @@ void MainMenu::setup() {
     addToGroup(background);
 
     settingsButton = new Button("", 0, 0, 60, 60);
-    settingsButton->setColors(Qt::transparent, Qt::transparent, Qt::transparent);
     settingsButton->setTexture(":/textures/gear.png", ":/textures/gear.png", "");
     addToGroup(settingsButton);
 
     playSoloButton = new Button("Solo", middle, heightButton +5, widthButton, heightButton);
-    playSoloButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     playSoloButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playSoloButton->setCornerRadius(15);
     addToGroup(playSoloButton);
 
     playMultiButton = new Button("Multiplayer", middle, (heightButton + 5) * 2, widthButton, heightButton);
-    playMultiButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     playMultiButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playMultiButton->setCornerRadius(15);
     addToGroup(playMultiButton);
 
     aboutButton = new Button("About", middle, (heightButton + 5) * 3, widthButton, heightButton);
-    aboutButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     aboutButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     aboutButton->setCornerRadius(15);
     addToGroup(aboutButton);
 
     exitButton = new Button("Quit", middle, (heightButton + 5) * 4, widthButton, heightButton);
-    exitButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
     exitButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     exitButton->setCornerRadius(15);
     addToGroup(exitButton);

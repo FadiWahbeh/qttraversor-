@@ -39,8 +39,7 @@ void SoundSettingsMenu::setup() {
     addToGroup(soundEffectText);
 
     backButton = new Button("Back", middle + widthButton/2, (heightButton + 5) * 4 + heightButton/4, widthButton, heightButton/2);
-    backButton->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-    backButton->setTexture(":/textures/broken_button.png", ":/textures/water.png", ":/textures/broken_button_pressed.png");
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
@@ -62,7 +61,7 @@ void SoundSettingsMenu::setup() {
     soundEffectValue = new Text(QString::number(soundEffectSlider->getValue() * 100), sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
     addToGroup(soundEffectValue);
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
+    QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
@@ -85,51 +84,41 @@ void SoundSettingsMenu::setup() {
 
 void SoundSettingsMenu::resize()
 {
-    int widthButton = Widget::sceneData.width/4;
+    int widthButton = Widget::sceneData.width/3;
     int heightButton = Widget::sceneData.height/6 - 5;
     int middle = Widget::sceneData.width/2 -  widthButton/2;
     int nbButtons = 4;
     int offset = 30;
     int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+    int fontSize = widthButton/16;
 
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 
-    backgroundMenu->setPanelPos(middle - offset/2 - widthButton/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton * 2 + offset, backgroudMenuHeight);
+    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
+    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
-    gameSoundText->setTextPos(middle - widthButton/2, 3 * heightButton / 2 - 5);
-    gameSoundText->setFontSize(widthButton/14);
+    gameSoundText->setTextPos(middle, backgroudMenuY + offset);
+    gameSoundText->setFontSize(fontSize);
 
-    musicText->setTextPos(middle - widthButton/2, 5 * heightButton / 2 - 5);
-    musicText->setFontSize(widthButton/14);
+    musicText->setTextPos(middle, backgroudMenuY + offset + heightButton + offset/2);
+    musicText->setFontSize(fontSize);
 
-    soundEffectText->setTextPos(middle - widthButton/2, 7 * heightButton / 2 - 5);
-    soundEffectText->setFontSize(widthButton/14);
-
-    gameSoundSlider->setSliderPos(middle - widthButton/2, heightButton / 2 - 5);
-
-    //-----------------------//
+    soundEffectText->setTextPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
+    soundEffectText->setFontSize(fontSize);
 
     gameSoundValue->setTextPos(middle + widthButton/3, 3 * heightButton / 2 - 5);
-
     musicValue->setTextPos(middle + widthButton/3, 5 * heightButton / 2 - 5);
-
     soundEffectValue->setTextPos(middle + widthButton/3, 7 * heightButton / 2 - 5);
 
-    //-----------------------//
-
-    gameSoundSlider->setSliderPos(middle - widthButton/2, heightButton / 2 - 5);
+    gameSoundSlider->setSliderPos(middle * 1.5, backgroudMenuY + offset);
     gameSoundSlider->setSliderSize(widthButton/2, heightButton/4);
 
-    musicSlider->setSliderPos(middle - widthButton/2, 2 * heightButton / 2 - 5);
+    musicSlider->setSliderPos(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2);
     musicSlider->setSliderSize(widthButton/2, heightButton/4);
 
-    soundEffectSlider->setSliderPos(middle - widthButton/2, 3 * heightButton / 2 - 5);
+    soundEffectSlider->setSliderPos(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
     soundEffectSlider->setSliderSize(widthButton/2, heightButton/4);
-
-    // Le problème est au dessus les 3 truc marche pas ou il sont dans les vapes
-
 
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);

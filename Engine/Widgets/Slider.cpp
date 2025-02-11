@@ -10,6 +10,7 @@ Slider::Slider(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *paren
     cornerRadius(5),
     value(0.5)
 {
+    //setPos(x, y);
     setRect(x, y, width, height);
     minX = x;
     maxX = x + width - height;
@@ -26,7 +27,8 @@ qreal Slider::getValue() const {
 
 void Slider::setSliderPos(qreal x, qreal y)
 {
-    QGraphicsRectItem::setPos(x, y);
+    //QGraphicsRectItem::setPos(x, y);
+    setRect(x, y, rect().width(), rect().height());
 }
 
 void Slider::setSliderSize(qreal width, qreal height)
