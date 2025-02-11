@@ -17,6 +17,8 @@ public:
     void setSliderPos(qreal x, qreal y);
     void setSliderSize(qreal width, qreal height);
 
+    void updateBounds();
+
 signals:
     void valueChanged(qreal newValue);
 

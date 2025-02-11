@@ -10,10 +10,13 @@ Slider::Slider(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *paren
     cornerRadius(5),
     value(0.5)
 {
-    //setPos(x, y);
     setRect(x, y, width, height);
-    minX = x;
-    maxX = x + width - height;
+    updateBounds();
+}
+
+void Slider::updateBounds() {
+    minX = rect().x();
+    maxX = rect().x() + rect().width() - rect().height();
 }
 
 void Slider::setCornerRadius(qreal radius) {
@@ -25,23 +28,23 @@ qreal Slider::getValue() const {
     return value;
 }
 
-void Slider::setSliderPos(qreal x, qreal y)
-{
-    //QGraphicsRectItem::setPos(x, y);
+void Slider::setSliderPos(qreal x, qreal y) {
     setRect(x, y, rect().width(), rect().height());
+    updateBounds();
 }
 
-void Slider::setSliderSize(qreal width, qreal height)
-{
+void Slider::setSliderSize(qreal width, qreal height) {
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));
     this->setRect(rect);
+    updateBounds();
 }
-
 
 void Slider::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     qreal handleSize = rect().height();
-    handleX = qBound(minX, event->pos().x() - handleSize / 2, maxX);
+    qreal mouseX = mapFromScene(event->scenePos()).x();
+
+    handleX = qBound(minX, mouseX - handleSize / 2, maxX);
     value = (handleX - minX) / (maxX - minX);
 
     emit valueChanged(value);
@@ -50,8 +53,11 @@ void Slider::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 
 void Slider::mouseMoveEvent(QGraphicsSceneMouseEvent *event) {
     qreal handleSize = rect().height();
-    handleX = qBound(minX, event->pos().x() - handleSize / 2, maxX);
+    qreal mouseX = mapFromScene(event->scenePos()).x();
+
+    handleX = qBound(minX, mouseX - handleSize / 2, maxX);
     value = (handleX - minX) / (maxX - minX);
+
     emit valueChanged(value);
     update();
 }

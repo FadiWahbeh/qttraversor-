@@ -22,16 +22,17 @@ public:
     Text *musicText;
     Text *soundEffectText;
 
+    //Text *gameSoundValue;
+    //Text *musicValue;
+    //Text *soundEffectValue;
+
     Button *gameSoundButton;
     Button *musicButton;
     Button *soundEffectButton;
     Button *backButton;
 
     Slider *gameSoundSlider;
-    Text *gameSoundValue;
     Slider *musicSlider;
-    Text *musicValue;
     Slider *soundEffectSlider;
-    Text *soundEffectValue;
 };
 #endif // SOUNDSETTINGSMENU_H
