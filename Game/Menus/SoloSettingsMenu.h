@@ -4,7 +4,6 @@
 #include "Engine/Menus/Menu.h"
 
 #include "Engine/Widgets/Button.h"
-#include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
 
 class SoloSettingsMenu : public Menu {
@@ -18,11 +17,6 @@ public:
     Panel *backgroundMenu;
 
     Button *newGameButton;
-    Text *difficultyText;
-    Panel *difficultyPanel;
-    Text *mapLevelText;
-    Panel *mapLevelPanel;
-
     Button *loadSaveButton;
 
     Button *backButton;

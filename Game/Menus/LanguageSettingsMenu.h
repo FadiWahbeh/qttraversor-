@@ -6,6 +6,7 @@
 #include "Engine/Widgets/Button.h"
 #include "Engine/Widgets/Text.h"
 #include "Engine/Widgets/Panel.h"
+#include "Engine/Widgets/MultiChoiceButton.h"
 
 class LanguageSettingsMenu : public Menu {
 public:
@@ -17,7 +18,11 @@ public:
     Panel *backgroundMenu;
 
     Text *voiceText;
+    MultiChoiceButton *voiceMultichoiceButton;
     Text *subTittleText;
+    MultiChoiceButton *subTittleMultichoiceButton;
+
+    Button *applyButton;
 
     Button *backButton;
 };

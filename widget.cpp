@@ -13,6 +13,7 @@
 #include "Game/Menus/LanguageSettingsMenu.h"
 #include "Game/Menus/ControlSettingsMenu.h"
 #include "Game/Menus/SoloSettingsMenu.h"
+#include "Game/Menus/SoloGameMenu.h"
 #include "Game/Menus/MultiSettingsMenu.h"
 #include "Game/Menus/GameMenu.h"
 
@@ -105,6 +106,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("LanguageSettingsMenu", new LanguageSettingsMenu());
     sceneData.menuManager->addMenu("ControlSettingsMenu", new ControlSettingsMenu());
     sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu());
+    sceneData.menuManager->addMenu("SoloGameMenu", new SoloGameMenu());
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
     sceneData.menuManager->addMenu("GameMenu", new GameMenu());
 

@@ -44,26 +44,9 @@ void SoloSettingsMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    /*
-    difficultyPanel = new Panel(middle, (heightButton + 5) * 2, widthButton, heightButton);
-    difficultyPanel->setTexture(":/textures/gris_clair.png");
-    difficultyPanel->setCornerRadius(15);
-    addToGroup(difficultyPanel);
-
-    mapLevelPanel = new Panel(middle, (heightButton + 5) * 3 , widthButton, heightButton);
-    mapLevelPanel->setTexture(":/textures/gris_clair.png");
-    mapLevelPanel->setCornerRadius(15);
-    addToGroup(mapLevelPanel);
-
-    difficultyText = new Text("Difficulty", middle + 5, (heightButton + 5) * 2 + heightButton / 3, 16);
-    addToGroup(difficultyText);
-
-    mapLevelText = new Text("Map/Level", middle + 5, (heightButton + 5) * 3 + heightButton / 3, 16);
-    addToGroup(mapLevelText);*/
-
     QObject::connect(newGameButton, &Button::clicked, []() {
-        qDebug() << "Lancement du jeu...";
-        Widget::sceneData.menuManager->switchMenu("GameMenu");
+        qDebug() << "Choix des paramètres de partie";
+        Widget::sceneData.menuManager->switchMenu("SoloGameMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
