@@ -30,6 +30,7 @@ SOURCES += \
     Game/Menus/MultiSettingsMenu.cpp \
     Game/Menus/SettingsMenu.cpp \
     Engine/Widgets/Slider.cpp \
+    Game/Menus/SoloGameMenu.cpp \
     Game/Menus/SoloSettingsMenu.cpp \
     Game/Menus/SoundSettingsMenu.cpp \
     Engine/Widgets/Text.cpp \
@@ -59,6 +60,7 @@ HEADERS += \
     Game/Menus/MultiSettingsMenu.h \
     Game/Menus/SettingsMenu.h \
     Engine/Widgets/Slider.h \
+    Game/Menus/SoloGameMenu.h \
     Game/Menus/SoloSettingsMenu.h \
     Game/Menus/SoundSettingsMenu.h \
     Engine/Widgets/Text.h \
