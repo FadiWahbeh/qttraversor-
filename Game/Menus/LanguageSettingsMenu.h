@@ -22,6 +22,8 @@ public:
     Text *subTittleText;
     MultiChoiceButton *subTittleMultichoiceButton;
 
+    Button *applyButton;
+
     Button *backButton;
 };
 #endif // LANGUAGESETTINGSMENU_H

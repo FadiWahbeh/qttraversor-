@@ -45,6 +45,11 @@ void LanguageSettingsMenu::setup() {
     subTittleMultichoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
     addToGroup(subTittleMultichoiceButton);
 
+    applyButton = new Button("Apply", middle, backgroudMenuY + offset + 2 * (heightButton + offset/2), widthButton, heightButton/2);
+    applyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    applyButton->setCornerRadius(15);
+    addToGroup(applyButton);
+
     backButton = new Button("Back", middle, backgroudMenuY + offset + 3 * (heightButton + offset/2), widthButton, heightButton/2);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
@@ -82,6 +87,9 @@ void LanguageSettingsMenu::resize()
 
     subTittleMultichoiceButton->setMultiChoiceButtonPos(middle + widthButton/2, backgroudMenuY + offset + heightButton + offset/2);
     subTittleMultichoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
+
+    applyButton->setButtonPos(middle, backgroudMenuY + offset + 2 * (heightButton + offset/2));
+    applyButton->setButtonSize(widthButton, heightButton);
 
     backButton->setButtonPos(middle, backgroudMenuY + offset + 3 * (heightButton + offset/2));
     backButton->setButtonSize(widthButton, heightButton);
