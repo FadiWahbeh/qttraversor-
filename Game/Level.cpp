@@ -8,13 +8,13 @@
 #include "widget.h"
 
 Level::Level(const QString &filePath, QGraphicsItem *parent)
-    : QGraphicsItem(parent), tileSize(32) {
+    : QGraphicsItem(parent), rows(0), cols(0) {
     loadLevel(filePath);
 }
 
 QRectF Level::boundingRect() const {
     if (tileData.isEmpty()) return QRectF();
-    return QRectF(0, 0, tileData[0].size() * tileSize, tileData.size() * tileSize);
+    return QRectF(0, 0, Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void Level::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
@@ -27,8 +27,6 @@ void Level::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWi
         for (int col = 0; col < tileData[row].size(); ++col) {
             int tileIndex = tileData[row][col];
             if (tileIndex >= 0 && tileIndex < textures.size()) {
-                int rows = tileData.size();
-                int cols = tileData[row].size();
                 int cellWidth = std::round(Widget::sceneData.scene->width() / cols);
                 int cellHeight = std::round(Widget::sceneData.scene->height() / rows);
 
@@ -74,4 +72,8 @@ void Level::loadLevel(const QString &filePath) {
         QPixmap(":/textures/maps/grass_left_top_1.png"),
         QPixmap(":/textures/maps/grass_left_bottom_1.png")
     };
+
+
+    rows = tileData.size();
+    cols = tileData[0].size();
 }

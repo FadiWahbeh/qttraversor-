@@ -2,22 +2,16 @@
 
 #include "widget.h"
 
-Map::Map(const QString &level1Path, const QString &level2Path,
-         const QString &level3Path, const QString &level4Path, QGraphicsItem *parent)
-    : QGraphicsItem(parent) {
-    levels.append(new Level(level1Path, this));
-    //levels.append(new Level(level2Path, this));
-    //levels.append(new Level(level3Path, this));
-    //levels.append(new Level(level4Path, this));
+Map::Map(const QString &levelPath, QGraphicsItem *parent) : QGraphicsItem(parent) {
+    level = new Level(levelPath, this);
 }
 
 QRectF Map::boundingRect() const {
-    if (levels.isEmpty()) return QRectF();
     return QRectF(0, 0, Widget::sceneData.width, Widget::sceneData.height);
 }
 
-void Map::setMapSize(qreal width, qreal height) {
-
+Level* Map::getCurrentLevel() {
+    return level;
 }
 
 void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {

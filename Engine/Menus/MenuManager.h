@@ -13,10 +13,16 @@ public:
 
     void addMenu(const QString &name, Menu *menu);
     void switchMenu(const QString &name);
+    void closeMenu();
+
+    void enableOverlay(const QString &name);
+    void disableOverlay();
+
     void resizeMenu();
 private:
     QMap<QString, Menu*> menus;
     Menu *currentMenu;
+    Menu *currentOverlay;
 };
 
 #endif // MENUMANAGER_H

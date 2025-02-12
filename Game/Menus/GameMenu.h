@@ -3,7 +3,7 @@
 
 #include "Engine/Menus/Menu.h"
 
-#include "Game/Map.h"
+//#include "Game/Game.h"
 
 class GameMenu : public Menu {
 
@@ -15,7 +15,7 @@ public:
     void resize() override;
 
 private:
-    Map* map;
+    //Game* game;
 };
 
 #endif // GAMEMENU_H

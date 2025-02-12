@@ -5,18 +5,19 @@
 #include <QGraphicsItem>
 #include <QString>
 
+#include "Player.h"
+
 class Map : public QGraphicsItem {
 public:
-    Map(const QString &level1Path, const QString &level2Path,
-        const QString &level3Path, const QString &level4Path, QGraphicsItem *parent = nullptr);
+    Map(const QString &levelPath, QGraphicsItem *parent = nullptr);
 
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
-    void setMapSize(qreal width, qreal height);
+    Level* getCurrentLevel();
 
 private:
-    QVector<Level*> levels;
+    Level* level;
 
     //QRectF mapRect;
 };

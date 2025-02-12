@@ -28,6 +28,7 @@ SOURCES += \
     Engine/Menus/MenuManager.cpp \
     Engine/Widgets/Panel.cpp \
     Game/Menus/MultiSettingsMenu.cpp \
+    Game/Menus/PauseMenu.cpp \
     Game/Menus/SettingsMenu.cpp \
     Engine/Widgets/Slider.cpp \
     Game/Menus/SoloGameMenu.cpp \
@@ -35,6 +36,7 @@ SOURCES += \
     Game/Menus/SoundSettingsMenu.cpp \
     Engine/Widgets/Text.cpp \
     Engine/Widgets/TextInput.cpp \
+    Game/Player.cpp \
     main.cpp \
     widget.cpp
 
@@ -58,6 +60,7 @@ HEADERS += \
     Engine/Menus/MenuManager.h \
     Engine/Widgets/Panel.h \
     Game/Menus/MultiSettingsMenu.h \
+    Game/Menus/PauseMenu.h \
     Game/Menus/SettingsMenu.h \
     Engine/Widgets/Slider.h \
     Game/Menus/SoloGameMenu.h \
@@ -65,6 +68,7 @@ HEADERS += \
     Game/Menus/SoundSettingsMenu.h \
     Engine/Widgets/Text.h \
     Engine/Widgets/TextInput.h \
+    Game/Player.h \
     widget.h
 
 FORMS += \

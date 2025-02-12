@@ -16,6 +16,7 @@
 #include "Game/Menus/SoloGameMenu.h"
 #include "Game/Menus/MultiSettingsMenu.h"
 #include "Game/Menus/GameMenu.h"
+#include "Game/Menus/PauseMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -24,10 +25,10 @@ Widget::SceneData Widget::sceneData;
 Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Widget)
-    //, pos_x(0)
-    //, pos_z(0)
 {
     ui->setupUi(this);
+
+    //setWindowFlags(windowFlags() | Qt::WindowMaximizeButtonHint);
 
     sceneData.widget = this;
 
@@ -109,11 +110,14 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("SoloGameMenu", new SoloGameMenu());
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
     sceneData.menuManager->addMenu("GameMenu", new GameMenu());
+    sceneData.menuManager->addMenu("PauseMenu", new PauseMenu());
 
     sceneData.menuManager->switchMenu("SplashScreen");
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
+
+    sceneData.game = new Game();
 
     //sceneData.soundManager.playSound("explosion");
     //sceneData.soundManager.playSound("npc_talk");
@@ -173,7 +177,7 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
     }
 
     if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
-        sceneData.widget->setFixedSize(newSize.first, newSize.second); // or resize
+        sceneData.widget->setFixedSize(newSize.first, newSize.second); // setFixedSize or resize
         sceneData.width = newSize.first;
         sceneData.height = newSize.second;
 

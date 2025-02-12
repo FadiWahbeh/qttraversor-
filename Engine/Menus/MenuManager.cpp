@@ -2,7 +2,7 @@
 
 #include "../../widget.h"
 
-MenuManager::MenuManager() : currentMenu(nullptr) {}
+MenuManager::MenuManager() : currentMenu(nullptr), currentOverlay(nullptr) {}
 
 MenuManager::~MenuManager() {
     for (auto menu : menus) {
@@ -22,6 +22,30 @@ void MenuManager::switchMenu(const QString &name) {
 
         currentMenu = menus[name];
         Widget::sceneData.scene->addItem(currentMenu);
+    }
+}
+
+void MenuManager::closeMenu() {
+    if (currentMenu) {
+        Widget::sceneData.scene->removeItem(currentMenu);
+        delete currentMenu;
+    }
+}
+
+void MenuManager::enableOverlay(const QString &name) {
+    if (menus.contains(name)) {
+        if (currentOverlay) {
+            Widget::sceneData.scene->removeItem(currentOverlay);
+        }
+
+        currentOverlay = menus[name];
+        Widget::sceneData.scene->addItem(currentOverlay);
+    }
+}
+
+void MenuManager::disableOverlay() {
+    if (currentOverlay) {
+        Widget::sceneData.scene->removeItem(currentOverlay);
     }
 }
 
