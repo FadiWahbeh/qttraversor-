@@ -22,6 +22,7 @@ public:
     Text *musicText;
     Text *soundEffectText;
 
+
     //Text *gameSoundValue;
     //Text *musicValue;
     //Text *soundEffectValue;
@@ -34,5 +35,7 @@ public:
     Slider *gameSoundSlider;
     Slider *musicSlider;
     Slider *soundEffectSlider;
+
+    void setupConnections();
 };
 #endif // SOUNDSETTINGSMENU_H

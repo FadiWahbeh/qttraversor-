@@ -47,26 +47,31 @@ void SettingsMenu::setup() {
 
     QObject::connect(soundButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de son";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("SoundSettingsMenu");
     });
 
     QObject::connect(displayButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres d'affichage";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("DisplaySettingsMenu");
     });
 
     QObject::connect(languageButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de langue";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("LanguageSettingsMenu");
     });
 
     QObject::connect(controlButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de Controle";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("ControlSettingsMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, [this]() {
         qDebug() << "Retour au menu principal";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });
 }

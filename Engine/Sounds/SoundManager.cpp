@@ -13,14 +13,9 @@ void SoundManager::addSound(const QString &id, const QString &resourcePath, Soun
     if (!soundMap.contains(id)) {
         QSoundEffect *sound = new QSoundEffect(this);
 
-        // Utilisation de QUrl pour les chemins locaux ou QRC
         sound->setSource(QUrl::fromLocalFile(resourcePath));
-        // Si le fichier est dans resources.qrc
-        // sound->setSource(QUrl("qrc" + resourcePath));
-
         sound->setVolume(categoryVolumes[category]);
 
-        // Debug pour vérifier le statut de chargement
         qDebug() << "Trying to load sound: " << resourcePath;
         connect(sound, &QSoundEffect::statusChanged, this, [=]() {
             if (sound->status() == QSoundEffect::Ready) {
@@ -46,7 +41,6 @@ void SoundManager::playSound(const QString &id) {
         qDebug() << "Sound status:" << sound->status();
         qDebug() << "Sound volume:" << sound->volume();
 
-        // Vérifier que le son est prêt avant de jouer
         if (sound->status() == QSoundEffect::Ready) {
             sound->play();
         } else {

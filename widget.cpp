@@ -92,12 +92,13 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.soundManager = new SoundManager();
 
-    sceneData.soundManager->addSound("water", "../../resources/sounds/water_fixed.wav", SoundManager::Effect);
+    sceneData.soundManager->addSound("water", "../../resources/sounds/water.wav", SoundManager::Effect);
     sceneData.soundManager->addSound("fire", "../../resources/sounds/fire.wav", SoundManager::Effect);
     sceneData.soundManager->addSound("click", "../../resources/sounds/click.wav", SoundManager::Effect);
 
     sceneData.soundManager->addSound("beep", "../../resources/sounds/beep.wav", SoundManager::Effect);
 
+    sceneData.soundManager->addSound("engrenage", "../../resources/sounds/engrenage.wav", SoundManager::Effect);
 
     sceneData.menuManager = new MenuManager();
 
