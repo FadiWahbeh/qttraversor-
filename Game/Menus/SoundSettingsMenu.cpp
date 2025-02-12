@@ -63,6 +63,7 @@ void SoundSettingsMenu::setup() {
 
     QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
@@ -80,6 +81,33 @@ void SoundSettingsMenu::setup() {
         //qDebug() << "Volume réglé à :" << value*100;
         //soundEffectValue->setText(QString::number(int(value*100)));
     });*/
+}
+
+void SoundSettingsMenu::setupConnections() {
+    // Connexion du slider Game Sound
+    QObject::connect(gameSoundSlider, &Slider::valueChanged, [](float value) {
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->setCategoryVolume(SoundManager::Game, value);
+    });
+
+    // Connexion du slider Music
+    QObject::connect(musicSlider, &Slider::valueChanged, [](float value) {
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->setCategoryVolume(SoundManager::Music, value);
+    });
+
+    // Connexion du slider Sound Effect
+    QObject::connect(soundEffectSlider, &Slider::valueChanged, [](float value) {
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->setCategoryVolume(SoundManager::Effect, value);
+    });
+
+    // Connexion du bouton Back
+    QObject::connect(backButton, &Button::clicked, []() {
+        qDebug() << "Retour au menu principal";
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("SettingsMenu");
+    });
 }
 
 void SoundSettingsMenu::resize()

@@ -97,6 +97,10 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.soundManager->addSound("fire", "../../resources/sounds/fire.wav", SoundManager::Effect);
     sceneData.soundManager->addSound("click", "../../resources/sounds/click.wav", SoundManager::Effect);
 
+    sceneData.soundManager->addSound("beep", "../../resources/sounds/beep.wav", SoundManager::Effect);
+
+    sceneData.soundManager->addSound("engrenage", "../../resources/sounds/engrenage.wav", SoundManager::Effect);
+
     sceneData.menuManager = new MenuManager();
 
     //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());

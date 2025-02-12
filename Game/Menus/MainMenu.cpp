@@ -47,23 +47,26 @@ void MainMenu::setup() {
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";
-        Widget::sceneData.soundManager->playSound("water");
+        Widget::sceneData.soundManager->playSound("game_sound_effect");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 
+
     QObject::connect(playMultiButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Multi";
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("MultiSettingsMenu");
     });
 
     QObject::connect(settingsButton, &Button::clicked, []() {
         qDebug() << "Ouvrir les paramètres";
+        Widget::sceneData.soundManager->playSound("engrenage");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
     QObject::connect(exitButton, &Button::clicked, []() {
         qDebug() << "Quitter le jeu";
-
+        Widget::sceneData.soundManager->playSound("click");
         QApplication::quit();
     });
 }

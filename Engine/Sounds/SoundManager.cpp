@@ -1,6 +1,7 @@
 #include "SoundManager.h"
 
 #include <QDebug>
+#include <QUrl>
 
 SoundManager::SoundManager(QObject *parent) : QObject(parent) {
     categoryVolumes[Music] = 0.5;
@@ -11,13 +12,21 @@ SoundManager::SoundManager(QObject *parent) : QObject(parent) {
 void SoundManager::addSound(const QString &id, const QString &resourcePath, SoundCategory category) {
     if (!soundMap.contains(id)) {
         QSoundEffect *sound = new QSoundEffect(this);
-        sound->setSource(resourcePath);
+
+        sound->setSource(QUrl::fromLocalFile(resourcePath));
         sound->setVolume(categoryVolumes[category]);
+
+        qDebug() << "Trying to load sound: " << resourcePath;
+        connect(sound, &QSoundEffect::statusChanged, this, [=]() {
+            if (sound->status() == QSoundEffect::Ready) {
+                qDebug() << "Sound loaded successfully: " << id;
+            } else if (sound->status() == QSoundEffect::Error) {
+                qDebug() << "Error loading sound: " << id << " from " << resourcePath;
+            }
+        });
 
         if (sound->status() == QSoundEffect::Error) {
             qDebug() << "Error loading sound: " << id;
-        } else {
-            qDebug() << "Sound loaded successfully: " << id;
         }
 
         soundMap.insert(id, {sound, category});
@@ -26,7 +35,19 @@ void SoundManager::addSound(const QString &id, const QString &resourcePath, Soun
 
 void SoundManager::playSound(const QString &id) {
     if (soundMap.contains(id)) {
-        soundMap[id].effect->play();
+        QSoundEffect* sound = soundMap[id].effect;
+
+        qDebug() << "Playing sound:" << id;
+        qDebug() << "Sound status:" << sound->status();
+        qDebug() << "Sound volume:" << sound->volume();
+
+        if (sound->status() == QSoundEffect::Ready) {
+            sound->play();
+        } else {
+            qDebug() << "Sound is not ready yet!";
+        }
+    } else {
+        qDebug() << "Sound ID not found:" << id;
     }
 }
 
