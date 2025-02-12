@@ -16,21 +16,19 @@ void Game::loadMap(const QString& name) {
     if (maps.contains(name) && maps[name] != nullptr) {
         qDebug() << "load map";
         Widget::sceneData.scene->addItem(maps[name]);
-        //Level* level = maps[name]->getCurrentLevel();
-        //if (level) {
+        int cellWidth = 0;
+        int cellHeight = 0;
         Map* map = maps[name];
         if (map) {
             qDebug() << "map";
-            //Level* level = map->getCurrentLevel();
-            //if (level) {
-                //qDebug() << "level";
-                //int rows = level->getRows();
-            //}
+            Level* level = map->getCurrentLevel();
+            if (level) {
+                qDebug() << "level";
+                cellWidth = level->getCellWidth();
+                cellHeight = level->getCellHeight();
+            }
         }
-            player = new Player(0, 0, 32, 32, maps[name]);
-        //} else {
-        //    qDebug() << "Erreur : getCurrentLevel() a retourné nullptr";
-        //}
+        player = new Player(0, 0, cellWidth, cellHeight, maps[name]);
     } else {
         qDebug() << "Erreur : la carte demandée n'existe pas";
     }

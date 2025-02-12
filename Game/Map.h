@@ -5,8 +5,6 @@
 #include <QGraphicsItem>
 #include <QString>
 
-#include "Player.h"
-
 class Map : public QGraphicsItem {
 public:
     Map(const QString &levelPath, QGraphicsItem *parent = nullptr);
@@ -16,10 +14,10 @@ public:
 
     Level* getCurrentLevel();
 
+    int getNumber() { return 30; }
+
 private:
     Level* level;
-
-    //QRectF mapRect;
 };
 
 #endif // MAP_H

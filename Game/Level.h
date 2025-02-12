@@ -12,8 +12,8 @@ public:
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
-    int getRows() { return rows; }
-    int getCols() { return cols; }
+    int getCellWidth() { return cellWidth; }
+    int getCellHeight() { return cellHeight; }
 
 private:
     void loadLevel(const QString &filePath);
@@ -23,6 +23,9 @@ private:
 
     int rows;
     int cols;
+
+    int cellWidth;
+    int cellHeight;
 };
 
 #endif // LEVEL_H

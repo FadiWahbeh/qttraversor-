@@ -19,12 +19,20 @@ public:
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
 
+protected:
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+
 private slots:
     void move();
 
 private:
     QTimer *moveTimer;
     QSet<int> keysPressed;
+
+    int deltaX;
+    int deltaY;
+
+    QPixmap texture;
 };
 
 #endif // PLAYER_H
