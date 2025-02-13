@@ -151,7 +151,7 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
 
         sceneData.settings->setValue("application/resolution", resolution);
 
-        sceneData.menuManager->resizeMenu();
+        sceneData.menuManager->resizeMenus();
     }
 }
 

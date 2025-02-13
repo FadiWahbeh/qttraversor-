@@ -17,3 +17,7 @@ void Menu::clear() {
         delete item;
     }
 }
+
+void Menu::update() {
+
+}

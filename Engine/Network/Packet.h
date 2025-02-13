@@ -9,7 +9,9 @@ class Packet
 public:
     enum Type {
         PlayerPosition = 1,
-        PlayerName
+        PlayerName,
+        WaitToServerStart,
+        StartGame
     };
 
     virtual ~Packet() = default;

@@ -2,6 +2,8 @@
 
 #include "widget.h"
 
+#include "Engine/Network/Packets/StartGamePacket.h"
+
 #include <QApplication>
 
 CreatePartyMenu::CreatePartyMenu() : Menu() {
@@ -65,21 +67,32 @@ void CreatePartyMenu::setup() {
     playerName->setCornerRadius(15);
     addToGroup(playerName);
 
+    connectedPlayerCount = new Text("0/4", middle + widthButton/2, backgroudMenuY + heightButton * 3 + offset * 2, widthButton / 14);
+    addToGroup(connectedPlayerCount);
+
     backButton = new Button("Back", middle, backgroudMenuY + heightButton * 4 + offset * 3, widthButton, heightButton);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(startButton, &Button::clicked, []() {
+    QObject::connect(startButton, &Button::clicked, [this]() {
         qDebug() << "Lancement du jeu...";
 
+        Widget::sceneData.networkManager->sendToAll(StartGamePacket(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames()));
+
         Widget::sceneData.menuManager->closeMenu();
-        Widget::sceneData.game->loadMap("Map 1", {"test"});
+        Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
     });
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
+    QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
+    });
+
+    QObject::connect(Widget::sceneData.networkManager, &NetworkManager::playerCountChanged, [this](int playerCount) {
+        qDebug() << "Nombre de joueurs connectés :" << playerCount;
+
+        connectedPlayerCount->setText(QString::number(playerCount) + "/4");
     });
 }
 
@@ -107,16 +120,19 @@ void CreatePartyMenu::resize() {
     mapMultiChoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
 
     difficultyText->setTextPos(middle, backgroudMenuY + offset + 2 * (heightButton + offset) - heightButton/4);
+
     difficultyChoiceButton->setMultiChoiceButtonPos(middle + widthButton/2, backgroudMenuY + 2 * offset + 2 * heightButton);
     difficultyChoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
 
     int textInputWidth = Widget::sceneData.width/5;
     int textInputHeight = Widget::sceneData.height/8 - 5;
     int textInputMiddle = Widget::sceneData.width/2 -  textInputWidth/2;
-    playerName->setTextInputPos(textInputMiddle, backgroudMenuY + heightButton * 3 + offset * 2);
+    playerName->setTextInputPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
     playerName->setTextInputSize(textInputWidth, textInputHeight);
+
+    connectedPlayerCount->setTextPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
+    connectedPlayerCount->setFontSize(widthButton / 14);
 
     backButton->setButtonPos(middle, backgroudMenuY + heightButton * 4 + offset * 3);
     backButton->setButtonSize(widthButton, heightButton);
 }
-

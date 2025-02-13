@@ -2,12 +2,18 @@
 
 #include "../../widget.h"
 
-MenuManager::MenuManager() : currentMenu(nullptr), currentOverlay(nullptr) {}
+MenuManager::MenuManager(QObject *parent) : currentMenu(nullptr), currentOverlay(nullptr) {
+    connect(&updateTimer, &QTimer::timeout, this, &MenuManager::updateMenus);
+    updateTimer.start(32);
+}
 
 MenuManager::~MenuManager() {
-    for (auto menu : menus) {
-        delete menu;
-    }
+    qDeleteAll(menus);
+    menus.clear();
+}
+
+bool MenuManager::isCurrentMenu(Menu *menu) const {
+    return menu == currentMenu;
 }
 
 void MenuManager::addMenu(const QString &name, Menu *menu) {
@@ -49,7 +55,7 @@ void MenuManager::disableOverlay() {
     }
 }
 
-void MenuManager::resizeMenu()
+void MenuManager::resizeMenus()
 {
     qDebug() << "Nombre de menus:" << menus.size();
 
@@ -62,5 +68,16 @@ void MenuManager::resizeMenu()
         }
 
         it.value()->resize();
+    }
+}
+
+void MenuManager::updateMenus() {
+    for (auto it = menus.begin(); it != menus.end(); ++it) {
+        if (!it.value()) {
+            qWarning() << "Menu invalide (nullptr) détecté pour:" << it.key();
+            continue;
+        }
+
+        it.value()->update();
     }
 }

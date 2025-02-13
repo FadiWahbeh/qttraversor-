@@ -2,14 +2,14 @@
 
 #include "Packets/PlayerNamePacket.h"
 
+#include "widget.h"
+
 #include <QDebug>
 
-NetworkManager::NetworkManager(QObject *parent) : QObject(parent), m_role(Client), m_state(WaitingPlayers), m_server(nullptr), m_socket(nullptr)
-{
+NetworkManager::NetworkManager(QObject *parent) : QObject(parent), m_role(Client), m_state(WaitingPlayers), m_server(nullptr), m_socket(nullptr) {
 }
 
-NetworkManager::~NetworkManager()
-{
+NetworkManager::~NetworkManager() {
     if (m_role == Server && m_server) {
         m_server->close();
         delete m_server;
@@ -28,8 +28,7 @@ NetworkManager::~NetworkManager()
     m_usedNames.clear();
 }
 
-void NetworkManager::startServer(quint16 port)
-{
+void NetworkManager::startServer(quint16 port) {
     if (m_role == Server) {
         m_server = new QTcpServer(this);
         if (!m_server->listen(QHostAddress::Any, port)) {
@@ -42,8 +41,7 @@ void NetworkManager::startServer(quint16 port)
     }
 }
 
-void NetworkManager::joinServer(const QString &host, quint16 port, const QString &playerName)
-{
+void NetworkManager::joinServer(const QString &host, quint16 port, const QString &playerName) {
     if (m_role == Client) {
         m_socket = new QTcpSocket(this);
         connect(m_socket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
@@ -62,13 +60,11 @@ void NetworkManager::joinServer(const QString &host, quint16 port, const QString
     }
 }
 
-void NetworkManager::setRole(Role role)
-{
+void NetworkManager::setRole(Role role) {
     m_role = role;
 }
 
-void NetworkManager::onNewConnection()
-{
+void NetworkManager::onNewConnection() {
     if (m_role == Server && m_server) {
         QTcpSocket *clientSocket = m_server->nextPendingConnection();
 
@@ -79,8 +75,7 @@ void NetworkManager::onNewConnection()
     }
 }
 
-void NetworkManager::onDataReceived()
-{
+void NetworkManager::onDataReceived() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
 
@@ -110,6 +105,27 @@ void NetworkManager::onDataReceived()
 
         qDebug() << "Player connected with name:" << playerName;
         emit playerConnected(senderSocket, playerName);
+
+        emit playerCountChanged(m_playerNames.size());
+    } else if (packetType == Packet::Type::WaitToServerStart) {
+        m_state = WaitServerToStart;
+        emit stateChanged(m_state);
+    } else if (packetType == Packet::Type::StartGame) {
+        QString mapName;
+        stream >> mapName;
+
+        int playerCount;
+        stream >> playerCount;
+
+        QVector<QString> playerNames;
+        for (int i = 0; i < playerCount; i++) {
+            QString name;
+            stream >> name;
+            playerNames.append(name);
+        }
+
+        Widget::sceneData.menuManager->closeMenu();
+        Widget::sceneData.game->loadMap(mapName, playerNames);
     } else {
         qDebug() << "Invalid packet received, type:" << packetType;
     }
@@ -117,8 +133,7 @@ void NetworkManager::onDataReceived()
     emit dataReceived(senderSocket, data);
 }
 
-void NetworkManager::onDisconnected()
-{
+void NetworkManager::onDisconnected() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
 
@@ -130,10 +145,11 @@ void NetworkManager::onDisconnected()
 
     qDebug() << "Player" << playerName << "disconnected";
     emit playerDisconnected(senderSocket);
+
+    emit playerCountChanged(m_playerNames.size());
 }
 
-void NetworkManager::sendToAll(const Packet &packet)
-{
+void NetworkManager::sendToAll(const Packet &packet) {
     QByteArray data = packet.serialize();
     for (QTcpSocket *client : m_playerNames.values()) {
         if (client && client->state() == QAbstractSocket::ConnectedState) {
@@ -143,8 +159,7 @@ void NetworkManager::sendToAll(const Packet &packet)
     }
 }
 
-void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet)
-{
+void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet) {
     if (client && client->state() == QAbstractSocket::ConnectedState) {
         QByteArray data = packet.serialize();
         client->write(data);

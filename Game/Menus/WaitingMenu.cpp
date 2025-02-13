@@ -1,0 +1,24 @@
+#include "WaitingMenu.h"
+
+#include "widget.h"
+
+#include <QApplication>
+
+WaitingMenu::WaitingMenu() : Menu() {
+    setup();
+}
+
+WaitingMenu::~WaitingMenu() {
+
+}
+
+void WaitingMenu::setup() {
+    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
+    background->setTexture(":/textures/background.png");
+    addToGroup(background);
+}
+
+void WaitingMenu::resize() {
+    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+}
+

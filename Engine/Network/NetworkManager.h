@@ -16,7 +16,7 @@ class NetworkManager : public QObject
 
 public:
     enum Role { Server, Client };
-    enum State { WaitingPlayers, InGame };
+    enum State { WaitingPlayers, WaitServerToStart, InGame };
 
     explicit NetworkManager(QObject *parent = nullptr);
     ~NetworkManager();
@@ -27,10 +27,15 @@ public:
     void sendToAll(const Packet &packet);
     void sendToClient(QTcpSocket *client, const Packet &packet);
 
+    const QVector<QString> getPlayerNames() { return m_playerNames.keys(); }
+
 signals:
     void playerConnected(QTcpSocket *client, const QString &name);
     void playerDisconnected(QTcpSocket *client);
     void dataReceived(QTcpSocket *client, const QByteArray &data);
+
+    void stateChanged(State state);
+    void playerCountChanged(int playerCount);
 
 private slots:
     void onNewConnection();

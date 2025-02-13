@@ -43,6 +43,7 @@ SOURCES += \
     Game/Menus/SoundSettingsMenu.cpp \
     Engine/Widgets/Text.cpp \
     Engine/Widgets/TextInput.cpp \
+    Game/Menus/WaitingMenu.cpp \
     Game/Player.cpp \
     main.cpp \
     widget.cpp
@@ -53,6 +54,8 @@ HEADERS += \
     Engine/Network/Packet.h \
     Engine/Network/Packets/PlayerNamePacket.h \
     Engine/Network/Packets/PlayerPosPacket.h \
+    Engine/Network/Packets/StartGamePacket.h \
+    Engine/Network/Packets/WaitToServerStartPacket.h \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Game/Game.h \
@@ -82,6 +85,7 @@ HEADERS += \
     Game/Menus/SoundSettingsMenu.h \
     Engine/Widgets/Text.h \
     Engine/Widgets/TextInput.h \
+    Game/Menus/WaitingMenu.h \
     Game/Menus/test.h \
     Game/Player.h \
     Game/Player/MapInfo.h \

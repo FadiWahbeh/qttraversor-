@@ -13,6 +13,7 @@ public:
 
     virtual void setup() = 0;
     virtual void resize() = 0;
+    virtual void update();
     void clear();
 };
 

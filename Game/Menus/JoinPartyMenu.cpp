@@ -2,7 +2,7 @@
 
 #include "widget.h"
 
-#include "Engine/Network/Packets/PlayerNamePacket.h"
+#include "Engine/Network/NetworkManager.h"
 
 #include <QApplication>
 
@@ -58,6 +58,18 @@ void JoinPartyMenu::setup() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
+
+    QObject::connect(Widget::sceneData.networkManager, &NetworkManager::stateChanged, [this](NetworkManager::State state) {
+        if (!Widget::sceneData.menuManager->isCurrentMenu(this))
+            return;
+
+        qDebug() << "Nouvel état du NetworkManager:" << state;
+
+        if (state == NetworkManager::WaitServerToStart) {
+            Widget::sceneData.menuManager->switchMenu("WaitingMenu");
+        }
+    });
+
 }
 
 void JoinPartyMenu::resize() {

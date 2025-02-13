@@ -3,12 +3,16 @@
 
 #include <QMap>
 #include <QString>
+#include <QTimer>
+#include <QObject>
 
 #include "Menu.h"
 
-class MenuManager {
+class MenuManager : public QObject {
+    Q_OBJECT
+
 public:
-    explicit MenuManager();
+    explicit MenuManager(QObject *parent = nullptr);
     ~MenuManager();
 
     void addMenu(const QString &name, Menu *menu);
@@ -18,11 +22,16 @@ public:
     void enableOverlay(const QString &name);
     void disableOverlay();
 
-    void resizeMenu();
+    bool isCurrentMenu(Menu *menu) const;
+
+    void resizeMenus();
+    void updateMenus();
 private:
     QMap<QString, Menu*> menus;
     Menu *currentMenu;
     Menu *currentOverlay;
+
+    QTimer updateTimer;
 };
 
 #endif // MENUMANAGER_H

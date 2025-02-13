@@ -1,7 +1,5 @@
 #include "PlayerNamePacket.h"
 
-#include "Engine/Network/Packet.h"
-
 #include <QDataStream>
 #include <QIODevice>
 
