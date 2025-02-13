@@ -1,0 +1,83 @@
+#include "JoinPartyMenu.h"
+
+#include "widget.h"
+
+#include <QApplication>
+
+JoinPartyMenu::JoinPartyMenu() : Menu() {
+    setup();
+}
+
+
+void JoinPartyMenu::setup() {
+    int widthButton = Widget::sceneData.width/3;
+    int heightButton = Widget::sceneData.height/6 - 5;
+
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+
+    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
+    background->setTexture(":/textures/background.png");
+    addToGroup(background);
+
+    int nbButtons = 3;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
+    background->setTexture(":/textures/nuage.png");
+    addToGroup(background);
+
+    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
+    backgroundMenu->setTexture(":/textures/gris.png");
+    backgroundMenu->setCornerRadius(15);
+    addToGroup(backgroundMenu);
+
+    playerName = new TextInput(middle, backgroudMenuY + heightButton * 2 + offset * 1, widthButton, heightButton);
+    playerName->setCornerRadius(15);
+    addToGroup(playerName);
+
+    joinButton = new Button("Join", middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
+    joinButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    joinButton->setCornerRadius(15);
+    addToGroup(joinButton);
+
+    backButton = new Button("Back", middle, backgroudMenuY + heightButton * 4 + offset * 3, widthButton, heightButton);
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    backButton->setCornerRadius(15);
+    addToGroup(backButton);
+
+    QObject::connect(backButton, &Button::clicked, [this]() {
+        qDebug() << "Retour au menu principal";
+        Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
+    });
+}
+
+void JoinPartyMenu::resize() {
+    int widthButton = Widget::sceneData.width/3;
+    int heightButton = Widget::sceneData.height/6 - 5;
+
+    int middle = Widget::sceneData.width/2 -  widthButton/2;
+
+    int nbButtons = 3;
+    int offset = 30;
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+
+    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
+    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
+
+    int textInputWidth = Widget::sceneData.width/5;
+    int textInputHeight = Widget::sceneData.height/8 - 5;
+    int textInputMiddle = Widget::sceneData.width/2 -  textInputWidth/2;
+    playerName->setTextInputPos(textInputMiddle, backgroudMenuY + heightButton * 0 + offset * 1);
+    playerName->setTextInputSize(textInputWidth, textInputHeight);
+
+    joinButton->setButtonPos(middle, backgroudMenuY + heightButton * 1 + offset * 1);
+    joinButton->setButtonSize(widthButton, heightButton);
+
+    backButton->setButtonPos(middle, backgroudMenuY + heightButton * 2 + offset * 2);
+    backButton->setButtonSize(widthButton, heightButton);
+}

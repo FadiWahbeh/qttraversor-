@@ -6,19 +6,19 @@
 #include <QMap>
 #include <QString>
 
-#include "Player.h"
 #include "Map.h"
 
 class Game {
 public:
     Game();
 
-    void loadMap(const QString& name);
+    void loadMap(const QString& name, const QVector<QString>& names);
+    void unloadMap();
 
 private:
-    Player* player;
+    QMap<QString, MapInfo> maps;
 
-    QMap<QString, Map*> maps;
+    Map* currentMap;
 };
 
 #endif // GAME_H

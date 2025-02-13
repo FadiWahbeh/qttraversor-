@@ -71,12 +71,16 @@ void MultiSettingsMenu::setup() {
         qDebug() << "Création de la partie";
         Widget::sceneData.networkManager->setRole(NetworkManager::Server);
         Widget::sceneData.networkManager->startServer(12345);
+
+        Widget::sceneData.menuManager->switchMenu("CreatePartyMenu");
     });
 
     QObject::connect(joinPartyButton, &Button::clicked, []() {
         qDebug() << "Connexion à la partie";
-        Widget::sceneData.networkManager->setRole(NetworkManager::Client);
-        Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345);
+        //Widget::sceneData.networkManager->setRole(NetworkManager::Client);
+        //Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345);
+
+        Widget::sceneData.menuManager->switchMenu("JoinPartyMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, []() {

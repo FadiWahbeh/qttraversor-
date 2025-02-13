@@ -68,10 +68,9 @@ void SoloGameMenu::setup() {
 
     QObject::connect(startButton, &Button::clicked, []() {
         qDebug() << "Lancement du jeu...";
-        //Widget::sceneData.menuManager->switchMenu("GameMenu");
 
         Widget::sceneData.menuManager->closeMenu();
-        Widget::sceneData.game->loadMap("Map 1");
+        Widget::sceneData.game->loadMap("Map 1", {"test"});
     });
 
     QObject::connect(backButton, &Button::clicked, [this]() {

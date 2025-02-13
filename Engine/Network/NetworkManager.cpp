@@ -1,7 +1,7 @@
 #include "NetworkManager.h"
 #include <QDebug>
 
-NetworkManager::NetworkManager(QObject *parent) : QObject(parent), m_role(Client), m_server(nullptr), m_socket(nullptr)
+NetworkManager::NetworkManager(QObject *parent) : QObject(parent), m_role(Client), m_state(WaitingPlayers), m_server(nullptr), m_socket(nullptr)
 {
 }
 
@@ -9,9 +9,19 @@ NetworkManager::~NetworkManager()
 {
     if (m_role == Server && m_server) {
         m_server->close();
-    } else if (m_socket) {
-        m_socket->close();
+        delete m_server;
     }
+
+    if (m_socket) {
+        m_socket->close();
+        delete m_socket;
+    }
+
+    for (QTcpSocket *client : m_clients) {
+        client->close();
+        client->deleteLater();
+    }
+    m_clients.clear();
 }
 
 void NetworkManager::startServer(quint16 port)
@@ -39,7 +49,7 @@ void NetworkManager::joinServer(const QString &host, quint16 port)
 
         if (m_socket->waitForConnected()) {
             qDebug() << "Connected to server" << host << "on port" << port;
-            emit playerConnected();
+            emit playerConnected(m_socket);
         } else {
             qDebug() << "Failed to connect to server:" << m_socket->errorString();
         }
@@ -54,30 +64,53 @@ void NetworkManager::setRole(Role role)
 void NetworkManager::onNewConnection()
 {
     if (m_role == Server && m_server) {
-        m_socket = m_server->nextPendingConnection();
-        connect(m_socket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
-        connect(m_socket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
+        QTcpSocket *clientSocket = m_server->nextPendingConnection();
+        connect(clientSocket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
+        connect(clientSocket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
 
-        qDebug() << "Player connected";
-        emit playerConnected();
+        m_clients.append(clientSocket);
+        qDebug() << "Player connected, total clients:" << m_clients.size();
+        emit playerConnected(clientSocket);
     }
 }
 
 void NetworkManager::onDataReceived()
 {
-    if (m_socket) {
-        QByteArray data = m_socket->readAll();
-        qDebug() << "Data received:" << data;
-        emit dataReceived(data);
+    QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
+    if (senderSocket) {
+        QByteArray data = senderSocket->readAll();
+        qDebug() << "Data received from client:" << data;
+        emit dataReceived(senderSocket, data);
     }
 }
 
 void NetworkManager::onDisconnected()
 {
-    if (m_socket) {
-        qDebug() << "Player disconnected";
-        emit playerDisconnected();
-        m_socket->deleteLater();
-        m_socket = nullptr;
+    QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
+    if (senderSocket) {
+        m_clients.removeAll(senderSocket);
+        senderSocket->deleteLater();
+        qDebug() << "Player disconnected, total clients:" << m_clients.size();
+        emit playerDisconnected(senderSocket);
+    }
+}
+
+void NetworkManager::sendToAll(const Packet &packet)
+{
+    QByteArray data = packet.serialize();
+    for (QTcpSocket *client : m_clients) {
+        if (client && client->state() == QAbstractSocket::ConnectedState) {
+            client->write(data);
+            client->flush();
+        }
+    }
+}
+
+void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet)
+{
+    if (client && client->state() == QAbstractSocket::ConnectedState) {
+        QByteArray data = packet.serialize();
+        client->write(data);
+        client->flush();
     }
 }

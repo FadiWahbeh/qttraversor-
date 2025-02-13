@@ -117,7 +117,7 @@ void Button::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     }
     brush.setColor(hoverColor.darker(120));
     setBrush(brush);
-    QGraphicsRectItem::mousePressEvent(event);
+    //QGraphicsRectItem::mousePressEvent(event);
 }
 
 void Button::mouseReleaseEvent(QGraphicsSceneMouseEvent *event) {
@@ -127,7 +127,7 @@ void Button::mouseReleaseEvent(QGraphicsSceneMouseEvent *event) {
     brush.setColor(backgroundColor);
     setBrush(brush);
     emit clicked();
-    QGraphicsRectItem::mouseReleaseEvent(event);
+    //QGraphicsRectItem::mouseReleaseEvent(event);
 }
 
 void Button::hoverEnterEvent(QGraphicsSceneHoverEvent *event) {
@@ -136,7 +136,7 @@ void Button::hoverEnterEvent(QGraphicsSceneHoverEvent *event) {
     }
     brush.setColor(hoverColor);
     setBrush(brush);
-    QGraphicsRectItem::hoverEnterEvent(event);
+    //QGraphicsRectItem::hoverEnterEvent(event);
 }
 
 void Button::hoverLeaveEvent(QGraphicsSceneHoverEvent *event) {
@@ -145,5 +145,5 @@ void Button::hoverLeaveEvent(QGraphicsSceneHoverEvent *event) {
     }
     brush.setColor(backgroundColor);
     setBrush(brush);
-    QGraphicsRectItem::hoverLeaveEvent(event);
+    //QGraphicsRectItem::hoverLeaveEvent(event);
 }
