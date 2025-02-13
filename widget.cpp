@@ -116,7 +116,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("GameMenu", new GameMenu());
     sceneData.menuManager->addMenu("PauseMenu", new PauseMenu());
 
-    sceneData.menuManager->switchMenu("SplashScreen");
+    //sceneData.menuManager->switchMenu("SplashScreen");
+    sceneData.menuManager->switchMenu("PauseMenu");
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());

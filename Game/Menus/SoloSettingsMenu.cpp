@@ -76,7 +76,6 @@ void SoloSettingsMenu::resize()
     loadSaveButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
     loadSaveButton->setButtonSize(widthButton, heightButton);
 
-
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);
 }
