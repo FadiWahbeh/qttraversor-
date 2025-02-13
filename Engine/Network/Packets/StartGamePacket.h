@@ -6,6 +6,7 @@
 #include <QString>
 #include <QDataStream>
 #include <QIODevice>
+#include <QDebug>
 
 class StartGamePacket : public Packet
 {
@@ -25,6 +26,8 @@ public:
             stream << n;
         }
 
+        qDebug() << "Create StartGamePacket with: " << static_cast<quint8>(Packet::StartGame) << " - " << m_name << " - " << m_playerNames.size() << " - " << m_playerNames;
+
         return data;
     }
 
@@ -42,6 +45,8 @@ public:
             stream >> name;
             m_playerNames.append(name);
         }
+
+        qDebug() << "Deserialize StartGamePacket with: " << packetType << " - " << m_name << " - " << count << " - " << m_playerNames;
     }
 
     const QString& getMapName() { return m_name; }
