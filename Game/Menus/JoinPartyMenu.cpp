@@ -66,6 +66,7 @@ void JoinPartyMenu::setup() {
         qDebug() << "Nouvel état du NetworkManager:" << state;
 
         if (state == NetworkManager::WaitServerToStart) {
+            qDebug() << "WaitServerToStart:" << state;
             Widget::sceneData.menuManager->switchMenu("WaitingMenu");
         }
     });

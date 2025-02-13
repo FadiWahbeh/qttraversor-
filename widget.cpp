@@ -21,6 +21,7 @@
 #include "Game/Menus/LoadMenu.h"
 #include "Game/Menus/CreatePartyMenu.h"
 #include "Game/Menus/JoinPartyMenu.h"
+#include "Game/Menus/WaitingMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -98,6 +99,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("LoadMenu", new LoadMenu());
     sceneData.menuManager->addMenu("CreatePartyMenu", new CreatePartyMenu());
     sceneData.menuManager->addMenu("JoinPartyMenu", new JoinPartyMenu());
+    sceneData.menuManager->addMenu("WaitingMenu", new WaitingMenu());
 
     //sceneData.menuManager->switchMenu("SplashScreen");
     sceneData.menuManager->switchMenu("MainMenu");
