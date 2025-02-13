@@ -56,7 +56,6 @@ void NetworkManager::joinServer(const QString &host, quint16 port, const QString
 
             PlayerNamePacket namePacket(playerName);
             m_socket->write(namePacket.serialize());
-            m_socket->write(namePacket.serialize());
         } else {
             qDebug() << "Failed to connect to server:" << m_socket->errorString();
         }
@@ -87,16 +86,18 @@ void NetworkManager::onDataReceived()
 
     QByteArray data = senderSocket->readAll();
     QDataStream stream(data);
+
     quint8 packetType;
     stream >> packetType;
 
-    qDebug() << packetType;
+    qDebug() << "Received packetType:" << packetType << ", expected:" << Packet::Type::PlayerName;
 
     if (packetType == Packet::Type::PlayerName) {
         PlayerNamePacket namePacket;
         namePacket.deserialize(data);
 
         QString playerName = namePacket.getPlayerName();
+        qDebug() << "Extracted playerName:" << playerName;
 
         if (m_usedNames.contains(playerName)) {
             qDebug() << "Rejected duplicate name:" << playerName;
@@ -110,7 +111,7 @@ void NetworkManager::onDataReceived()
         qDebug() << "Player connected with name:" << playerName;
         emit playerConnected(senderSocket, playerName);
     } else {
-        qDebug() << "Non";
+        qDebug() << "Invalid packet received, type:" << packetType;
     }
 
     emit dataReceived(senderSocket, data);
