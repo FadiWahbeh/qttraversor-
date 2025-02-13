@@ -9,6 +9,8 @@ Menu::Menu()
 
 Menu::~Menu() {
     clear();
+
+    qDebug() << "Destroy";
 }
 
 void Menu::clear() {

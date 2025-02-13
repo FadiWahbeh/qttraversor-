@@ -34,7 +34,7 @@ void MenuManager::switchMenu(const QString &name) {
 void MenuManager::closeMenu() {
     if (currentMenu) {
         Widget::sceneData.scene->removeItem(currentMenu);
-        delete currentMenu;
+        currentMenu = nullptr;
     }
 }
 
@@ -57,11 +57,7 @@ void MenuManager::disableOverlay() {
 
 void MenuManager::resizeMenus()
 {
-    qDebug() << "Nombre de menus:" << menus.size();
-
     for (auto it = menus.begin(); it != menus.end(); ++it) {
-        qDebug() << "Vérification du menu:" << it.key();
-
         if (!it.value()) {
             qWarning() << "Menu invalide (nullptr) détecté pour:" << it.key();
             continue;
