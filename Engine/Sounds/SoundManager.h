@@ -33,7 +33,6 @@ private:
     QMap<QString, SoundData> soundMap;
     QMap<SoundCategory, qreal> categoryVolumes;
 
-    // Ajout pour la gestion de la musique de fond
     QSoundEffect *backgroundMusic;
     QString currentMusicId;
 };

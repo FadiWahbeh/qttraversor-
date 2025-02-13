@@ -72,7 +72,7 @@ void SoundManager::startBackgroundMusic(const QString &id, const QString &resour
 
     backgroundMusic->setSource(QUrl::fromLocalFile(resourcePath));
     backgroundMusic->setLoopCount(QSoundEffect::Infinite);
-    backgroundMusic->setVolume(categoryVolumes[Music]); // Applique le volume de la catégorie "Music"
+    backgroundMusic->setVolume(categoryVolumes[Music]);
     backgroundMusic->play();
 
     currentMusicId = id;

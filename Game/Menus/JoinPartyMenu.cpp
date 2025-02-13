@@ -47,7 +47,12 @@ void JoinPartyMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
+    QObject::connect(joinButton, &Button::clicked, []() {
+        Widget::sceneData.networkManager->setRole(NetworkManager::Client);
+        Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345);
+    });
+
+    QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });

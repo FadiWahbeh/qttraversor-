@@ -79,8 +79,6 @@ void MultiSettingsMenu::setup() {
     QObject::connect(joinPartyButton, &Button::clicked, []() {
         qDebug() << "Connexion à la partie";
         Widget::sceneData.soundManager->playSound("rclick");
-        //Widget::sceneData.networkManager->setRole(NetworkManager::Client);
-        //Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345);
         Widget::sceneData.menuManager->switchMenu("JoinPartyMenu");
     });
 
