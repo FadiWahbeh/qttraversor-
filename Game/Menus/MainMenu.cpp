@@ -47,7 +47,7 @@ void MainMenu::setup() {
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";
-        Widget::sceneData.soundManager->playSound("game_sound_effect");
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 
