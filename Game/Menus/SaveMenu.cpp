@@ -61,7 +61,7 @@ void SaveMenu::setup() {
 
     QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
-        Widget::sceneData.menuManager->switchMenu("MainMenu");
+        Widget::sceneData.menuManager->switchMenu("PauseMenu");
     });
 }
 

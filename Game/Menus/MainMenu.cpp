@@ -47,14 +47,14 @@ void MainMenu::setup() {
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 
 
     QObject::connect(playMultiButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Multi";
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("MultiSettingsMenu");
     });
 
@@ -66,7 +66,7 @@ void MainMenu::setup() {
 
     QObject::connect(exitButton, &Button::clicked, []() {
         qDebug() << "Quitter le jeu";
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         QApplication::quit();
     });
 }
