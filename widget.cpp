@@ -121,9 +121,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("LoadMenu", new LoadMenu());
 
     //sceneData.menuManager->switchMenu("SplashScreen");
-    // sceneData.menuManager->switchMenu("PauseMenu");
-    // sceneData.menuManager->switchMenu("SaveMenu");
-    sceneData.menuManager->switchMenu("LoadMenu");
+    sceneData.menuManager->switchMenu("PauseMenu");
 
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 

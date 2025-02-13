@@ -61,11 +61,13 @@ void PauseMenu::setup() {
     QObject::connect(saveButton, &Button::clicked, []() {
         qDebug() << "Sauvegarde du jeu...";
         Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("SaveMenu");
     });
 
     QObject::connect(loadSaveButton, &Button::clicked, []() {
         qDebug() << "Charger une sauvegarde";
         Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("LoadMenu");
     });
 
     QObject::connect(settingsButton, &Button::clicked, []() {
