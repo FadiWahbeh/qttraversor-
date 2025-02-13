@@ -20,11 +20,12 @@ NetworkManager::~NetworkManager()
         delete m_socket;
     }
 
-    for (QTcpSocket *client : m_clients) {
+    for (QTcpSocket *client : m_playerNames.values()) {
         client->close();
         client->deleteLater();
     }
-    m_clients.clear();
+    m_playerNames.clear();
+    m_usedNames.clear();
 }
 
 void NetworkManager::startServer(quint16 port)
@@ -52,7 +53,6 @@ void NetworkManager::joinServer(const QString &host, quint16 port, const QString
 
         if (m_socket->waitForConnected()) {
             qDebug() << "Connected to server" << host << "on port" << port;
-            emit playerConnected(m_socket);
 
             PlayerNamePacket namePacket(playerName);
             m_socket->write(namePacket.serialize());
@@ -71,57 +71,65 @@ void NetworkManager::onNewConnection()
 {
     if (m_role == Server && m_server) {
         QTcpSocket *clientSocket = m_server->nextPendingConnection();
+
         connect(clientSocket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
         connect(clientSocket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
 
-        m_clients.append(clientSocket);
-        qDebug() << "Player connected, total clients:" << m_clients.size();
-        emit playerConnected(clientSocket);
+        qDebug() << "New connection, waiting for player name...";
     }
 }
 
 void NetworkManager::onDataReceived()
 {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
-    if (senderSocket && m_socket) {
-        QByteArray data = m_socket->readAll();
-        QDataStream stream(data);
-        quint8 packetType;
-        stream >> packetType;
+    if (!senderSocket) return;
 
-        if (packetType == Packet::Type::PlayerName) {
-            PlayerNamePacket namePacket;
-            namePacket.deserialize(data);
+    QByteArray data = senderSocket->readAll();
+    QDataStream stream(data);
+    quint8 packetType;
+    stream >> packetType;
 
-            QString playerName = namePacket.getPlayerName();
-            m_playerNames[playerName] = m_socket;
+    if (packetType == Packet::Type::PlayerName) {
+        PlayerNamePacket namePacket;
+        namePacket.deserialize(data);
 
-            qDebug() << "Player connected with name:" << playerName;
+        QString playerName = namePacket.getPlayerName();
+
+        if (m_usedNames.contains(playerName)) {
+            qDebug() << "Rejected duplicate name:" << playerName;
+            senderSocket->disconnectFromHost();
+            return;
         }
 
-        emit dataReceived(senderSocket, data);
+        m_playerNames[playerName] = senderSocket;
+        m_usedNames.insert(playerName);
+
+        qDebug() << "Player connected with name:" << playerName;
+        emit playerConnected(senderSocket, playerName);
     }
+
+    emit dataReceived(senderSocket, data);
 }
 
 void NetworkManager::onDisconnected()
 {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
-    if (senderSocket) {
-        m_clients.removeAll(senderSocket);
-        senderSocket->deleteLater();
-        if (m_role == Server) {
-            qDebug() << "Player disconnected, total clients:" << m_clients.size();
-        } else {
-            qDebug() << "Player disconnected";
-        }
-        emit playerDisconnected(senderSocket);
-    }
+    if (!senderSocket) return;
+
+    QString playerName = m_playerNames.key(senderSocket);
+    m_usedNames.remove(playerName);
+    m_playerNames.remove(playerName);
+
+    senderSocket->deleteLater();
+
+    qDebug() << "Player" << playerName << "disconnected";
+    emit playerDisconnected(senderSocket);
 }
 
 void NetworkManager::sendToAll(const Packet &packet)
 {
     QByteArray data = packet.serialize();
-    for (QTcpSocket *client : m_clients) {
+    for (QTcpSocket *client : m_playerNames.values()) {
         if (client && client->state() == QAbstractSocket::ConnectedState) {
             client->write(data);
             client->flush();

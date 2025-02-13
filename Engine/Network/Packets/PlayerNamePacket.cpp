@@ -12,7 +12,7 @@ QByteArray PlayerNamePacket::serialize() const
 {
     QByteArray data;
     QDataStream stream(&data, QIODevice::WriteOnly);
-    stream << quint8(Type::PlayerName) << m_playerName;
+    stream << getType() << m_playerName;
     return data;
 }
 

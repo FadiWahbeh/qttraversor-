@@ -6,6 +6,7 @@
 #include <QTcpSocket>
 #include <QHostAddress>
 #include <QMap>
+#include <QSet>
 
 #include "Packet.h"
 
@@ -27,10 +28,9 @@ public:
     void sendToClient(QTcpSocket *client, const Packet &packet);
 
 signals:
-    void playerConnected(QTcpSocket *client);
+    void playerConnected(QTcpSocket *client, const QString &name);
     void playerDisconnected(QTcpSocket *client);
     void dataReceived(QTcpSocket *client, const QByteArray &data);
-    void playerNameReceived(QTcpSocket *client, const QString &name);
 
 private slots:
     void onNewConnection();
@@ -42,8 +42,8 @@ private:
     State m_state;
     QTcpServer *m_server;
     QTcpSocket *m_socket;
-    QList<QTcpSocket*> m_clients;
     QMap<QString, QTcpSocket*> m_playerNames;
+    QSet<QString> m_usedNames;
 };
 
 #endif // NETWORKMANAGER_H
