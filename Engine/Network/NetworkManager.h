@@ -5,6 +5,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QHostAddress>
+#include <QMap>
 
 #include "Packet.h"
 
@@ -20,7 +21,7 @@ public:
     ~NetworkManager();
 
     void startServer(quint16 port);
-    void joinServer(const QString &host, quint16 port);
+    void joinServer(const QString &host, quint16 port, const QString &playerName);
     void setRole(Role role);
     void sendToAll(const Packet &packet);
     void sendToClient(QTcpSocket *client, const Packet &packet);
@@ -29,6 +30,7 @@ signals:
     void playerConnected(QTcpSocket *client);
     void playerDisconnected(QTcpSocket *client);
     void dataReceived(QTcpSocket *client, const QByteArray &data);
+    void playerNameReceived(QTcpSocket *client, const QString &name);
 
 private slots:
     void onNewConnection();
@@ -41,6 +43,7 @@ private:
     QTcpServer *m_server;
     QTcpSocket *m_socket;
     QList<QTcpSocket*> m_clients;
+    QMap<QString, QTcpSocket*> m_playerNames;
 };
 
 #endif // NETWORKMANAGER_H

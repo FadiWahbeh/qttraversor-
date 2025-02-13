@@ -2,6 +2,8 @@
 
 #include "widget.h"
 
+#include "Engine/Network/Packets/PlayerNamePacket.h"
+
 #include <QApplication>
 
 JoinPartyMenu::JoinPartyMenu() : Menu() {
@@ -47,9 +49,9 @@ void JoinPartyMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(joinButton, &Button::clicked, []() {
+    QObject::connect(joinButton, &Button::clicked, [this]() {
         Widget::sceneData.networkManager->setRole(NetworkManager::Client);
-        Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345);
+        Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345, playerName->getText());
     });
 
     QObject::connect(backButton, &Button::clicked, []() {

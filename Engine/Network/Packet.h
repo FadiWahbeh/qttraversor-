@@ -8,7 +8,8 @@ class Packet
 {
 public:
     enum Type {
-        PlayerPosition = 1
+        PlayerPosition = 1,
+        PlayerName
     };
 
     virtual ~Packet() = default;

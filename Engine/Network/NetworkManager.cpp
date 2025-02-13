@@ -1,4 +1,7 @@
 #include "NetworkManager.h"
+
+#include "Packets/PlayerNamePacket.h"
+
 #include <QDebug>
 
 NetworkManager::NetworkManager(QObject *parent) : QObject(parent), m_role(Client), m_state(WaitingPlayers), m_server(nullptr), m_socket(nullptr)
@@ -38,7 +41,7 @@ void NetworkManager::startServer(quint16 port)
     }
 }
 
-void NetworkManager::joinServer(const QString &host, quint16 port)
+void NetworkManager::joinServer(const QString &host, quint16 port, const QString &playerName)
 {
     if (m_role == Client) {
         m_socket = new QTcpSocket(this);
@@ -50,6 +53,9 @@ void NetworkManager::joinServer(const QString &host, quint16 port)
         if (m_socket->waitForConnected()) {
             qDebug() << "Connected to server" << host << "on port" << port;
             emit playerConnected(m_socket);
+
+            PlayerNamePacket namePacket(playerName);
+            m_socket->write(namePacket.serialize());
         } else {
             qDebug() << "Failed to connect to server:" << m_socket->errorString();
         }
@@ -77,9 +83,22 @@ void NetworkManager::onNewConnection()
 void NetworkManager::onDataReceived()
 {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
-    if (senderSocket) {
-        QByteArray data = senderSocket->readAll();
-        qDebug() << "Data received from client:" << data;
+    if (senderSocket && m_socket) {
+        QByteArray data = m_socket->readAll();
+        QDataStream stream(data);
+        quint8 packetType;
+        stream >> packetType;
+
+        if (packetType == Packet::Type::PlayerName) {
+            PlayerNamePacket namePacket;
+            namePacket.deserialize(data);
+
+            QString playerName = namePacket.getPlayerName();
+            m_playerNames[playerName] = m_socket;
+
+            qDebug() << "Player connected with name:" << playerName;
+        }
+
         emit dataReceived(senderSocket, data);
     }
 }
@@ -90,7 +109,11 @@ void NetworkManager::onDisconnected()
     if (senderSocket) {
         m_clients.removeAll(senderSocket);
         senderSocket->deleteLater();
-        qDebug() << "Player disconnected, total clients:" << m_clients.size();
+        if (m_role == Server) {
+            qDebug() << "Player disconnected, total clients:" << m_clients.size();
+        } else {
+            qDebug() << "Player disconnected";
+        }
         emit playerDisconnected(senderSocket);
     }
 }

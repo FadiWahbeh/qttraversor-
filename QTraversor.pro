@@ -12,6 +12,7 @@ SOURCES += \
     Engine/Menus/SplashScreen.cpp \
     Engine/Network/NetworkManager.cpp \
     Engine/Network/Packet.cpp \
+    Engine/Network/Packets/PlayerNamePacket.cpp \
     Engine/Network/Packets/PlayerPosPacket.cpp \
     Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
@@ -50,6 +51,7 @@ HEADERS += \
     Engine/Menus/SplashScreen.h \
     Engine/Network/NetworkManager.h \
     Engine/Network/Packet.h \
+    Engine/Network/Packets/PlayerNamePacket.h \
     Engine/Network/Packets/PlayerPosPacket.h \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
