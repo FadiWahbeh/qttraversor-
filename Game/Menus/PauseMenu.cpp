@@ -60,26 +60,26 @@ void PauseMenu::setup() {
 
     QObject::connect(saveButton, &Button::clicked, []() {
         qDebug() << "Sauvegarde du jeu...";
-        Widget::sceneData.soundManager->playSound("click");
+        //Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("SaveMenu");
     });
 
     QObject::connect(loadSaveButton, &Button::clicked, []() {
         qDebug() << "Charger une sauvegarde";
-        Widget::sceneData.soundManager->playSound("click");
+        //Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("LoadMenu");
     });
 
     QObject::connect(settingsButton, &Button::clicked, []() {
         qDebug() << "Settings";
-        Widget::sceneData.soundManager->playSound("click");
+        //Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
     QObject::connect(mainMenuButton, &Button::clicked, []() {
-        qDebug() << "Lancer le jeu en Solo";
-        Widget::sceneData.soundManager->playSound("click");
+        //Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("MainMenu");
+        //Widget::sceneData.game->unloadMap();
     });
 }
 

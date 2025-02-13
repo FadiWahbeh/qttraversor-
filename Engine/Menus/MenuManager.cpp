@@ -56,11 +56,11 @@ void MenuManager::resizeMenu()
     for (auto it = menus.begin(); it != menus.end(); ++it) {
         qDebug() << "Vérification du menu:" << it.key();
 
-        if (!it.value()) {  // Vérifie si le pointeur est nul
+        if (!it.value()) {
             qWarning() << "Menu invalide (nullptr) détecté pour:" << it.key();
             continue;
         }
 
-        it.value()->resize();  // Appel de la méthode resize() de Menu
+        it.value()->resize();
     }
 }

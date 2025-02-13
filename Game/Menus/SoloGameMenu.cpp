@@ -71,7 +71,7 @@ void SoloGameMenu::setup() {
         //Widget::sceneData.menuManager->switchMenu("GameMenu");
         Widget::sceneData.soundManager->playSound("start");
         Widget::sceneData.menuManager->closeMenu();
-        Widget::sceneData.game->loadMap("Map 1");
+        Widget::sceneData.game->loadMap("Map 1", {"test"});
     });
 
     QObject::connect(backButton, &Button::clicked, [this]() {

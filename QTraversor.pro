@@ -11,6 +11,8 @@ CONFIG += c++17
 SOURCES += \
     Engine/Menus/SplashScreen.cpp \
     Engine/Network/NetworkManager.cpp \
+    Engine/Network/Packet.cpp \
+    Engine/Network/Packets/PlayerPosPacket.cpp \
     Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
     Game/Game.cpp \
@@ -22,9 +24,11 @@ SOURCES += \
     Engine/Widgets/Checkbox.cpp \
     Engine/Widgets/DropdownMenu.cpp \
     Game/Menus/GameMenu.cpp \
+    Game/Menus/JoinPartyMenu.cpp \
     Game/Menus/LanguageSettingsMenu.cpp \
     Game/Menus/LoadMenu.cpp \
     Game/Menus/MainMenu.cpp \
+    Game/Menus/CreatePartyMenu.cpp \
     Engine/Menus/Menu.cpp \
     Engine/Menus/MenuManager.cpp \
     Engine/Widgets/Panel.cpp \
@@ -45,6 +49,8 @@ SOURCES += \
 HEADERS += \
     Engine/Menus/SplashScreen.h \
     Engine/Network/NetworkManager.h \
+    Engine/Network/Packet.h \
+    Engine/Network/Packets/PlayerPosPacket.h \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Game/Game.h \
@@ -56,9 +62,11 @@ HEADERS += \
     Engine/Widgets/Checkbox.h \
     Engine/Widgets/DropdownMenu.h \
     Game/Menus/GameMenu.h \
+    Game/Menus/JoinPartyMenu.h \
     Game/Menus/LanguageSettingsMenu.h \
     Game/Menus/LoadMenu.h \
     Game/Menus/MainMenu.h \
+    Game/Menus/CreatePartyMenu.h \
     Engine/Menus/Menu.h \
     Engine/Menus/MenuManager.h \
     Engine/Widgets/Panel.h \
@@ -72,7 +80,9 @@ HEADERS += \
     Game/Menus/SoundSettingsMenu.h \
     Engine/Widgets/Text.h \
     Engine/Widgets/TextInput.h \
+    Game/Menus/test.h \
     Game/Player.h \
+    Game/Player/MapInfo.h \
     widget.h
 
 FORMS += \

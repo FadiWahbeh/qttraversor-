@@ -22,6 +22,9 @@ public:
 
     void setCornerRadius(qreal radius);
 
+    void setTextInputPos(qreal x, qreal y);
+    void setTextInputSize(qreal width, qreal height);
+
 signals:
     void textChanged(const QString &text);
 

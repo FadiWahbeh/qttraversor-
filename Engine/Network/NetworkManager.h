@@ -6,12 +6,15 @@
 #include <QTcpSocket>
 #include <QHostAddress>
 
+#include "Packet.h"
+
 class NetworkManager : public QObject
 {
     Q_OBJECT
 
 public:
     enum Role { Server, Client };
+    enum State { WaitingPlayers, InGame };
 
     explicit NetworkManager(QObject *parent = nullptr);
     ~NetworkManager();
@@ -19,11 +22,13 @@ public:
     void startServer(quint16 port);
     void joinServer(const QString &host, quint16 port);
     void setRole(Role role);
+    void sendToAll(const Packet &packet);
+    void sendToClient(QTcpSocket *client, const Packet &packet);
 
 signals:
-    void playerConnected();
-    void playerDisconnected();
-    void dataReceived(const QByteArray &data);
+    void playerConnected(QTcpSocket *client);
+    void playerDisconnected(QTcpSocket *client);
+    void dataReceived(QTcpSocket *client, const QByteArray &data);
 
 private slots:
     void onNewConnection();
@@ -32,8 +37,10 @@ private slots:
 
 private:
     Role m_role;
+    State m_state;
     QTcpServer *m_server;
     QTcpSocket *m_socket;
+    QList<QTcpSocket*> m_clients;
 };
 
 #endif // NETWORKMANAGER_H

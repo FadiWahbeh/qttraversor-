@@ -19,6 +19,8 @@
 #include "Game/Menus/PauseMenu.h"
 #include "Game/Menus/SaveMenu.h"
 #include "Game/Menus/LoadMenu.h"
+#include "Game/Menus/CreatePartyMenu.h"
+#include "Game/Menus/JoinPartyMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -30,22 +32,20 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 {
     ui->setupUi(this);
 
-    //setWindowFlags(windowFlags() | Qt::WindowMaximizeButtonHint);
-
     sceneData.widget = this;
 
     sceneData.width = width;
     sceneData.height = height;
 
-    //setFixedSize(sceneData.width, sceneData.height);
     sceneData.scene = new QGraphicsScene(this);
     sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);
 
     sceneData.view = new QGraphicsView(sceneData.scene, this);
     sceneData.view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     sceneData.view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    //sceneData.view->setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
-    //sceneData.view->translate(sceneData.view->width() / 2, sceneData.view->height() / 2);
+    sceneData.view->setTransformationAnchor(QGraphicsView::NoAnchor);
+    sceneData.view->setResizeAnchor(QGraphicsView::NoAnchor);
+    sceneData.view->setDragMode(QGraphicsView::NoDrag);
 
     QString configPath = "settings.conf";
     sceneData.settings = new QSettings(configPath, QSettings::IniFormat);
@@ -57,34 +57,6 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
         sceneData.settings->setValue("application/resolution", "720x480");
         sceneData.settings->sync();
     }
-
-    /*QPixmap tex("/textures/texture.png");
-
-    rect = sceneData.scene->addRect(0, 0, 100, 100);
-    QBrush brush(tex);
-    brush.setTransform(QTransform().scale(rect->rect().width() / tex.width(),
-                                          rect->rect().height() / tex.height()));
-    rect->setBrush(brush);
-    rect->setPen(QPen(Qt::black, 2));
-    rect->setPos(pos_x, pos_z);
-
-    gridGroup = new QGraphicsItemGroup();
-    sceneData.scene->addItem(gridGroup);
-
-    loadTextures();
-
-    grid = {
-        {CellType::Grass, CellType::Grass, CellType::Water, CellType::Water, CellType::Water, CellType::Water},
-        {CellType::Wall, CellType::Empty, CellType::Grass, CellType::Water, CellType::Water, CellType::Water},
-        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water},
-        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water},
-        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water},
-        {CellType::Water, CellType::Wall, CellType::Empty, CellType::Water, CellType::Water, CellType::Water}
-    };
-
-    updateGrid(grid);*/
-
-    /////////////////////////////////////////////////////
 
     sceneData.resolutions.insert("720x480", qMakePair(720, 480));
     sceneData.resolutions.insert("1280x720", qMakePair(1280, 720));
@@ -110,7 +82,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.menuManager = new MenuManager();
 
-    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
     sceneData.menuManager->addMenu("MainMenu", new MainMenu());
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
@@ -124,9 +96,11 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("PauseMenu", new PauseMenu());
     sceneData.menuManager->addMenu("SaveMenu", new SaveMenu());
     sceneData.menuManager->addMenu("LoadMenu", new LoadMenu());
+    sceneData.menuManager->addMenu("CreatePartyMenu", new CreatePartyMenu());
+    sceneData.menuManager->addMenu("JoinPartyMenu", new JoinPartyMenu());
 
     //sceneData.menuManager->switchMenu("SplashScreen");
-    sceneData.menuManager->switchMenu("PauseMenu");
+    sceneData.menuManager->switchMenu("MainMenu");
 
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
@@ -134,29 +108,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.game = new Game();
 
-    //sceneData.soundManager.playSound("explosion");
-    //sceneData.soundManager.playSound("npc_talk");
-
-    /*button = new Button("Click Me");
-    button->setPos(100, 125);
-    button->setColors(Qt::blue, Qt::darkBlue, Qt::white);
-
-    QObject::connect(button, &Button::clicked, []() {
-        qDebug() << "Bouton cliqué !";
-
-        sceneData.menuManager->switchMenu("MainMenu");
-    });
-
-    sceneData.scene->addItem(button);*/
-
-    /////////////////////////////////////////////////////
-
     sceneData.view->resize(this->size());
     sceneData.view->show();
-
-    //timer = new QTimer(this);
-    //connect(timer, &QTimer::timeout, this, &Widget::updateTrianglePosition);
-    //timer->start(100);
 
     changeLanguage("fr_FR");
 }
@@ -206,8 +159,3 @@ Widget::~Widget()
 {
     delete ui;
 }
-
-/*void Widget::updateTrianglePosition()
-{
-
-}*/

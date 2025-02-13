@@ -1,23 +1,44 @@
 #ifndef MAP_H
 #define MAP_H
 
-#include "Level.h"
 #include <QGraphicsItem>
 #include <QString>
 
+#include "Player.h"
+
+struct MapInfo {
+    QString filePath;
+    QVector<QPixmap> textures;
+};
+
 class Map : public QGraphicsItem {
 public:
-    Map(const QString &levelPath, QGraphicsItem *parent = nullptr);
+    Map(const MapInfo &infos, QGraphicsItem *parent = nullptr);
 
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
-    Level* getCurrentLevel();
+    int getCellWidth() { return cellWidth; }
+    int getCellHeight() { return cellHeight; }
 
-    int getNumber() { return 30; }
+    void loadLevel(const QVector<QString>& names);
 
 private:
-    Level* level;
+    QString levelPath;
+
+    Player* localPlayer;
+
+    QMap<QString, Player*> players;
+
+    QVector<QVector<int>> tileData;
+
+    MapInfo mapInfos;
+
+    int rows;
+    int cols;
+
+    int cellWidth;
+    int cellHeight;
 };
 
 #endif // MAP_H

@@ -1,7 +1,5 @@
 #include "Menu.h"
 
-#include "MenuManager.h"
-
 #include "../../widget.h"
 
 Menu::Menu()

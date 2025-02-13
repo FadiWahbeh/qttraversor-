@@ -7,7 +7,9 @@
 #include <QGraphicsSceneMouseEvent>
 
 TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
-    : QGraphicsRectItem(x, y, width, height, parent), isActive(false), brush(Qt::white) {
+    : QGraphicsRectItem(0, 0, width, height, parent), isActive(false), brush(Qt::white) {
+    setPos(x, y);
+
     setFlag(QGraphicsItem::ItemIsFocusable);
 
     setBrush(brush);
@@ -17,6 +19,18 @@ TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem 
     textItem->setDefaultTextColor(Qt::black);
     textItem->setFont(QFont("Arial", 14));
     textItem->setPos(rect().x() + 5, rect().y() + 5);
+}
+
+void TextInput::setTextInputPos(qreal x, qreal y)
+{
+    QGraphicsRectItem::setPos(x, y);
+}
+
+void TextInput::setTextInputSize(qreal width, qreal height)
+{
+    QRectF rect = this->rect();
+    rect.setSize(QSizeF(width, height));
+    this->setRect(rect);
 }
 
 void TextInput::updateTextPosition() {
@@ -39,7 +53,9 @@ void TextInput::keyPressEvent(QKeyEvent *event) {
         isActive = false;
         clearFocus();
     } else {
-        text += event->text();
+        if (text.size() < 22) {
+            text += event->text();
+        }
     }
 
     textItem->setPlainText(text);
