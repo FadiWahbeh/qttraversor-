@@ -82,6 +82,8 @@ void CreatePartyMenu::setup() {
 
         Widget::sceneData.menuManager->closeMenu();
         Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
+
+        qDebug() << Widget::sceneData.networkManager->getPlayerNames();
     });
 
     QObject::connect(backButton, &Button::clicked, []() {

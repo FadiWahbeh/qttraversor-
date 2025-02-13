@@ -122,6 +122,9 @@ void NetworkManager::onDataReceived() {
             QString name;
             stream >> name;
             playerNames.append(name);
+            qDebug() << mapName;
+            qDebug() << playerCount;
+            qDebug() << name;
         }
 
         Widget::sceneData.menuManager->closeMenu();
