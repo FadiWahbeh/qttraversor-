@@ -17,6 +17,8 @@
 #include "Game/Menus/MultiSettingsMenu.h"
 #include "Game/Menus/GameMenu.h"
 #include "Game/Menus/PauseMenu.h"
+#include "Game/Menus/SaveMenu.h"
+#include "Game/Menus/LoadMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -115,9 +117,14 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
     sceneData.menuManager->addMenu("GameMenu", new GameMenu());
     sceneData.menuManager->addMenu("PauseMenu", new PauseMenu());
+    sceneData.menuManager->addMenu("SaveMenu", new SaveMenu());
+    sceneData.menuManager->addMenu("LoadMenu", new LoadMenu());
 
     //sceneData.menuManager->switchMenu("SplashScreen");
-    sceneData.menuManager->switchMenu("PauseMenu");
+    // sceneData.menuManager->switchMenu("PauseMenu");
+    // sceneData.menuManager->switchMenu("SaveMenu");
+    sceneData.menuManager->switchMenu("LoadMenu");
+
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
