@@ -89,6 +89,8 @@ void NetworkManager::onDataReceived()
     quint8 packetType;
     stream >> packetType;
 
+    qDebug() << packetType;
+
     if (packetType == Packet::Type::PlayerName) {
         PlayerNamePacket namePacket;
         namePacket.deserialize(data);
@@ -106,6 +108,8 @@ void NetworkManager::onDataReceived()
 
         qDebug() << "Player connected with name:" << playerName;
         emit playerConnected(senderSocket, playerName);
+    } else {
+        qDebug() << "Non";
     }
 
     emit dataReceived(senderSocket, data);
