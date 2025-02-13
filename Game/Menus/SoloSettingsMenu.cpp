@@ -49,6 +49,12 @@ void SoloSettingsMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("SoloGameMenu");
     });
 
+    QObject::connect(loadSaveButton, &Button::clicked, []() {
+        qDebug() << "Charger une sauvegarde";
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("LoadMenu");
+    });
+
     QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("MainMenu");
@@ -75,7 +81,6 @@ void SoloSettingsMenu::resize()
 
     loadSaveButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
     loadSaveButton->setButtonSize(widthButton, heightButton);
-
 
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);

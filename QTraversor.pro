@@ -23,12 +23,14 @@ SOURCES += \
     Engine/Widgets/DropdownMenu.cpp \
     Game/Menus/GameMenu.cpp \
     Game/Menus/LanguageSettingsMenu.cpp \
+    Game/Menus/LoadMenu.cpp \
     Game/Menus/MainMenu.cpp \
     Engine/Menus/Menu.cpp \
     Engine/Menus/MenuManager.cpp \
     Engine/Widgets/Panel.cpp \
     Game/Menus/MultiSettingsMenu.cpp \
     Game/Menus/PauseMenu.cpp \
+    Game/Menus/SaveMenu.cpp \
     Game/Menus/SettingsMenu.cpp \
     Engine/Widgets/Slider.cpp \
     Game/Menus/SoloGameMenu.cpp \
@@ -55,12 +57,14 @@ HEADERS += \
     Engine/Widgets/DropdownMenu.h \
     Game/Menus/GameMenu.h \
     Game/Menus/LanguageSettingsMenu.h \
+    Game/Menus/LoadMenu.h \
     Game/Menus/MainMenu.h \
     Engine/Menus/Menu.h \
     Engine/Menus/MenuManager.h \
     Engine/Widgets/Panel.h \
     Game/Menus/MultiSettingsMenu.h \
     Game/Menus/PauseMenu.h \
+    Game/Menus/SaveMenu.h \
     Game/Menus/SettingsMenu.h \
     Engine/Widgets/Slider.h \
     Game/Menus/SoloGameMenu.h \

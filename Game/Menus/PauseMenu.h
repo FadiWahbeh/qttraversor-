@@ -16,6 +16,11 @@ public:
     void resize() override;
 
     Panel *backgroundMenu;
+
+    Button *saveButton;
+    Button *loadSaveButton;
+    Button *settingsButton;
+    Button *mainMenuButton;
 };
 
 #endif // PAUSEMENU_H
