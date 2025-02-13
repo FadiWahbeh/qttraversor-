@@ -86,14 +86,11 @@ void NetworkManager::onDataReceived() {
     quint8 packetType;
     stream >> packetType;
 
-    qDebug() << "Received packetType:" << packetType << ", expected:" << Packet::Type::PlayerName;
-
     if (packetType == Packet::Type::PlayerName) {
         PlayerNamePacket namePacket;
         namePacket.deserialize(data);
 
         QString playerName = namePacket.getPlayerName();
-        qDebug() << "Extracted playerName:" << playerName;
 
         if (m_usedNames.contains(playerName)) {
             qDebug() << "Rejected duplicate name:" << playerName;
@@ -114,6 +111,8 @@ void NetworkManager::onDataReceived() {
     } else if (packetType == Packet::Type::StartGame) {
         StartGamePacket startGamePacket;
         startGamePacket.deserialize(data);
+
+        qDebug() << startGamePacket.getMapName() << " " << startGamePacket.getPlayerNames();
 
         Widget::sceneData.menuManager->closeMenu();
         Widget::sceneData.game->loadMap(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
