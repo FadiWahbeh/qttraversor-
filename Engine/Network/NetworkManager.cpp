@@ -123,6 +123,29 @@ void NetworkManager::onDataReceived() {
     emit dataReceived(senderSocket, data);
 }
 
+void NetworkManager::addServerPlayer(const QString &playerName)
+{
+    if (m_role != Server) {
+        qDebug() << "Impossible d'ajouter un joueur serveur : ce n'est pas un serveur.";
+        return;
+    }
+
+    if (m_usedNames.contains(playerName)) {
+        qDebug() << "Le nom du joueur serveur est déjà utilisé :" << playerName;
+        return;
+    }
+
+    m_playerNames[playerName] = nullptr;
+    m_usedNames.insert(playerName);
+
+    qDebug() << "Serveur ajouté en tant que joueur avec le nom :" << playerName;
+
+    // Émettre les signaux pour mise à jour
+    emit playerConnected(nullptr, playerName);
+    emit playerCountChanged(m_playerNames.size());
+}
+
+
 void NetworkManager::onDisconnected() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
@@ -140,6 +163,7 @@ void NetworkManager::onDisconnected() {
 }
 
 void NetworkManager::sendToAll(const Packet &packet) {
+    //qDebug() << "test";
     QByteArray data = packet.serialize();
     for (QTcpSocket *client : m_playerNames.values()) {
         if (client && client->state() == QAbstractSocket::ConnectedState) {

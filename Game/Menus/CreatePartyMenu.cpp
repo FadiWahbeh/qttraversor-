@@ -53,7 +53,6 @@ void CreatePartyMenu::setup() {
     mapMultiChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
     addToGroup(mapMultiChoiceButton);
 
-
     difficultyText = new Text("Difficulty", middle, backgroudMenuY + offset + 2 * (heightButton + offset) - heightButton/4, 16);
     addToGroup(difficultyText);
 
@@ -78,7 +77,10 @@ void CreatePartyMenu::setup() {
     QObject::connect(startButton, &Button::clicked, [this]() {
         qDebug() << "Lancement du jeu...";
 
-        Widget::sceneData.networkManager->sendToAll(StartGamePacket(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames()));
+        Widget::sceneData.networkManager->addServerPlayer(playerName->getText());
+
+        StartGamePacket startGamePacker(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
+        Widget::sceneData.networkManager->sendToAll(startGamePacker);
 
         Widget::sceneData.menuManager->closeMenu();
         Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());

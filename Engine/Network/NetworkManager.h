@@ -27,6 +27,8 @@ public:
     void sendToAll(const Packet &packet);
     void sendToClient(QTcpSocket *client, const Packet &packet);
 
+    void addServerPlayer(const QString &playerName);
+
     const QVector<QString> getPlayerNames() { return m_playerNames.keys(); }
 
 signals:
