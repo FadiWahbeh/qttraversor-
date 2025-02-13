@@ -12,7 +12,7 @@ public:
     enum SoundCategory {
         Music,
         Effect,
-        Game
+        Game,
     };
 
     explicit SoundManager(QObject *parent = nullptr);
@@ -20,6 +20,9 @@ public:
     void addSound(const QString &id, const QString &resourcePath, SoundCategory category);
     void playSound(const QString &id);
     void setCategoryVolume(SoundCategory category, qreal volume);
+
+    void startBackgroundMusic(const QString &id, const QString &resourcePath);
+    void stopBackgroundMusic();
 
 private:
     struct SoundData {
@@ -29,6 +32,10 @@ private:
 
     QMap<QString, SoundData> soundMap;
     QMap<SoundCategory, qreal> categoryVolumes;
+
+    // Ajout pour la gestion de la musique de fond
+    QSoundEffect *backgroundMusic;
+    QString currentMusicId;
 };
 
-#endif // SOUNDMANAGER_H
+#endif

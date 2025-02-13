@@ -2,8 +2,9 @@
 
 #include <QDebug>
 #include <QUrl>
+#include <QFile>
 
-SoundManager::SoundManager(QObject *parent) : QObject(parent) {
+SoundManager::SoundManager(QObject *parent) : QObject(parent), backgroundMusic(new QSoundEffect(this)) {
     categoryVolumes[Music] = 0.5;
     categoryVolumes[Effect] = 0.5;
     categoryVolumes[Game] = 0.5;
@@ -25,10 +26,6 @@ void SoundManager::addSound(const QString &id, const QString &resourcePath, Soun
             }
         });
 
-        if (sound->status() == QSoundEffect::Error) {
-            qDebug() << "Error loading sound: " << id;
-        }
-
         soundMap.insert(id, {sound, category});
     }
 }
@@ -38,9 +35,6 @@ void SoundManager::playSound(const QString &id) {
         QSoundEffect* sound = soundMap[id].effect;
 
         qDebug() << "Playing sound:" << id;
-        qDebug() << "Sound status:" << sound->status();
-        qDebug() << "Sound volume:" << sound->volume();
-
         if (sound->status() == QSoundEffect::Ready) {
             sound->play();
         } else {
@@ -58,5 +52,38 @@ void SoundManager::setCategoryVolume(SoundCategory category, qreal volume) {
         if (it.value().category == category) {
             it.value().effect->setVolume(volume);
         }
+    }
+
+    if (category == Music && backgroundMusic) {
+        backgroundMusic->setVolume(volume);
+    }
+}
+
+void SoundManager::startBackgroundMusic(const QString &id, const QString &resourcePath) {
+    if (currentMusicId == id) {
+        qDebug() << "La musique de fond" << id << "est déjà en cours.";
+        return;
+    }
+
+    if (!QFile::exists(resourcePath)) {
+        qWarning() << "Le fichier audio n'existe pas:" << resourcePath;
+        return;
+    }
+
+    backgroundMusic->setSource(QUrl::fromLocalFile(resourcePath));
+    backgroundMusic->setLoopCount(QSoundEffect::Infinite);
+    backgroundMusic->setVolume(categoryVolumes[Music]); // Applique le volume de la catégorie "Music"
+    backgroundMusic->play();
+
+    currentMusicId = id;
+
+    qDebug() << "Lecture de la musique de fond:" << id;
+}
+
+void SoundManager::stopBackgroundMusic() {
+    if (backgroundMusic->isPlaying()) {
+        backgroundMusic->stop();
+        qDebug() << "Arrêt de la musique de fond:" << currentMusicId;
+        currentMusicId.clear();
     }
 }

@@ -7,6 +7,7 @@
 
 DisplaySettingsMenu::DisplaySettingsMenu() : Menu() {
     setup();
+
 }
 
 void DisplaySettingsMenu::setup() {
@@ -57,11 +58,13 @@ void DisplaySettingsMenu::setup() {
 
     QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
     QObject::connect(applyButton, &Button::clicked, [this]() {
         qDebug() << "Application des paramètres";
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::setResolution(fullscreenCheckbox->isChecked(), resolutionChoiceButton->getCurrentOption());
     });
 }
@@ -98,5 +101,3 @@ void DisplaySettingsMenu::resize() {
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);
 }
-
-

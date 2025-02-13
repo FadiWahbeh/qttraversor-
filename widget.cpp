@@ -74,6 +74,11 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.soundManager->addSound("beep", "../../resources/sounds/beep.wav", SoundManager::Effect);
 
     sceneData.soundManager->addSound("engrenage", "../../resources/sounds/engrenage.wav", SoundManager::Effect);
+    sceneData.soundManager->addSound("rclick", "../../resources/sounds/rclick.wav", SoundManager::Effect);
+    sceneData.soundManager->addSound("start", "../../resources/sounds/game_start.wav", SoundManager::Effect);
+
+    //sceneData.soundManager->startBackgroundMusic("background", "../../resources/sounds/background.wav");
+
 
     sceneData.menuManager = new MenuManager();
 

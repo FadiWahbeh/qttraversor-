@@ -74,7 +74,7 @@ void SoundSettingsMenu::setup() {
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 }
