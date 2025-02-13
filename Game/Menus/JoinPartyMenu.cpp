@@ -60,10 +60,12 @@ void JoinPartyMenu::setup() {
     });
 
     QObject::connect(Widget::sceneData.networkManager, &NetworkManager::stateChanged, [this](NetworkManager::State state) {
+        qDebug() << "(0) Nouvel état du NetworkManager:" << state;
+
         if (!Widget::sceneData.menuManager->isCurrentMenu(this))
             return;
 
-        qDebug() << "Nouvel état du NetworkManager:" << state;
+        qDebug() << "(1) Nouvel état du NetworkManager:" << state;
 
         if (state == NetworkManager::WaitServerToStart) {
             qDebug() << "WaitServerToStart:" << state;

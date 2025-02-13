@@ -10,7 +10,7 @@
 class StartGamePacket : public Packet
 {
 public:
-    StartGamePacket(const QString& name, const QVector<QString>& playerNames) : m_name(name), m_playerNames(playerNames) {}
+    StartGamePacket(const QString& name = "", const QVector<QString>& playerNames = {}) : m_name(name), m_playerNames(playerNames) {}
 
     Type getType() const override { return Packet::Type::StartGame; }
 
@@ -32,7 +32,20 @@ public:
         QDataStream stream(data);
         quint8 packetType;
         stream >> packetType;
+        stream >> m_name;
+
+        int count;
+        stream >> count;
+
+        for (int i = 0; i < count; i++) {
+            QString name;
+            stream >> name;
+            m_playerNames.append(name);
+        }
     }
+
+    const QString& getMapName() { return m_name; }
+    const QVector<QString>& getPlayerNames() { return m_playerNames; }
 
 private:
     QString m_name;

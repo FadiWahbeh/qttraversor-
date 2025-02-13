@@ -1,6 +1,7 @@
 #include "NetworkManager.h"
 
 #include "Packets/PlayerNamePacket.h"
+#include "Packets/StartGamePacket.h"
 
 #include "widget.h"
 
@@ -111,24 +112,11 @@ void NetworkManager::onDataReceived() {
         m_state = WaitServerToStart;
         emit stateChanged(m_state);
     } else if (packetType == Packet::Type::StartGame) {
-        QString mapName;
-        stream >> mapName;
-
-        int playerCount;
-        stream >> playerCount;
-
-        QVector<QString> playerNames;
-        for (int i = 0; i < playerCount; i++) {
-            QString name;
-            stream >> name;
-            playerNames.append(name);
-            qDebug() << mapName;
-            qDebug() << playerCount;
-            qDebug() << name;
-        }
+        StartGamePacket startGamePacket;
+        startGamePacket.deserialize(data);
 
         Widget::sceneData.menuManager->closeMenu();
-        Widget::sceneData.game->loadMap(mapName, playerNames);
+        Widget::sceneData.game->loadMap(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
     } else {
         qDebug() << "Invalid packet received, type:" << packetType;
     }
