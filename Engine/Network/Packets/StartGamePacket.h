@@ -33,20 +33,41 @@ public:
 
     void deserialize(const QByteArray &data) override {
         QDataStream stream(data);
+
         quint8 packetType;
         stream >> packetType;
+
+        if (packetType != static_cast<quint8>(Packet::StartGame)) {
+            qWarning() << "Erreur : mauvais type de paquet reçu pour StartGamePacket. Attendu:"
+                       << static_cast<quint8>(Packet::StartGame) << ", Reçu:" << packetType;
+            return;
+        }
+
         stream >> m_name;
 
-        int count;
+        qsizetype count;
         stream >> count;
 
-        for (int i = 0; i < count; i++) {
+        if (count < 0) {
+            qWarning() << "Erreur : nombre de joueurs invalide (" << count << ")";
+            return;
+        }
+
+        m_playerNames.clear();
+        for (qsizetype i = 0; i < count; ++i) {
             QString name;
             stream >> name;
+            if (stream.status() != QDataStream::Ok) {
+                qWarning() << "Erreur lors de la lecture du nom du joueur à l'index" << i;
+                return;
+            }
             m_playerNames.append(name);
         }
 
-        qDebug() << "Deserialize StartGamePacket with: " << packetType << " - " << m_name << " - " << count << " - " << m_playerNames;
+        qDebug() << "Deserialize StartGamePacket with: " << packetType
+                 << " - " << m_name
+                 << " - " << count
+                 << " - " << m_playerNames;
     }
 
     const QString& getMapName() { return m_name; }

@@ -163,7 +163,6 @@ void NetworkManager::onDisconnected() {
 }
 
 void NetworkManager::sendToAll(const Packet &packet) {
-    //qDebug() << "test";
     QByteArray data = packet.serialize();
     for (QTcpSocket *client : m_playerNames.values()) {
         if (client && client->state() == QAbstractSocket::ConnectedState) {
