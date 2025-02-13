@@ -10,7 +10,7 @@ class PlayerNamePacket : public Packet
 public:
     PlayerNamePacket(const QString &playerName = "");
 
-    Type getType() const override { return PlayerName; }
+    Type getType() const override { return Packet::Type::PlayerName; }
     QByteArray serialize() const override;
     void deserialize(const QByteArray &data) override;
 

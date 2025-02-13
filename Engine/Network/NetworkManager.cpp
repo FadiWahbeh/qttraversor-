@@ -56,6 +56,7 @@ void NetworkManager::joinServer(const QString &host, quint16 port, const QString
 
             PlayerNamePacket namePacket(playerName);
             m_socket->write(namePacket.serialize());
+            m_socket->write(namePacket.serialize());
         } else {
             qDebug() << "Failed to connect to server:" << m_socket->errorString();
         }
