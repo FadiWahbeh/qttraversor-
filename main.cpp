@@ -11,9 +11,11 @@ int main(int argc, char *argv[])
     QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();
     for (const QString &locale : uiLanguages) {
-        const QString baseName = "QTraversor_" + QLocale(locale).name();
-        if (translator.load(":/i18n/" + baseName)) {
+        const QString baseName = "QTraversor_" + QLocale(locale).name() + ".qm";
+        qDebug() << baseName;
+        if (translator.load(":/translations/" + baseName)) {
             a.installTranslator(&translator);
+            qDebug() << "OKKKK";
             break;
         }
     }

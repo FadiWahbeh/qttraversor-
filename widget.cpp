@@ -117,6 +117,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.view->show();
 
     changeLanguage("fr_FR");
+
+    qDebug() << QObject::tr("Back");
 }
 
 void Widget::changeLanguage(const QString &languageCode) {
@@ -137,9 +139,9 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
 
     QPair<int, int> newSize = sceneData.resolutions[resolution];
     QSize currentSize = sceneData.widget->size();
-    bool isCurrentlyFullscreen = sceneData.widget->isFullScreen();
+    //bool isCurrentlyFullscreen = sceneData.widget->isFullScreen();
 
-    if (isCurrentlyFullscreen != fullscreen) {
+    //if (isCurrentlyFullscreen != fullscreen) {
         if (fullscreen) {
             sceneData.widget->showFullScreen();
         } else {
@@ -147,9 +149,9 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
         }
 
         sceneData.settings->setValue("application/fullscreen", fullscreen);
-    }
+    //}
 
-    if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
+    //if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
         sceneData.widget->setFixedSize(newSize.first, newSize.second); // setFixedSize or resize
         sceneData.width = newSize.first;
         sceneData.height = newSize.second;
@@ -157,7 +159,7 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
         sceneData.settings->setValue("application/resolution", resolution);
 
         sceneData.menuManager->resizeMenus();
-    }
+    //}
 }
 
 Widget::~Widget()

@@ -121,7 +121,7 @@ void CreatePartyMenu::resize() {
     startButton->setButtonPos(middle, backgroudMenuY + offset);
     startButton->setButtonSize(widthButton, heightButton);
 
-    mapText->setTextPos(middle, backgroudMenuY + offset + heightButton + offset);
+    mapText->setTextPos(middle, backgroudMenuY + offset * 2 + heightButton);
     mapMultiChoiceButton->setMultiChoiceButtonPos(middle + widthButton/2, backgroudMenuY + 2 * offset + heightButton);
     mapMultiChoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
 

@@ -20,6 +20,7 @@ public:
     Button *saveButton;
     Button *loadSaveButton;
     Button *settingsButton;
+    Button *backButton;
     Button *mainMenuButton;
 };
 

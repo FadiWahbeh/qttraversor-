@@ -15,7 +15,7 @@ void PauseMenu::setup() {
 
     int middle = Widget::sceneData.width/2 -  widthButton/2;
 
-    int nbButtons = 4;
+    int nbButtons = 5;
     int offset = 30;
     int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
@@ -40,46 +40,40 @@ void PauseMenu::setup() {
     settingsButton->setCornerRadius(15);
     addToGroup(settingsButton);
 
-    mainMenuButton = new Button("Main Menu", middle, backgroudMenuY + offset + 3 * heightButton + offset * 3/2, widthButton, heightButton);
+    backButton = new Button("Back", middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
+    backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    backButton->setCornerRadius(15);
+    addToGroup(backButton);
+
+    mainMenuButton = new Button("Main Menu", middle, backgroudMenuY + heightButton * 4 + offset * 3, widthButton, heightButton);
     mainMenuButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     mainMenuButton->setCornerRadius(15);
     addToGroup(mainMenuButton);
 
-    // Si version avec l'engrenage :
-    //     Il faut changer le nombre de boutton a 3 :
-    //     int nbButtons = 4; -> int nbButtons = 3;
-
-    // settingsButton = new Button("Settings", 0, 0, 60, 60);
-    // settingsButton->setTexture(":/textures/gear.png", ":/textures/gear.png", "");
-    // addToGroup(settingsButton);
-
-    // mainMenuButton = new Button("Main Menu", middle, backgroudMenuY + offset + 2 * heightButton + offset, widthButton, heightButton);
-    // mainMenuButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
-    // mainMenuButton->setCornerRadius(15);
-    // addToGroup(mainMenuButton);
-
     QObject::connect(saveButton, &Button::clicked, []() {
-        qDebug() << "Sauvegarde du jeu...";
-        //Widget::sceneData.soundManager->playSound("click");
-        Widget::sceneData.menuManager->switchMenu("SaveMenu");
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("InGameSaveMenu");
+    });
+
+    QObject::connect(backButton, &Button::clicked, []() {
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.game->closePauseMenu();
     });
 
     QObject::connect(loadSaveButton, &Button::clicked, []() {
-        qDebug() << "Charger une sauvegarde";
-        //Widget::sceneData.soundManager->playSound("click");
-        Widget::sceneData.menuManager->switchMenu("LoadMenu");
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("InGameLoadMenu");
     });
 
     QObject::connect(settingsButton, &Button::clicked, []() {
-        qDebug() << "Settings";
-        //Widget::sceneData.soundManager->playSound("click");
-        Widget::sceneData.menuManager->switchMenu("SettingsMenu");
+        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
     });
 
     QObject::connect(mainMenuButton, &Button::clicked, []() {
-        //Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("click");
         Widget::sceneData.menuManager->switchMenu("MainMenu");
-        //Widget::sceneData.game->unloadMap();
+        Widget::sceneData.game->unloadMap();
     });
 }
 
@@ -87,35 +81,28 @@ void PauseMenu::resize() {
     int widthButton = Widget::sceneData.width/4;
     int heightButton = Widget::sceneData.height/6 - 5;
     int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
+    int nbButtons = 5;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
+    int backgroudMenuHeight = offset/2 + (heightButton + offset/2) * nbButtons;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
-    saveButton->setButtonPos(middle, backgroudMenuY + offset);
+    saveButton->setButtonPos(middle, backgroudMenuY + offset/2);
     saveButton->setButtonSize(widthButton, heightButton);
 
-    loadSaveButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
+    loadSaveButton->setButtonPos(middle, backgroudMenuY + heightButton + offset * 1);
     loadSaveButton->setButtonSize(widthButton, heightButton);
 
-    settingsButton->setButtonPos(middle, backgroudMenuY + offset + 2 * heightButton + offset);
+    settingsButton->setButtonPos(middle, backgroudMenuY + heightButton * 2 + offset * 1.5);
     settingsButton->setButtonSize(widthButton, heightButton);
 
-    mainMenuButton->setButtonPos(middle, backgroudMenuY + offset + 3 * heightButton + offset * 3/2);
+    backButton->setButtonPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
+    backButton->setButtonSize(widthButton, heightButton);
+
+    mainMenuButton->setButtonPos(middle, backgroudMenuY + heightButton * 4 + offset * 2.5);
     mainMenuButton->setButtonSize(widthButton, heightButton);
-
-    // Si version avec l'engrenage :
-    //     Il faut changer le nombre de boutton a 3 :
-    // //     int nbButtons = 4; -> int nbButtons = 3;
-
-    // settingsButton->setButtonPos(0, 0);
-    // settingsButton->setButtonSize(60, 60);
-
-    // mainMenuButton->setButtonPos(middle, backgroudMenuY + offset + 2 * heightButton + offset);
-    // mainMenuButton->setButtonSize(widthButton, heightButton);
 }
 
 

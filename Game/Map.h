@@ -8,6 +8,7 @@
 
 struct MapInfo {
     QString filePath;
+    QString collisionFilePath;
     QVector<QPixmap> textures;
 };
 
@@ -25,12 +26,15 @@ public:
 
     Player* getPlayer(const QString& name);
 
+    bool canMoveTo(int x, int y);
+
 private:
     QString levelPath;
 
     QMap<QString, Player*> players;
 
     QVector<QVector<int>> tileData;
+    QVector<QVector<int>> collisionData;
 
     MapInfo mapInfos;
 

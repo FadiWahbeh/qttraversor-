@@ -21,7 +21,7 @@ void SoloGameMenu::setup() {
 
     int nbButtons = 4;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
@@ -32,11 +32,6 @@ void SoloGameMenu::setup() {
     backgroundMenu->setTexture(":/textures/gris.png");
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
-
-    // settingsButton = new Button("", 0, 0, 60, 60);
-    // settingsButton->setColors(Qt::transparent, Qt::transparent, Qt::transparent);
-    // settingsButton->setTexture(":/textures/engrenage.png", ":/textures/engrenage_sombre.png", "");
-    // addToGroup(settingsButton);
 
     startButton = new Button("Start Game", middle, backgroudMenuY + offset, widthButton, heightButton);
     startButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
@@ -66,12 +61,13 @@ void SoloGameMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(startButton, &Button::clicked, []() {
+    QObject::connect(startButton, &Button::clicked, [this]() {
         qDebug() << "Lancement du jeu...";
-        //Widget::sceneData.menuManager->switchMenu("GameMenu");
         Widget::sceneData.soundManager->playSound("start");
         Widget::sceneData.menuManager->closeMenu();
-        Widget::sceneData.game->loadMap("Map 1", {"test"});
+
+        Widget::sceneData.game->setPlayerName("local");
+        Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), {"local"});
     });
 
     QObject::connect(backButton, &Button::clicked, [this]() {
@@ -89,7 +85,7 @@ void SoloGameMenu::resize() {
 
     int nbButtons = 4;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);

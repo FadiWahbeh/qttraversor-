@@ -34,7 +34,7 @@ void MenuManager::switchMenu(const QString &name) {
 void MenuManager::closeMenu() {
     if (currentMenu) {
         Widget::sceneData.scene->removeItem(currentMenu);
-        currentMenu = nullptr;
+        //currentMenu = nullptr;
     }
 }
 

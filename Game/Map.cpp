@@ -52,15 +52,45 @@ void Map::loadLevel(const QVector<QString>& names) {
 
     file.close();
 
-    rows = tileData.size();
-    cols = tileData[0].size();
+    QFile collisionFile(mapInfos.collisionFilePath);
+    if (!collisionFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        qWarning() << "Impossible d'ouvrir le fichier de collisions:" << mapInfos.collisionFilePath;
+        return;
+    }
+
+    QTextStream collisionIn(&collisionFile);
+    collisionData.clear();
+
+    while (!collisionIn.atEnd()) {
+        QString line = collisionIn.readLine();
+        QVector<int> row;
+        for (const QString &cell : line.split(',')) {
+            row.append(cell.toInt());
+        }
+        collisionData.append(row);
+    }
+    collisionFile.close();
+
+    rows = tileData.size() - 1;
+    cols = tileData[0].size() - 1;
 
     cellWidth = std::round(Widget::sceneData.width / cols);
     cellHeight = std::round(Widget::sceneData.height / rows);
 
     for (QString p : names) {
-        players[p] = new Player(0, 0, cellWidth, cellHeight, this);
+        players[p] = new Player(3, 3, cellWidth, cellHeight, this);
     }
+}
+
+bool Map::canMoveTo(int x, int y) {
+    int col = x / cellWidth;
+    int row = y / cellHeight;
+
+    if (row < 0 || row >= rows || col < 0 || col >= cols) {
+        return false;
+    }
+
+    return collisionData[row][col] == 0;
 }
 
 Player* Map::getPlayer(const QString& name) {

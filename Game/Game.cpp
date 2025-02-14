@@ -9,8 +9,8 @@
 
 #include <QDebug>
 
-Game::Game() : currentMap(nullptr), m_playerName("") {
-    maps.insert("Map 1", { ":/levels/level1.txt",  {
+Game::Game() : currentMap(nullptr), m_playerName(""), pauseMenu(false) {
+    maps.insert("Map 1", { ":/levels/level1.txt", ":/levels/level1collisions.txt",  {
         QPixmap(":/textures/maps/grass_1.png"), //0
 
         QPixmap(":/textures/maps/grass_top_1.png"), //1
@@ -43,37 +43,51 @@ Game::Game() : currentMap(nullptr), m_playerName("") {
 
     connect(&updateTimer, &QTimer::timeout, this, &Game::update);
     updateTimer.start(32);
+
+    moveCooldownTimer.setSingleShot(true);
+    connect(&moveCooldownTimer, &QTimer::timeout, this, [this]() {
+        canMove = true;
+    });
+}
+
+void Game::closePauseMenu() {
+    pauseMenu = false;
+    Widget::sceneData.menuManager->disableOverlay();
 }
 
 void Game::update() {
-    if (currentMap) {
+    if (InputManager::instance().isKeyPressed(Qt::Key_Escape)) {
+        pauseMenu = true;
+        Widget::sceneData.menuManager->enableOverlay("PauseMenu");
+    }
+
+    if (currentMap && !pauseMenu && canMove) {
         Player* player = currentMap->getPlayer(m_playerName);
         if (player) {
             int x = 0;
             int y = 0;
 
-            if (InputManager::instance().isKeyPressed(Qt::Key_Z)) {
-                y = -1;
-            }
-            if (InputManager::instance().isKeyPressed(Qt::Key_Q)) {
-                x = -1;
-            }
-            if (InputManager::instance().isKeyPressed(Qt::Key_S)) {
-                y = 1;
-            }
-            if (InputManager::instance().isKeyPressed(Qt::Key_D)) {
-                x = 1;
-            }
+            if (InputManager::instance().isKeyPressed(Qt::Key_Z)) y = -1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_Q)) x = -1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_S)) y = 1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_D)) x = 1;
 
             if (x != 0 || y != 0) {
-                player->move(x, y);
+                int newX = player->getPosition().x() + (x * player->getDeltaX());
+                int newY = player->getPosition().y() + (y * player->getDeltaY());
+                if (currentMap->canMoveTo(newX, newY)) {
+                    player->setPosition(QPointF(newX, newY));
 
-                if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
-                    SendPositionPacket playerPosPacket(m_playerName, player->getPosition());
-                    if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
-                        Widget::sceneData.networkManager->sendToAll(playerPosPacket);
-                    } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
-                        Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
+                    canMove = false;
+                    moveCooldownTimer.start(180);
+
+                    if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
+                        SendPositionPacket playerPosPacket(m_playerName, player->getPosition());
+                        if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
+                            Widget::sceneData.networkManager->sendToAll(playerPosPacket);
+                        } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
+                            Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
+                        }
                     }
                 }
             }
@@ -83,21 +97,24 @@ void Game::update() {
 
 void Game::setPlayerPos(const QString& playerName, QPointF position) {
     if (playerName != m_playerName) {
-        qDebug() << "Packet recus: " << playerName << " - " << position.x() << "," << position.y();
         getCurrentMap()->getPlayer(playerName)->setPosition(position);
     }
 }
 
 void Game::loadMap(const QString& name, const QVector<QString>& names) {
+    pauseMenu = false;
     currentMap = new Map(maps[name]);
     currentMap->loadLevel(names);
     Widget::sceneData.scene->addItem(currentMap);
+
+    qDebug() << QObject::tr("Back");
 }
 
 void Game::unloadMap() {
     if (currentMap) {
         Widget::sceneData.scene->removeItem(currentMap);
         delete currentMap;
+        currentMap = nullptr;
     }
 }
 

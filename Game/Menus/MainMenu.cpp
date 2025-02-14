@@ -25,7 +25,7 @@ void MainMenu::setup() {
     settingsButton->setTexture(":/textures/gear.png", ":/textures/gear.png", "");
     addToGroup(settingsButton);
 
-    playSoloButton = new Button("Solo", middle, heightButton +5, widthButton, heightButton);
+    playSoloButton = new Button(QObject::tr("Solo"), middle, heightButton +5, widthButton, heightButton);
     playSoloButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playSoloButton->setCornerRadius(15);
     addToGroup(playSoloButton);

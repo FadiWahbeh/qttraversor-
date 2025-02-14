@@ -14,8 +14,7 @@ GameMenu::~GameMenu() {
 }
 
 void GameMenu::setup() {
-    //game = new Game();
-    //addToGroup(game);
+
 }
 
 void GameMenu::resize() {

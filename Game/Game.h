@@ -28,12 +28,18 @@ public:
 
     Map* getCurrentMap() { return currentMap; }
 
+    void closePauseMenu();
+
 private:
     QMap<QString, MapInfo> maps;
     Map* currentMap;
     QString m_playerName;
 
+    bool pauseMenu;
+    bool canMove = true;
+
     QTimer updateTimer;
+    QTimer moveCooldownTimer;
 };
 
 #endif // GAME_H

@@ -99,6 +99,8 @@ FORMS += \
 
 TRANSLATIONS += \
     QTraversor_fr_FR.ts
+
+CONFIG += lupdate
 CONFIG += lrelease
 CONFIG += embed_translations
 
