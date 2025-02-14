@@ -11,7 +11,7 @@ SoundManager::SoundManager(QObject *parent) : QObject(parent), backgroundMusic(n
 }
 
 void SoundManager::addSound(const QString &id, const QString &resourcePath, SoundCategory category) {
-    /*if (!soundMap.contains(id)) {
+    if (!soundMap.contains(id)) {
         QSoundEffect *sound = new QSoundEffect(this);
 
         sound->setSource(QUrl::fromLocalFile(resourcePath));
@@ -27,11 +27,11 @@ void SoundManager::addSound(const QString &id, const QString &resourcePath, Soun
         });
 
         soundMap.insert(id, {sound, category});
-    }*/
+    }
 }
 
 void SoundManager::playSound(const QString &id) {
-    /*if (soundMap.contains(id)) {
+    if (soundMap.contains(id)) {
         QSoundEffect* sound = soundMap[id].effect;
 
         qDebug() << "Playing sound:" << id;
@@ -42,11 +42,11 @@ void SoundManager::playSound(const QString &id) {
         }
     } else {
         qDebug() << "Sound ID not found:" << id;
-    }*/
+    }
 }
 
 void SoundManager::setCategoryVolume(SoundCategory category, qreal volume) {
-    /*categoryVolumes[category] = volume;
+    categoryVolumes[category] = volume;
 
     for (auto it = soundMap.begin(); it != soundMap.end(); ++it) {
         if (it.value().category == category) {
@@ -56,11 +56,11 @@ void SoundManager::setCategoryVolume(SoundCategory category, qreal volume) {
 
     if (category == Music && backgroundMusic) {
         backgroundMusic->setVolume(volume);
-    }*/
+    }
 }
 
 void SoundManager::startBackgroundMusic(const QString &id, const QString &resourcePath) {
-    /*if (currentMusicId == id) {
+    if (currentMusicId == id) {
         qDebug() << "La musique de fond" << id << "est déjà en cours.";
         return;
     }
@@ -77,13 +77,13 @@ void SoundManager::startBackgroundMusic(const QString &id, const QString &resour
 
     currentMusicId = id;
 
-    qDebug() << "Lecture de la musique de fond:" << id;*/
+    qDebug() << "Lecture de la musique de fond:" << id;
 }
 
 void SoundManager::stopBackgroundMusic() {
-    /*if (backgroundMusic->isPlaying()) {
+    if (backgroundMusic->isPlaying()) {
         backgroundMusic->stop();
         qDebug() << "Arrêt de la musique de fond:" << currentMusicId;
         currentMusicId.clear();
-    }*/
+    }
 }
