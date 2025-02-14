@@ -130,9 +130,8 @@ void CreatePartyMenu::resize() {
     difficultyChoiceButton->setMultiChoiceButtonPos(middle + widthButton/2, backgroudMenuY + 2 * offset + 2 * heightButton);
     difficultyChoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
 
-    int textInputWidth = Widget::sceneData.width/5;
-    int textInputHeight = Widget::sceneData.height/8 - 5;
-    int textInputMiddle = Widget::sceneData.width/2 -  textInputWidth/2;
+    int textInputWidth = widthButton/2;
+    int textInputHeight = heightButton/2;
     playerName->setTextInputPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
     playerName->setTextInputSize(textInputWidth, textInputHeight);
 

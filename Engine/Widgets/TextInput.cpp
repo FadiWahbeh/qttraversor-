@@ -6,8 +6,8 @@
 #include <QPainter>
 #include <QGraphicsSceneMouseEvent>
 
-TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
-    : QGraphicsRectItem(0, 0, width, height, parent), isActive(false), brush(Qt::white) {
+TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, const QString& placeholderText, QGraphicsItem *parent)
+    : QGraphicsRectItem(0, 0, width, height, parent), isActive(false), brush(Qt::white), placeholderText(placeholderText) {
     setPos(x, y);
 
     setFlag(QGraphicsItem::ItemIsFocusable);
@@ -19,11 +19,15 @@ TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem 
     textItem->setDefaultTextColor(Qt::black);
     textItem->setFont(QFont("Arial", 14));
     textItem->setPos(rect().x() + 5, rect().y() + 5);
+
+    updateTextPosition();
 }
 
 void TextInput::setTextInputPos(qreal x, qreal y)
 {
     QGraphicsRectItem::setPos(x, y);
+
+    updateTextPosition();
 }
 
 void TextInput::setTextInputSize(qreal width, qreal height)
@@ -31,6 +35,8 @@ void TextInput::setTextInputSize(qreal width, qreal height)
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));
     this->setRect(rect);
+
+    updateTextPosition();
 }
 
 void TextInput::updateTextPosition() {
@@ -61,6 +67,8 @@ void TextInput::keyPressEvent(QKeyEvent *event) {
     textItem->setPlainText(text);
     updateTextPosition();
     emit textChanged(text);
+
+    update();
 }
 
 void TextInput::setCornerRadius(qreal radius) {
@@ -79,10 +87,15 @@ void TextInput::paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
     painter->setBrush(brush);
     painter->setPen(QPen(Qt::black, 2));
     painter->drawPath(path);
+
+    if (textItem->toPlainText().isEmpty()) {
+        painter->setPen(QColor(Qt::black).lighter(60));
+        painter->setFont(textItem->font());
+        painter->drawText(rect().adjusted(5, 0, -5, 0), Qt::AlignVCenter, placeholderText);
+    }
 }
 
 void TextInput::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    qDebug() << "Texte actuel:" << getText();
     isActive = true;
     setFocus();
     QGraphicsRectItem::mousePressEvent(event);
@@ -96,4 +109,5 @@ void TextInput::setText(const QString &text) {
     textItem->setPlainText(text);
     updateTextPosition();
     emit textChanged(text);
+    update();
 }

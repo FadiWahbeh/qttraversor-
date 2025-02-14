@@ -56,6 +56,7 @@ HEADERS += \
     Engine/Network/Packet.h \
     Engine/Network/Packets/PlayerNamePacket.h \
     Engine/Network/Packets/PlayerPosPacket.h \
+    Engine/Network/Packets/SendPositionPacket.h \
     Engine/Network/Packets/StartGamePacket.h \
     Engine/Network/Packets/WaitToServerStartPacket.h \
     Engine/Sounds/SoundManager.h \

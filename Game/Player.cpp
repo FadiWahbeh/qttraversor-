@@ -21,10 +21,10 @@ void Player::move(int x_value, int y_value) {
     setY(y() + (y_value * deltaY));
 }
 
-void Player::setPosition(const QPointF& position) {
+void Player::setPosition(QPointF position) {
     setPos(position);
 }
 
-const QPointF& Player::getPosition() {
+QPointF Player::getPosition() {
     return QPointF(x(), y());
 }

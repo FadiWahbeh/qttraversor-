@@ -3,6 +3,7 @@
 #include "Packets/PlayerPosPacket.h"
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
+#include "Packets/SendPositionPacket.h"
 
 #include "widget.h"
 
@@ -122,10 +123,10 @@ void NetworkManager::onDataReceived() {
         Widget::sceneData.menuManager->closeMenu();
         Widget::sceneData.game->loadMap(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
     } else if (packetType == Packet::Type::PlayerPosition) {
-        PlayerPosPacket playerPosPacket;
+        SendPositionPacket playerPosPacket;
         playerPosPacket.deserialize(data);
 
-        qDebug() << playerPosPacket.getPlayerName() << " -> " << playerPosPacket.getPosition().x() << ", " << playerPosPacket.getPosition().y();
+        //qDebug() << playerPosPacket.getPlayerName() << " -> " << playerPosPacket.getPosition().x() << ", " << playerPosPacket.getPosition().y();
 
         Widget::sceneData.game->setPlayerPos(playerPosPacket.getPlayerName(), playerPosPacket.getPosition());
 
@@ -198,7 +199,7 @@ void NetworkManager::sendPacketToServer(const Packet &packet) {
     QByteArray data = packet.serialize();
     m_socket->write(data);
     m_socket->flush();
-    qDebug() << "Packet envoyé au serveur : " << data.toHex();
+    //qDebug() << "Packet envoyé au serveur : " << data.toHex();
 }
 
 void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet) {

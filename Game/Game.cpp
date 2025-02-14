@@ -5,6 +5,7 @@
 
 #include "Engine/Inputs/InputManager.h"
 #include "Engine/Network/Packets/PlayerPosPacket.h"
+#include "Engine/Network/Packets/SendPositionPacket.h"
 
 #include <QDebug>
 
@@ -64,22 +65,25 @@ void Game::update() {
                 x = 1;
             }
 
-            player->move(x, y);
+            if (x != 0 || y != 0) {
+                player->move(x, y);
 
-            if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
-                //PlayerPosPacket playerPosPacket(m_playerName, player->getPosition());
-                if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
-                    //Widget::sceneData.networkManager->sendToAll(playerPosPacket);
-                } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
-                    //Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
+                if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
+                    SendPositionPacket playerPosPacket(m_playerName, player->getPosition());
+                    if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
+                        Widget::sceneData.networkManager->sendToAll(playerPosPacket);
+                    } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
+                        Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
+                    }
                 }
             }
         }
     }
 }
 
-void Game::setPlayerPos(const QString& playerName, const QPointF& position) {
+void Game::setPlayerPos(const QString& playerName, QPointF position) {
     if (playerName != m_playerName) {
+        qDebug() << "Packet recus: " << playerName << " - " << position.x() << "," << position.y();
         getCurrentMap()->getPlayer(playerName)->setPosition(position);
     }
 }

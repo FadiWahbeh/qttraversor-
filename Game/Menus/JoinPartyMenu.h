@@ -20,6 +20,7 @@ private:
     Panel *backgroundMenu;
 
     TextInput *playerName;
+    TextInput *ipAdress;
     Button *joinButton;
 
     Button *backButton;

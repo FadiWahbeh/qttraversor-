@@ -35,9 +35,13 @@ void JoinPartyMenu::setup() {
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
 
-    playerName = new TextInput(middle, backgroudMenuY + heightButton * 2 + offset * 1, widthButton, heightButton);
+    playerName = new TextInput(middle, backgroudMenuY + heightButton * 2 + offset * 1, widthButton, heightButton, "Player name");
     playerName->setCornerRadius(15);
     addToGroup(playerName);
+
+    ipAdress = new TextInput(middle, backgroudMenuY + heightButton * 2 + offset * 1, widthButton, heightButton, "IP Adress");
+    ipAdress->setCornerRadius(15);
+    addToGroup(ipAdress);
 
     joinButton = new Button("Join", middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
     joinButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
@@ -92,11 +96,13 @@ void JoinPartyMenu::resize() {
     backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
-    int textInputWidth = Widget::sceneData.width/5;
-    int textInputHeight = Widget::sceneData.height/8 - 5;
-    int textInputMiddle = Widget::sceneData.width/2 -  textInputWidth/2;
-    playerName->setTextInputPos(textInputMiddle, backgroudMenuY + heightButton * 0 + offset * 1);
+    int textInputWidth = widthButton/2;
+    int textInputHeight = heightButton/2;
+    playerName->setTextInputPos(middle, backgroudMenuY + heightButton * 0 + offset * 1);
     playerName->setTextInputSize(textInputWidth, textInputHeight);
+
+    ipAdress->setTextInputPos(middle + textInputWidth, backgroudMenuY + heightButton * 0 + offset * 1);
+    ipAdress->setTextInputSize(textInputWidth, textInputHeight);
 
     joinButton->setButtonPos(middle, backgroudMenuY + heightButton * 1 + offset * 1);
     joinButton->setButtonSize(widthButton, heightButton);

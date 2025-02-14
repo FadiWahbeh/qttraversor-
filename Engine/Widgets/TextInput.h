@@ -12,7 +12,7 @@ class TextInput : public QObject, public QGraphicsRectItem
     Q_OBJECT
 
 public:
-    TextInput(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
+    TextInput(qreal x, qreal y, qreal width, qreal height, const QString& placeholderText = "....", QGraphicsItem *parent = nullptr);
 
     void keyPressEvent(QKeyEvent *event) override;
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
@@ -39,6 +39,8 @@ private:
     bool isActive;
 
     QBrush brush;
+
+    QString placeholderText;
 
     qreal cornerRadius;
 };
