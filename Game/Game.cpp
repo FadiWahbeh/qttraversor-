@@ -1,8 +1,10 @@
 #include "Game.h"
 
 #include "widget.h"
-
 #include "Map.h"
+
+#include "Engine/Inputs/InputManager.h"
+#include "Engine/Network/Packets/PlayerPosPacket.h"
 
 #include <QDebug>
 
@@ -37,30 +39,37 @@ Game::Game() : currentMap(nullptr) {
 
         QPixmap(":/textures/maps/water.png") //22
     }});
+
+    connect(&updateTimer, &QTimer::timeout, this, &Game::update);
+    updateTimer.start(32);
+}
+
+void Game::update() {
+    int x = 0;
+    int y = 0;
+
+    if (InputManager::instance().isKeyPressed(Qt::Key_Z)) {
+        y = -1;
+    }
+    if (InputManager::instance().isKeyPressed(Qt::Key_Q)) {
+        x = -1;
+    }
+    if (InputManager::instance().isKeyPressed(Qt::Key_S)) {
+        y = 1;
+    }
+    if (InputManager::instance().isKeyPressed(Qt::Key_D)) {
+        x = 1;
+    }
+
+    currentMap->getPlayer(m_playerName)->move(x, y);
+
+    if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
+        PlayerPosPacket playerPosPacket(m_playerName, currentMap->getPlayer(m_playerName)->getPosition());
+        Widget::sceneData.networkManager->sendToAll(playerPosPacket);
+    }
 }
 
 void Game::loadMap(const QString& name, const QVector<QString>& names) {
-    /*qDebug() << "try to load map";
-    if (maps.contains(name) && maps[name] != nullptr) {
-        qDebug() << "load map";
-        Widget::sceneData.scene->addItem(maps[name]);
-        int cellWidth = 0;
-        int cellHeight = 0;
-        Map* map = maps[name];
-        if (map) {
-            qDebug() << "map";
-            Level* level = map->getCurrentLevel();
-            if (level) {
-                qDebug() << "level";
-                cellWidth = level->getCellWidth();
-                cellHeight = level->getCellHeight();
-            }
-        }
-        player = new Player(0, 0, cellWidth, cellHeight, maps[name]);
-    } else {
-        qDebug() << "Erreur : la carte demandée n'existe pas";
-    }*/
-
     currentMap = new Map(maps[name]);
     currentMap->loadLevel(names);
     Widget::sceneData.scene->addItem(currentMap);
@@ -71,4 +80,8 @@ void Game::unloadMap() {
         Widget::sceneData.scene->removeItem(currentMap);
         delete currentMap;
     }
+}
+
+Game::~Game() {
+
 }

@@ -23,10 +23,10 @@ public:
 
     void loadLevel(const QVector<QString>& names);
 
+    Player* getPlayer(const QString& name);
+
 private:
     QString levelPath;
-
-    Player* localPlayer;
 
     QMap<QString, Player*> players;
 

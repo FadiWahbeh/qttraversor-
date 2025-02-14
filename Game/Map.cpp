@@ -60,6 +60,9 @@ void Map::loadLevel(const QVector<QString>& names) {
 
     for (QString p : names) {
         players[p] = new Player(0, 0, cellWidth, cellHeight, this);
-        localPlayer = players[p];
     }
+}
+
+Player* Map::getPlayer(const QString& name) {
+    return players[name];
 }

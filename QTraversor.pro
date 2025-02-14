@@ -9,6 +9,7 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    Engine/Inputs/InputManager.cpp \
     Engine/Menus/SplashScreen.cpp \
     Engine/Network/NetworkManager.cpp \
     Engine/Network/Packet.cpp \
@@ -49,6 +50,7 @@ SOURCES += \
     widget.cpp
 
 HEADERS += \
+    Engine/Inputs/InputManager.h \
     Engine/Menus/SplashScreen.h \
     Engine/Network/NetworkManager.h \
     Engine/Network/Packet.h \

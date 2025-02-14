@@ -1,5 +1,6 @@
 #include "NetworkManager.h"
 
+#include "Packets/PlayerPosPacket.h"
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
 
@@ -108,14 +109,23 @@ void NetworkManager::onDataReceived() {
     } else if (packetType == Packet::Type::WaitToServerStart) {
         m_state = WaitServerToStart;
         emit stateChanged(m_state);
+
+        Widget::sceneData.menuManager->switchMenu("WaitingMenu");
     } else if (packetType == Packet::Type::StartGame) {
         StartGamePacket startGamePacket;
         startGamePacket.deserialize(data);
 
         qDebug() << startGamePacket.getMapName() << " " << startGamePacket.getPlayerNames();
 
+        m_state = InGame;
+
         Widget::sceneData.menuManager->closeMenu();
         Widget::sceneData.game->loadMap(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
+    } else if (packetType == Packet::Type::PlayerPosition) {
+        PlayerPosPacket playerPosPacket;
+        playerPosPacket.deserialize(data);
+
+        Widget::sceneData.game->getCurrentMap()->getPlayer(playerPosPacket.getPlayerName())->setPosition(playerPosPacket.getPosition());
     } else {
         qDebug() << "Invalid packet received, type:" << packetType;
     }
@@ -140,7 +150,8 @@ void NetworkManager::addServerPlayer(const QString &playerName)
 
     qDebug() << "Serveur ajouté en tant que joueur avec le nom :" << playerName;
 
-    // Émettre les signaux pour mise à jour
+    m_state = InGame;
+
     emit playerConnected(nullptr, playerName);
     emit playerCountChanged(m_playerNames.size());
 }

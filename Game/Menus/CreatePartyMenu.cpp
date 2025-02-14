@@ -77,6 +77,8 @@ void CreatePartyMenu::setup() {
     QObject::connect(startButton, &Button::clicked, [this]() {
         qDebug() << "Lancement du jeu...";
 
+        Widget::sceneData.game->setPlayerName(playerName->getText());
+
         Widget::sceneData.networkManager->addServerPlayer(playerName->getText());
 
         StartGamePacket startGamePacker(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());

@@ -1,10 +1,11 @@
 #include "widget.h"
 #include "ui_widget.h"
 
-#include <iostream>
 #include <QTranslator>
 #include <QLocale>
 #include <QFile>
+
+#include "Engine/Inputs/InputManager.h"
 
 #include "Game/Menus/MainMenu.h"
 #include "Game/Menus/SettingsMenu.h"
@@ -32,6 +33,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     , ui(new Ui::Widget)
 {
     ui->setupUi(this);
+
+    InputManager::instance();
 
     sceneData.widget = this;
 

@@ -52,6 +52,8 @@ void JoinPartyMenu::setup() {
     QObject::connect(joinButton, &Button::clicked, [this]() {
         Widget::sceneData.networkManager->setRole(NetworkManager::Client);
         Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345, playerName->getText());
+
+        Widget::sceneData.game->setPlayerName(playerName->getText());
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
@@ -59,7 +61,7 @@ void JoinPartyMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 
-    QObject::connect(Widget::sceneData.networkManager, &NetworkManager::stateChanged, [this](NetworkManager::State state) {
+    /*QObject::connect(Widget::sceneData.networkManager, &NetworkManager::stateChanged, [this](NetworkManager::State state) {
         qDebug() << "(0) Nouvel état du NetworkManager:" << state;
 
         if (!Widget::sceneData.menuManager->isCurrentMenu(this))
@@ -71,8 +73,7 @@ void JoinPartyMenu::setup() {
             qDebug() << "WaitServerToStart:" << state;
             Widget::sceneData.menuManager->switchMenu("WaitingMenu");
         }
-    });
-
+    });*/
 }
 
 void JoinPartyMenu::resize() {

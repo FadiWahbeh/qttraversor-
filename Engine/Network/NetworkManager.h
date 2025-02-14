@@ -31,6 +31,8 @@ public:
 
     const QVector<QString> getPlayerNames() { return m_playerNames.keys(); }
 
+    const State& getState() { return m_state; }
+
 signals:
     void playerConnected(QTcpSocket *client, const QString &name);
     void playerDisconnected(QTcpSocket *client);

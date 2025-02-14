@@ -1,27 +1,11 @@
 #include "Player.h"
 
-#include "widget.h"
-
+#include <QPainter>
 #include <QDebug>
 
 Player::Player(int x, int y, int width, int height, QGraphicsItem *parent) : QGraphicsRectItem(0, 0, width, height, parent), deltaX(width), deltaY(height) {
     setPos(x, y);
-    setFlag(QGraphicsItem::ItemIsFocusable);
-    setFocus();
-
     texture = QPixmap(":/textures/player.png");
-
-    moveTimer = new QTimer(this);
-    connect(moveTimer, &QTimer::timeout, this, &Player::move);
-    moveTimer->start(60);
-}
-
-void Player::keyPressEvent(QKeyEvent *event) {
-    keysPressed.insert(event->key());
-}
-
-void Player::keyReleaseEvent(QKeyEvent *event) {
-    keysPressed.remove(event->key());
 }
 
 void Player::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
@@ -32,23 +16,15 @@ void Player::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     painter->drawPixmap(textureRect, texture);
 }
 
-void Player::move() {
-    if (keysPressed.contains(Qt::Key_Left)) {
-        setX(x() - deltaX);
-    }
-    if (keysPressed.contains(Qt::Key_Right)) {
-        setX(x() + deltaX);
-    }
-    if (keysPressed.contains(Qt::Key_Up)) {
-        setY(y() - deltaY);
-    }
-    if (keysPressed.contains(Qt::Key_Down)) {
-        setY(y() + deltaY);
-    }
-    if (keysPressed.contains(Qt::Key_Escape)) {
-        Widget::sceneData.menuManager->enableOverlay("PauseMenu");
-    }
-    if (keysPressed.contains(Qt::Key_F)) {
-        Widget::sceneData.menuManager->disableOverlay();
-    }
+void Player::move(int x_value, int y_value) {
+    setX(x() + (x_value * deltaX));
+    setY(y() + (y_value * deltaY));
+}
+
+void Player::setPosition(const QPointF& position) {
+    setPos(position);
+}
+
+QPointF Player::getPosition() {
+    return QPointF(x(), y());
 }
