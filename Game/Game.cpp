@@ -74,6 +74,12 @@ void Game::update() {
     }
 }
 
+void Game::setPlayerPos(const QString& playerName, const QPointF& position) {
+    if (playerName != m_playerName) {
+        getCurrentMap()->getPlayer(playerName)->setPosition(position);
+    }
+}
+
 void Game::loadMap(const QString& name, const QVector<QString>& names) {
     currentMap = new Map(maps[name]);
     currentMap->loadLevel(names);

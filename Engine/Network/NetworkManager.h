@@ -26,12 +26,14 @@ public:
     void setRole(Role role);
     void sendToAll(const Packet &packet);
     void sendToClient(QTcpSocket *client, const Packet &packet);
+    void sendPacketToServer(const Packet &packet);
 
     void addServerPlayer(const QString &playerName);
 
     const QVector<QString> getPlayerNames() { return m_playerNames.keys(); }
 
     const State& getState() { return m_state; }
+    const Role& getRole() { return m_role; }
 
 signals:
     void playerConnected(QTcpSocket *client, const QString &name);
@@ -44,7 +46,6 @@ signals:
 private slots:
     void onNewConnection();
     void onDataReceived();
-    void onDataReceivedWithData(const QByteArray &data);
     void onDisconnected();
 
 private:

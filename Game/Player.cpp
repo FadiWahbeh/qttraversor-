@@ -25,6 +25,6 @@ void Player::setPosition(const QPointF& position) {
     setPos(position);
 }
 
-QPointF Player::getPosition() {
+const QPointF& Player::getPosition() {
     return QPointF(x(), y());
 }

@@ -22,6 +22,8 @@ public:
     void setPlayerName(const QString& playerName) { m_playerName = playerName; }
     const QString& getPlayerName() { return m_playerName; }
 
+    void setPlayerPos(const QString& playerName, const QPointF& position);
+
     void update();
 
     Map* getCurrentMap() { return currentMap; }

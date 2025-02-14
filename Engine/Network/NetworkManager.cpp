@@ -77,19 +77,6 @@ void NetworkManager::onNewConnection() {
     }
 }
 
-void NetworkManager::onDataReceivedWithData(const QByteArray &data) {
-    QDataStream stream(data);
-    quint8 packetType;
-    stream >> packetType;
-
-    if (packetType == Packet::Type::PlayerPosition) {
-        PlayerPosPacket playerPosPacket;
-        playerPosPacket.deserialize(data);
-
-        Widget::sceneData.game->getCurrentMap()->getPlayer(playerPosPacket.getPlayerName())->setPosition(playerPosPacket.getPosition());
-    }
-}
-
 void NetworkManager::onDataReceived() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
@@ -138,7 +125,11 @@ void NetworkManager::onDataReceived() {
         PlayerPosPacket playerPosPacket;
         playerPosPacket.deserialize(data);
 
-        Widget::sceneData.game->getCurrentMap()->getPlayer(playerPosPacket.getPlayerName())->setPosition(playerPosPacket.getPosition());
+        qDebug() << playerPosPacket.getPlayerName() << " -> " << playerPosPacket.getPosition().x() << ", " << playerPosPacket.getPosition().y();
+
+        Widget::sceneData.game->setPlayerPos(playerPosPacket.getPlayerName(), playerPosPacket.getPosition());
+
+        sendToAll(playerPosPacket);
     } else {
         qDebug() << "Invalid packet received, type:" << packetType;
     }
@@ -194,11 +185,18 @@ void NetworkManager::sendToAll(const Packet &packet) {
             client->flush();
         }
     }
+}
 
-    if (m_role == Server) {
-        qDebug() << "Server processing packet locally.";
-        onDataReceivedWithData(data);
+void NetworkManager::sendPacketToServer(const Packet &packet) {
+    if (m_role != Client || !m_socket || m_socket->state() != QAbstractSocket::ConnectedState) {
+        qDebug() << "Impossible d'envoyer un paquet : non connecté au serveur.";
+        return;
     }
+
+    QByteArray data = packet.serialize();
+    m_socket->write(data);
+    m_socket->flush();
+    qDebug() << "Packet envoyé au serveur : " << data.toHex();
 }
 
 void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet) {

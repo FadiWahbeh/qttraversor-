@@ -19,7 +19,7 @@ public:
     void move(int x_value, int y_value);
 
     void setPosition(const QPointF& position);
-    QPointF getPosition();
+    const QPointF& getPosition();
 
 protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
