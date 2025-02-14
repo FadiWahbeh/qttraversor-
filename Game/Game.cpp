@@ -61,7 +61,12 @@ void Game::update() {
         x = 1;
     }
 
-    currentMap->getPlayer(m_playerName)->move(x, y);
+    if (currentMap) {
+        Player* player = currentMap->getPlayer(m_playerName);
+        if (player) {
+            player->move(x, y);
+        }
+    }
 
     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
         PlayerPosPacket playerPosPacket(m_playerName, currentMap->getPlayer(m_playerName)->getPosition());
