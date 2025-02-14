@@ -77,6 +77,19 @@ void NetworkManager::onNewConnection() {
     }
 }
 
+void NetworkManager::onDataReceived(const QByteArray &data) {
+    QDataStream stream(data);
+    quint8 packetType;
+    stream >> packetType;
+
+    if (packetType == Packet::Type::PlayerPosition) {
+        PlayerPosPacket playerPosPacket;
+        playerPosPacket.deserialize(data);
+
+        Widget::sceneData.game->getCurrentMap()->getPlayer(playerPosPacket.getPlayerName())->setPosition(playerPosPacket.getPosition());
+    }
+}
+
 void NetworkManager::onDataReceived() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
@@ -180,6 +193,11 @@ void NetworkManager::sendToAll(const Packet &packet) {
             client->write(data);
             client->flush();
         }
+    }
+
+    if (m_role == Server) {
+        qDebug() << "Server processing packet locally.";
+        onDataReceived(data);
     }
 }
 

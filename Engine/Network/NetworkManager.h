@@ -44,6 +44,7 @@ signals:
 private slots:
     void onNewConnection();
     void onDataReceived();
+    void onDataReceived(const QByteArray &data);
     void onDisconnected();
 
 private:
