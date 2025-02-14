@@ -77,7 +77,7 @@ void NetworkManager::onNewConnection() {
     }
 }
 
-void NetworkManager::onDataReceived(const QByteArray &data) {
+void NetworkManager::onDataReceivedWithData(const QByteArray &data) {
     QDataStream stream(data);
     quint8 packetType;
     stream >> packetType;
@@ -197,7 +197,7 @@ void NetworkManager::sendToAll(const Packet &packet) {
 
     if (m_role == Server) {
         qDebug() << "Server processing packet locally.";
-        onDataReceived(data);
+        onDataReceivedWithData(data);
     }
 }
 
