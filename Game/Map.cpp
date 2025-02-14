@@ -64,5 +64,8 @@ void Map::loadLevel(const QVector<QString>& names) {
 }
 
 Player* Map::getPlayer(const QString& name) {
-    return players[name];
+    if (players.contains(name))
+        return players[name];
+
+    return nullptr;
 }

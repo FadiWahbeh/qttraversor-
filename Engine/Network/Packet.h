@@ -20,7 +20,7 @@ public:
     virtual QByteArray serialize() const = 0;
     virtual void deserialize(const QByteArray &data) = 0;
 
-    static Packet* createPacket(Type type, const QByteArray &data);
+    //static Packet* createPacket(Type type, const QByteArray &data);
 };
 
 #endif // PACKET_H

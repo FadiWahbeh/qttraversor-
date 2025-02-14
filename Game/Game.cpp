@@ -8,7 +8,7 @@
 
 #include <QDebug>
 
-Game::Game() : currentMap(nullptr) {
+Game::Game() : currentMap(nullptr), m_playerName("") {
     maps.insert("Map 1", { ":/levels/level1.txt",  {
         QPixmap(":/textures/maps/grass_1.png"), //0
 
@@ -45,32 +45,36 @@ Game::Game() : currentMap(nullptr) {
 }
 
 void Game::update() {
-    int x = 0;
-    int y = 0;
-
-    if (InputManager::instance().isKeyPressed(Qt::Key_Z)) {
-        y = -1;
-    }
-    if (InputManager::instance().isKeyPressed(Qt::Key_Q)) {
-        x = -1;
-    }
-    if (InputManager::instance().isKeyPressed(Qt::Key_S)) {
-        y = 1;
-    }
-    if (InputManager::instance().isKeyPressed(Qt::Key_D)) {
-        x = 1;
-    }
-
     if (currentMap) {
         Player* player = currentMap->getPlayer(m_playerName);
         if (player) {
-            player->move(x, y);
-        }
-    }
+            int x = 0;
+            int y = 0;
 
-    if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
-        PlayerPosPacket playerPosPacket(m_playerName, currentMap->getPlayer(m_playerName)->getPosition());
-        Widget::sceneData.networkManager->sendToAll(playerPosPacket);
+            if (InputManager::instance().isKeyPressed(Qt::Key_Z)) {
+                y = -1;
+            }
+            if (InputManager::instance().isKeyPressed(Qt::Key_Q)) {
+                x = -1;
+            }
+            if (InputManager::instance().isKeyPressed(Qt::Key_S)) {
+                y = 1;
+            }
+            if (InputManager::instance().isKeyPressed(Qt::Key_D)) {
+                x = 1;
+            }
+
+            player->move(x, y);
+
+            if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
+                //PlayerPosPacket playerPosPacket(m_playerName, player->getPosition());
+                if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
+                    //Widget::sceneData.networkManager->sendToAll(playerPosPacket);
+                } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
+                    //Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
+                }
+            }
+        }
     }
 }
 

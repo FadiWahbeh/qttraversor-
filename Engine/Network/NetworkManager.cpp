@@ -129,7 +129,9 @@ void NetworkManager::onDataReceived() {
 
         Widget::sceneData.game->setPlayerPos(playerPosPacket.getPlayerName(), playerPosPacket.getPosition());
 
-        sendToAll(playerPosPacket);
+        if (m_role == Server) {
+            sendToAll(playerPosPacket);
+        }
     } else {
         qDebug() << "Invalid packet received, type:" << packetType;
     }

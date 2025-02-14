@@ -3,7 +3,7 @@
 #include <QDataStream>
 #include <QIODevice>
 
-PlayerPosPacket::PlayerPosPacket(QString playerName, QPointF position)
+PlayerPosPacket::PlayerPosPacket(const QString& playerName, const QPointF& position)
     : playerName(playerName), position(position) {}
 
 QByteArray PlayerPosPacket::serialize() const {

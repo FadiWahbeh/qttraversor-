@@ -9,8 +9,8 @@
 class PlayerPosPacket : public Packet
 {
 public:
-    PlayerPosPacket() = default;
-    PlayerPosPacket(QString playerName, QPointF position);
+    //PlayerPosPacket() = default;
+    PlayerPosPacket(const QString& playerName = "", const QPointF& position = QPointF(0, 0));
 
     Type getType() const override { return PlayerPosition; }
     QByteArray serialize() const override;
