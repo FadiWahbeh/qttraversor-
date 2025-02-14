@@ -1,5 +1,6 @@
 #include "PlayerPosPacket.h"
 
+#include <QDataStream>
 #include <QIODevice>
 
 PlayerPosPacket::PlayerPosPacket(QString playerName, QPointF position)
@@ -8,13 +9,15 @@ PlayerPosPacket::PlayerPosPacket(QString playerName, QPointF position)
 QByteArray PlayerPosPacket::serialize() const {
     QByteArray data;
     QDataStream stream(&data, QIODevice::WriteOnly);
-    stream << static_cast<qint32>(getType()) << playerName << position.x() << position.y();
+
+    stream << static_cast<quint8>(Packet::PlayerPosition) << playerName << position.x() << position.y();
+
     return data;
 }
 
 void PlayerPosPacket::deserialize(const QByteArray &data) {
     QDataStream stream(data);
-    qint32 type;
+    quint8 type;
     qreal x, y;
     stream >> type >> playerName >> x >> y;
     position = QPointF(x, y);
