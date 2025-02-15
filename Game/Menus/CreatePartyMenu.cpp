@@ -23,7 +23,7 @@ void CreatePartyMenu::setup() {
 
     int nbButtons = 5;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
@@ -34,11 +34,6 @@ void CreatePartyMenu::setup() {
     backgroundMenu->setTexture(":/textures/gris.png");
     backgroundMenu->setCornerRadius(15);
     addToGroup(backgroundMenu);
-
-    // settingsButton = new Button("", 0, 0, 60, 60);
-    // settingsButton->setColors(Qt::transparent, Qt::transparent, Qt::transparent);
-    // settingsButton->setTexture(":/textures/engrenage.png", ":/textures/engrenage_sombre.png", "");
-    // addToGroup(settingsButton);
 
     startButton = new Button("Start Game", middle, backgroudMenuY + offset, widthButton, heightButton);
     startButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
@@ -74,8 +69,11 @@ void CreatePartyMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
+    QObject::connect(playerName, &TextInput::textChanged, [](const QString &text) {
+        //Widget::sceneData.game->setPlayerName(text);
+    });
+
     QObject::connect(startButton, &Button::clicked, [this]() {
-        qDebug() << "Lancement du jeu...";
 
         Widget::sceneData.game->setPlayerName(playerName->getText());
 
@@ -85,13 +83,15 @@ void CreatePartyMenu::setup() {
         Widget::sceneData.networkManager->sendToAll(startGamePacker);
 
         Widget::sceneData.menuManager->closeMenu();
+
+        //Widget::sceneData.game->launchGame(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
         Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
 
         qDebug() << Widget::sceneData.networkManager->getPlayerNames();
+
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 
@@ -110,7 +110,7 @@ void CreatePartyMenu::resize() {
 
     int nbButtons = 5;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);

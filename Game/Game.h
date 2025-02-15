@@ -19,7 +19,7 @@ public:
     void loadMap(const QString& name, const QVector<QString>& names);
     void unloadMap();
 
-    void setPlayerName(const QString& playerName) { m_playerName = playerName; }
+    void setPlayerName(const QString& playerName);
     const QString& getPlayerName() { return m_playerName; }
 
     void setPlayerPos(const QString& playerName, QPointF position);
@@ -30,7 +30,11 @@ public:
 
     void closePauseMenu();
 
+    //void launchGame(const QString& name, const QVector<QString>& names);
+
 private:
+    void centerCameraOnPlayer();
+
     QMap<QString, MapInfo> maps;
     Map* currentMap;
     QString m_playerName;

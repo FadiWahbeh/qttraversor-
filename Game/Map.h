@@ -5,6 +5,7 @@
 #include <QString>
 
 #include "Player.h"
+#include "MiniMap.h"
 
 struct MapInfo {
     QString filePath;
@@ -28,7 +29,17 @@ public:
 
     bool canMoveTo(int x, int y);
 
+    QPoint getPlayerStartPosition() { return playerStartPosition; }
+
+    void updateMiniMap(QPoint playerPosition, QPoint miniMapPosition);
+
+    MiniMap* getMiniMap() { return miniMap; }
+
 private:
+    void generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int mapMinSize, int mapMaxSize);
+    void createRoom(int x, int y, int w, int h);
+    void createCorridor(int x1, int y1, int x2, int y2);
+
     QString levelPath;
 
     QMap<QString, Player*> players;
@@ -37,6 +48,10 @@ private:
     QVector<QVector<int>> collisionData;
 
     MapInfo mapInfos;
+
+    MiniMap *miniMap;
+
+    QPoint playerStartPosition;
 
     int rows;
     int cols;

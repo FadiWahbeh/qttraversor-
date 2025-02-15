@@ -18,14 +18,12 @@ SOURCES += \
     Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
     Game/Game.cpp \
-    Game/Level.cpp \
     Game/Map.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
     Engine/Widgets/Checkbox.cpp \
     Engine/Widgets/DropdownMenu.cpp \
-    Game/Menus/GameMenu.cpp \
     Game/Menus/JoinPartyMenu.cpp \
     Game/Menus/LanguageSettingsMenu.cpp \
     Game/Menus/LoadMenu.cpp \
@@ -45,6 +43,7 @@ SOURCES += \
     Engine/Widgets/Text.cpp \
     Engine/Widgets/TextInput.cpp \
     Game/Menus/WaitingMenu.cpp \
+    Game/MiniMap.cpp \
     Game/Player.cpp \
     main.cpp \
     widget.cpp
@@ -62,14 +61,12 @@ HEADERS += \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Game/Game.h \
-    Game/Level.h \
     Game/Map.h \
     Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
     Engine/Widgets/Checkbox.h \
     Engine/Widgets/DropdownMenu.h \
-    Game/Menus/GameMenu.h \
     Game/Menus/JoinPartyMenu.h \
     Game/Menus/LanguageSettingsMenu.h \
     Game/Menus/LoadMenu.h \
@@ -89,9 +86,8 @@ HEADERS += \
     Engine/Widgets/Text.h \
     Engine/Widgets/TextInput.h \
     Game/Menus/WaitingMenu.h \
-    Game/Menus/test.h \
+    Game/MiniMap.h \
     Game/Player.h \
-    Game/Player/MapInfo.h \
     widget.h
 
 FORMS += \

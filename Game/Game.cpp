@@ -50,6 +50,10 @@ Game::Game() : currentMap(nullptr), m_playerName(""), pauseMenu(false) {
     });
 }
 
+Game::~Game() {
+
+}
+
 void Game::closePauseMenu() {
     pauseMenu = false;
     Widget::sceneData.menuManager->disableOverlay();
@@ -76,7 +80,15 @@ void Game::update() {
                 int newX = player->getPosition().x() + (x * player->getDeltaX());
                 int newY = player->getPosition().y() + (y * player->getDeltaY());
                 if (currentMap->canMoveTo(newX, newY)) {
-                    player->setPosition(QPointF(newX, newY));
+                    QPointF pos(newX, newY);
+                    player->setPosition(pos);
+                    centerCameraOnPlayer();
+
+                    QPointF topLeft = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().topLeft());
+                    float offsetX = topLeft.x() + Widget::sceneData.view->viewport()->width() - currentMap->getMiniMap()->boundingRect().width() - 10;
+                    float offsetY = topLeft.y() + 10;
+
+                    currentMap->updateMiniMap(QPoint(pos.x() / player->getDeltaX(), pos.y() / player->getDeltaY()), QPoint(offsetX, offsetY));
 
                     canMove = false;
                     moveCooldownTimer.start(180);
@@ -95,6 +107,17 @@ void Game::update() {
     }
 }
 
+//void Game::launchGame(const QString& name, const QVector<QString>& names) {
+    //closePauseMenu();
+    //loadMap(name, names);
+    //Widget::sceneData.scene->addItem(currentMap);
+    //Widget::sceneData.scene->setSceneRect(currentMap->boundingRect());
+//}
+
+void Game::setPlayerName(const QString& playerName) {
+    m_playerName = playerName;
+}
+
 void Game::setPlayerPos(const QString& playerName, QPointF position) {
     if (playerName != m_playerName) {
         getCurrentMap()->getPlayer(playerName)->setPosition(position);
@@ -102,12 +125,10 @@ void Game::setPlayerPos(const QString& playerName, QPointF position) {
 }
 
 void Game::loadMap(const QString& name, const QVector<QString>& names) {
-    pauseMenu = false;
     currentMap = new Map(maps[name]);
     currentMap->loadLevel(names);
     Widget::sceneData.scene->addItem(currentMap);
-
-    qDebug() << QObject::tr("Back");
+    Widget::sceneData.scene->setSceneRect(currentMap->boundingRect());
 }
 
 void Game::unloadMap() {
@@ -118,6 +139,11 @@ void Game::unloadMap() {
     }
 }
 
-Game::~Game() {
-
+void Game::centerCameraOnPlayer() {
+    if (currentMap) {
+        Player* player = currentMap->getPlayer(m_playerName);
+        if (player) {
+            Widget::sceneData.view->centerOn(player);
+        }
+    }
 }

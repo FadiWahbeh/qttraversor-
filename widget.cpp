@@ -16,7 +16,6 @@
 #include "Game/Menus/SoloSettingsMenu.h"
 #include "Game/Menus/SoloGameMenu.h"
 #include "Game/Menus/MultiSettingsMenu.h"
-#include "Game/Menus/GameMenu.h"
 #include "Game/Menus/PauseMenu.h"
 #include "Game/Menus/SaveMenu.h"
 #include "Game/Menus/LoadMenu.h"
@@ -96,7 +95,6 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("SoloSettingsMenu", new SoloSettingsMenu());
     sceneData.menuManager->addMenu("SoloGameMenu", new SoloGameMenu());
     sceneData.menuManager->addMenu("MultiSettingsMenu", new MultiSettingsMenu());
-    sceneData.menuManager->addMenu("GameMenu", new GameMenu());
     sceneData.menuManager->addMenu("PauseMenu", new PauseMenu());
     sceneData.menuManager->addMenu("SaveMenu", new SaveMenu());
     sceneData.menuManager->addMenu("LoadMenu", new LoadMenu());
