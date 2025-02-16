@@ -4,6 +4,7 @@
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
 #include "Packets/SendPositionPacket.h"
+#include "Packets/MapDataPacket.h"
 
 #include "widget.h"
 
@@ -118,8 +119,16 @@ void NetworkManager::onDataReceived() {
 
         m_state = InGame;
 
-        //Widget::sceneData.game->launchGame(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
-        Widget::sceneData.game->loadMap(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
+        Widget::sceneData.game->loadMap(startGamePacket.getMapName());
+        Widget::sceneData.game->setPlayers(startGamePacket.getPlayerNames());
+    } else if (packetType == Packet::Type::MapData) {
+        MapDataPacket mapDataPacket;
+        mapDataPacket.deserialize(data);
+
+        m_state = InGame;
+
+        Widget::sceneData.game->loadMap(mapDataPacket.getMapName(), mapDataPacket.getTileData(), mapDataPacket.getCollisionData(), mapDataPacket.getPlayerStart());
+        Widget::sceneData.game->setPlayers(mapDataPacket.getPlayerNames());
     } else if (packetType == Packet::Type::PlayerPosition) {
         SendPositionPacket playerPosPacket;
         playerPosPacket.deserialize(data);

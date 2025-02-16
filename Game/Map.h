@@ -4,9 +4,6 @@
 #include <QGraphicsItem>
 #include <QString>
 
-#include "Player.h"
-#include "MiniMap.h"
-
 struct MapInfo {
     QString filePath;
     QString collisionFilePath;
@@ -24,18 +21,16 @@ public:
     int getCellWidth() { return m_cellWidth; }
     int getCellHeight() { return m_cellHeight; }
 
-    void loadLevel(const QVector<QString>& names);
-    void loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart, const QVector<QString>& names);
-
-    Player* getPlayer(const QString& name);
+    void loadLevel();
+    void loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart);
 
     bool canMoveTo(int x, int y);
 
     QPoint getPlayerStartPosition() { return m_playerStartPosition; }
 
-    void updateMiniMap(QPoint playerPosition, QPoint miniMapPosition);
-
-    MiniMap* getMiniMap() { return m_miniMap; }
+    const QVector<QVector<int>>& getTileData() { return m_tileData; }
+    const QVector<QVector<int>>& getCollisionData() { return m_collisionData; }
+    const MapInfo& getMapInfos() { return m_mapInfos; }
 
 private:
     void generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int mapMinSize, int mapMaxSize);
@@ -44,14 +39,10 @@ private:
 
     QString m_levelPath;
 
-    QMap<QString, Player*> m_players;
-
     QVector<QVector<int>> m_tileData;
     QVector<QVector<int>> m_collisionData;
 
     MapInfo m_mapInfos;
-
-    MiniMap *m_miniMap;
 
     QPoint m_playerStartPosition;
 

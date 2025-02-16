@@ -3,6 +3,7 @@
 #include "widget.h"
 
 #include "Engine/Network/Packets/StartGamePacket.h"
+#include "Engine/Network/Packets/MapDataPacket.h"
 
 #include <QApplication>
 
@@ -74,16 +75,21 @@ void CreatePartyMenu::setup() {
     });
 
     QObject::connect(startButton, &Button::clicked, [this]() {
-
         Widget::sceneData.networkManager->addServerPlayer(playerName->getText());
-
-        StartGamePacket startGamePacker(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
-        Widget::sceneData.networkManager->sendToAll(startGamePacker);
-
         Widget::sceneData.menuManager->closeMenu();
+        Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption());
+        Widget::sceneData.game->setPlayers(Widget::sceneData.networkManager->getPlayerNames());
 
-        //Widget::sceneData.game->launchGame(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
-        Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
+        if (Widget::sceneData.game->getMapInfos(mapMultiChoiceButton->getCurrentOption()).procedural) {
+            Map* map = Widget::sceneData.game->getCurrentMap();
+            const QVector<QVector<int>> tileData = map->getTileData();
+            const QVector<QVector<int>> collisionData = map->getCollisionData();
+            MapDataPacket mapDataPacket(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames(), tileData.size(), tileData[0].size(), tileData, collisionData, map->getPlayerStartPosition());
+            Widget::sceneData.networkManager->sendToAll(mapDataPacket);
+        } else {
+            StartGamePacket startGamePacker(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());
+            Widget::sceneData.networkManager->sendToAll(startGamePacker);
+        }
 
         qDebug() << Widget::sceneData.networkManager->getPlayerNames();
 

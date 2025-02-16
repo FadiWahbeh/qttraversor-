@@ -13,6 +13,7 @@ SOURCES += \
     Engine/Menus/SplashScreen.cpp \
     Engine/Network/NetworkManager.cpp \
     Engine/Network/Packet.cpp \
+    Engine/Network/Packets/MapDataPacket.cpp \
     Engine/Network/Packets/PlayerNamePacket.cpp \
     Engine/Network/Packets/PlayerPosPacket.cpp \
     Engine/Sounds/SoundManager.cpp \
@@ -53,6 +54,8 @@ HEADERS += \
     Engine/Menus/SplashScreen.h \
     Engine/Network/NetworkManager.h \
     Engine/Network/Packet.h \
+    Engine/Network/Packets/MapDataReceivedPacket.h \
+    Engine/Network/Packets/MapInfosPacket.h \
     Engine/Network/Packets/PlayerNamePacket.h \
     Engine/Network/Packets/PlayerPosPacket.h \
     Engine/Network/Packets/SendPositionPacket.h \

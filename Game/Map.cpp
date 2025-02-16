@@ -46,8 +46,6 @@ void Map::generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int map
 
         m_playerStartPosition = QPoint(startX, startY);
     }
-
-    m_miniMap = new MiniMap(Widget::sceneData.width - 160, 10, m_tileData, m_cols, m_rows, this);
 }
 
 void Map::createRoom(int x, int y, int w, int h) {
@@ -120,13 +118,7 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
     }*/
 }
 
-void Map::updateMiniMap(QPoint playerPosition, QPoint miniMapPosition) {
-    if (m_miniMap) {
-        m_miniMap->updateMiniMap(playerPosition, miniMapPosition);
-    }
-}
-
-void Map::loadLevel(const QVector<QString>& names) {
+void Map::loadLevel() {
     if (m_mapInfos.procedural) {
         generateLevel(3, 6, 8, 30, 40);
     } else {
@@ -175,22 +167,16 @@ void Map::loadLevel(const QVector<QString>& names) {
         m_cellWidth = std::round(Widget::sceneData.width / m_cols);
         m_cellHeight = std::round(Widget::sceneData.height / m_rows);
     }
-
-    for (const QString& p : names) {
-        m_players[p] = new Player(getPlayerStartPosition().x(), getPlayerStartPosition().y(), m_cellWidth, m_cellHeight, this);
-    }
 }
 
-void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart, const QVector<QString>& names) {
+void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart) {
     m_tileData.clear();
     m_tileData = tileData;
 
     m_collisionData.clear();
     m_collisionData = collisionData;
 
-    for (const QString& p : names) {
-        m_players[p] = new Player(playerStart.x(), playerStart.y(), m_cellWidth, m_cellHeight, this);
-    }
+    m_playerStartPosition = playerStart;
 }
 
 bool Map::canMoveTo(int x, int y) {
@@ -202,11 +188,4 @@ bool Map::canMoveTo(int x, int y) {
     }
 
     return m_collisionData[row][col] == 0;
-}
-
-Player* Map::getPlayer(const QString& name) {
-    if (m_players.contains(name))
-        return m_players[name];
-
-    return nullptr;
 }

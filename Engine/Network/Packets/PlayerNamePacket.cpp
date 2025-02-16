@@ -11,7 +11,7 @@ QByteArray PlayerNamePacket::serialize() const
     QByteArray data;
     QDataStream stream(&data, QIODevice::WriteOnly);
 
-    stream << static_cast<quint8>(Packet::PlayerName);
+    stream << static_cast<quint8>(Packet::Type::PlayerName);
     stream << m_playerName;
 
     return data;
@@ -23,7 +23,7 @@ void PlayerNamePacket::deserialize(const QByteArray &data)
     quint8 packetType;
     stream >> packetType;
 
-    if (packetType == Packet::PlayerName) {
+    if (packetType == Packet::Type::PlayerName) {
         stream >> m_playerName;
     }
 }

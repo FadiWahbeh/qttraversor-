@@ -67,7 +67,8 @@ void SoloGameMenu::setup() {
         Widget::sceneData.menuManager->closeMenu();
 
         Widget::sceneData.game->setPlayerName("local");
-        Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption(), {"local"});
+        Widget::sceneData.game->loadMap(mapMultiChoiceButton->getCurrentOption());
+        Widget::sceneData.game->setPlayers({"local"});
     });
 
     QObject::connect(backButton, &Button::clicked, [this]() {

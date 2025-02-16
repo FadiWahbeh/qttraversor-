@@ -7,19 +7,22 @@
 
 class MiniMap : public QGraphicsItem {
 public:
-    MiniMap(int x, int y, const QVector<QVector<int>> &tileData, int mapWidth, int mapHeight, QGraphicsItem *parent = nullptr);
+    MiniMap(int x, int y, QGraphicsItem *parent = nullptr);
 
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
+    void loadMap(const QVector<QVector<int>> &tileData);
     void updateMiniMap(QPoint playerPosition, QPoint miniMapPosition);
 
 private:
-    const QVector<QVector<int>> &tileData;
-    QPoint playerPos;
-    int mapWidth;
-    int mapHeight;
-    int miniMapSize = 150;
+    QVector<QVector<int>> m_tileData;
+
+    QPoint m_playerPos;
+
+    int m_mapWidth;
+    int m_mapHeight;
+    int m_miniMapSize = 150;
 };
 
 #endif // MINIMAP_H
