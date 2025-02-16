@@ -12,8 +12,7 @@ public:
         PlayerName,
         WaitToServerStart,
         StartGame,
-        MapData,
-        MapDataReceived
+        MapData
     };
 
     virtual ~Packet() = default;

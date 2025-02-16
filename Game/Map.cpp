@@ -180,12 +180,9 @@ void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector
 }
 
 bool Map::canMoveTo(int x, int y) {
-    int col = x / m_cellWidth;
-    int row = y / m_cellHeight;
-
-    if (row < 0 || row >= m_rows || col < 0 || col >= m_cols) {
+    if (y < 0 || y >= m_rows || x < 0 || x >= m_cols) {
         return false;
     }
 
-    return m_collisionData[row][col] == 0;
+    return m_collisionData[y][x] == 0;
 }

@@ -41,7 +41,7 @@ void Player::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 }
 
 void Player::setPosition(QPointF position) {
-    QPointF lastPos = QPointF(x(), y());
+    QPointF lastPos = getPosition();
     QPointF newPos = position;
 
     if (newPos.x() > lastPos.x()) {
@@ -96,9 +96,9 @@ void Player::setPosition(QPointF position) {
         direction = UP;
     }
 
-    setPos(position);
+    setPos(QPointF(position.x() * deltaX, position.y() * deltaY));
 }
 
 QPointF Player::getPosition() {
-    return QPointF(x(), y());
+    return QPointF(x() / deltaX, y() / deltaY);
 }

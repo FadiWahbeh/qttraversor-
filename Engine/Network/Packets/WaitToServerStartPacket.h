@@ -10,7 +10,7 @@
 class WaitToServerStartPacket : public Packet
 {
 public:
-    WaitToServerStartPacket();
+    WaitToServerStartPacket() {}
 
     Type getType() const override { return Packet::Type::WaitToServerStart; }
 

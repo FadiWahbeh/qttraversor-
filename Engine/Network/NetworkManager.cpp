@@ -1,10 +1,10 @@
 #include "NetworkManager.h"
 
-#include "Packets/PlayerPosPacket.h"
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
 #include "Packets/SendPositionPacket.h"
 #include "Packets/MapDataPacket.h"
+#include "Packets/WaitToServerStartPacket.h"
 
 #include "widget.h"
 
@@ -108,6 +108,9 @@ void NetworkManager::onDataReceived() {
         emit playerConnected(senderSocket, playerName);
 
         emit playerCountChanged(m_playerNames.size());
+
+        WaitToServerStartPacket waitToServerStartPacket;
+        sendToClient(senderSocket, waitToServerStartPacket);
     } else if (packetType == Packet::Type::WaitToServerStart) {
         m_state = WaitServerToStart;
         emit stateChanged(m_state);

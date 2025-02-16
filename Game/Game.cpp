@@ -80,10 +80,10 @@ void Game::update() {
             if (InputManager::instance().isKeyPressed(Qt::Key_D)) x = 1;
 
             if (x != 0 || y != 0) {
-                int newX = m_currentPlayer->getPosition().x() + (x * m_currentPlayer->getDeltaX());
-                int newY = m_currentPlayer->getPosition().y() + (y * m_currentPlayer->getDeltaY());
+                int newX = m_currentPlayer->getPosition().x() + x;
+                int newY = m_currentPlayer->getPosition().y() + y;
                 if (m_currentMap->canMoveTo(newX, newY)) {
-                    QPointF pos(newX, newY);
+                    QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
                     centerCameraOnPlayer();
 
@@ -91,7 +91,7 @@ void Game::update() {
                     float offsetX = topLeft.x() + Widget::sceneData.view->viewport()->width() - m_miniMap->boundingRect().width() - 10;
                     float offsetY = topLeft.y() + 10;
 
-                    m_miniMap->updateMiniMap(QPoint(pos.x() / m_currentPlayer->getDeltaX(), pos.y() / m_currentPlayer->getDeltaY()), QPoint(offsetX, offsetY));
+                    m_miniMap->updateMiniMap(pos, QPoint(offsetX, offsetY));
 
                     m_canMove = false;
                     m_moveCooldownTimer.start(180);
