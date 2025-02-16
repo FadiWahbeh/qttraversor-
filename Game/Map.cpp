@@ -176,6 +176,9 @@ void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector
     m_collisionData.clear();
     m_collisionData = collisionData;
 
+    m_rows = m_tileData.size() - 1;
+    m_cols = m_tileData[0].size() - 1;
+
     m_playerStartPosition = playerStart;
 }
 
