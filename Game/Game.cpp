@@ -9,7 +9,7 @@
 #include <QDebug>
 
 Game::Game() : currentMap(nullptr), m_playerName(""), pauseMenu(false) {
-    maps.insert("Map 1", { ":/levels/level1.txt", ":/levels/level1collisions.txt",  {
+    QVector<QPixmap> textures = {
         QPixmap(":/textures/maps/grass_1.png"), //0
 
         QPixmap(":/textures/maps/grass_top_1.png"), //1
@@ -38,7 +38,10 @@ Game::Game() : currentMap(nullptr), m_playerName(""), pauseMenu(false) {
         QPixmap(":/textures/maps/water_left.png"), //21
 
         QPixmap(":/textures/maps/water.png") //22
-    }});
+    };
+
+    maps.insert("Map 1", { ":/levels/level1.txt", ":/levels/level1collisions.txt",  textures, false});
+    maps.insert("Procedural", { "", "",  textures, true});
 
     connect(&updateTimer, &QTimer::timeout, this, &Game::update);
     updateTimer.start(32);

@@ -5,7 +5,7 @@
 
 #include "widget.h"
 
-Map::Map(const MapInfo &infos, QGraphicsItem *parent) : QGraphicsItem(parent), mapInfos(infos) {
+Map::Map(const MapInfo &infos, QGraphicsItem *parent) : QGraphicsItem(parent), m_mapInfos(infos), m_cellWidth(64), m_cellHeight(64) {
 
 }
 
@@ -14,8 +14,8 @@ void Map::generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int map
     int tempRows = size;
     int tempCols = size;
 
-    tileData = QVector<QVector<int>>(tempRows, QVector<int>(tempCols, 9));
-    collisionData = tileData;
+    m_tileData = QVector<QVector<int>>(tempRows, QVector<int>(tempCols, 9));
+    m_collisionData = m_tileData;
 
     QVector<QRect> rooms;
     QVector<QPoint> roomCenters;
@@ -35,11 +35,8 @@ void Map::generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int map
         createCorridor(roomCenters[i - 1].x(), roomCenters[i - 1].y(), roomCenters[i].x(), roomCenters[i].y());
     }
 
-    rows = tileData.size() - 1;
-    cols = tileData[0].size() - 1;
-
-    cellWidth = 64;
-    cellHeight = 64;
+    m_rows = m_tileData.size() - 1;
+    m_cols = m_tileData[0].size() - 1;
 
     if (!rooms.isEmpty()) {
         QRect selectedRoom = rooms[QRandomGenerator::global()->bounded(rooms.size())];
@@ -47,36 +44,36 @@ void Map::generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int map
         int startX = QRandomGenerator::global()->bounded(selectedRoom.left(), selectedRoom.right());
         int startY = QRandomGenerator::global()->bounded(selectedRoom.top(), selectedRoom.bottom());
 
-        playerStartPosition = QPoint(startX, startY);
+        m_playerStartPosition = QPoint(startX, startY);
     }
 
-    miniMap = new MiniMap(Widget::sceneData.width - 160, 10, tileData, cols, rows, this);
+    m_miniMap = new MiniMap(Widget::sceneData.width - 160, 10, m_tileData, m_cols, m_rows, this);
 }
 
 void Map::createRoom(int x, int y, int w, int h) {
     for (int i = y; i < y + h; ++i) {
         for (int j = x; j < x + w; ++j) {
-            tileData[i][j] = 0;
-            collisionData[i][j] = 0;
+            m_tileData[i][j] = 0;
+            m_collisionData[i][j] = 0;
         }
     }
 }
 
 void Map::createCorridor(int x1, int y1, int x2, int y2) {
     while (x1 != x2) {
-        tileData[y1][x1] = 0;
-        collisionData[y1][x1] = 0;
+        m_tileData[y1][x1] = 0;
+        m_collisionData[y1][x1] = 0;
         x1 += (x1 < x2) ? 1 : -1;
     }
     while (y1 != y2) {
-        tileData[y1][x1] = 0;
-        collisionData[y1][x1] = 0;
+        m_tileData[y1][x1] = 0;
+        m_collisionData[y1][x1] = 0;
         y1 += (y1 < y2) ? 1 : -1;
     }
 }
 
 QRectF Map::boundingRect() const {
-    return QRectF(0, 0, cols * cellWidth, rows * cellHeight);
+    return QRectF(0, 0, m_cols * m_cellWidth, m_rows * m_cellHeight);
 }
 
 void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
@@ -97,13 +94,13 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
         }
     }*/
 
-    for (int row = 0; row < rows; ++row) {
-        for (int col = 0; col < cols; ++col) {
-            int x = col * cellWidth;
-            int y = row * cellHeight;
-            int tileIndex = tileData[row][col];
-            if (tileIndex >= 0 && tileIndex < mapInfos.textures.size()) {
-                painter->drawPixmap(x, y, cellWidth, cellHeight, mapInfos.textures[tileIndex]);
+    for (int row = 0; row < m_rows; ++row) {
+        for (int col = 0; col < m_cols; ++col) {
+            int x = col * m_cellWidth;
+            int y = row * m_cellHeight;
+            int tileIndex = m_tileData[row][col];
+            if (tileIndex >= 0 && tileIndex < m_mapInfos.textures.size()) {
+                painter->drawPixmap(x, y, m_cellWidth, m_cellHeight, m_mapInfos.textures[tileIndex]);
             }
         }
     }
@@ -124,78 +121,92 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
 }
 
 void Map::updateMiniMap(QPoint playerPosition, QPoint miniMapPosition) {
-    if (miniMap) {
-        miniMap->updateMiniMap(playerPosition, miniMapPosition);
+    if (m_miniMap) {
+        m_miniMap->updateMiniMap(playerPosition, miniMapPosition);
     }
 }
 
 void Map::loadLevel(const QVector<QString>& names) {
-    /*QFile file(mapInfos.filePath);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qWarning() << "Impossible d'ouvrir le fichier:" << mapInfos.filePath;
-        return;
-    }
-
-    QTextStream in(&file);
-    tileData.clear();
-
-    while (!in.atEnd()) {
-        QString line = in.readLine();
-        QVector<int> row;
-        for (const QString &tile : line.split(',')) {
-            row.append(tile.toInt());
+    if (m_mapInfos.procedural) {
+        generateLevel(3, 6, 8, 30, 40);
+    } else {
+        QFile file(m_mapInfos.filePath);
+        if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            qWarning() << "Impossible d'ouvrir le fichier:" << m_mapInfos.filePath;
+            return;
         }
-        tileData.append(row);
-    }
 
-    file.close();
+        QTextStream in(&file);
+        m_tileData.clear();
 
-    QFile collisionFile(mapInfos.collisionFilePath);
-    if (!collisionFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qWarning() << "Impossible d'ouvrir le fichier de collisions:" << mapInfos.collisionFilePath;
-        return;
-    }
-
-    QTextStream collisionIn(&collisionFile);
-    collisionData.clear();
-
-    while (!collisionIn.atEnd()) {
-        QString line = collisionIn.readLine();
-        QVector<int> row;
-        for (const QString &cell : line.split(',')) {
-            row.append(cell.toInt());
+        while (!in.atEnd()) {
+            QString line = in.readLine();
+            QVector<int> row;
+            for (const QString &tile : line.split(',')) {
+                row.append(tile.toInt());
+            }
+            m_tileData.append(row);
         }
-        collisionData.append(row);
+
+        file.close();
+
+        QFile collisionFile(m_mapInfos.collisionFilePath);
+        if (!collisionFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            qWarning() << "Impossible d'ouvrir le fichier de collisions:" << m_mapInfos.collisionFilePath;
+            return;
+        }
+
+        QTextStream collisionIn(&collisionFile);
+        m_collisionData.clear();
+
+        while (!collisionIn.atEnd()) {
+            QString line = collisionIn.readLine();
+            QVector<int> row;
+            for (const QString &cell : line.split(',')) {
+                row.append(cell.toInt());
+            }
+            m_collisionData.append(row);
+        }
+        collisionFile.close();
+
+        m_rows = m_tileData.size() - 1;
+        m_cols = m_tileData[0].size() - 1;
+
+        m_cellWidth = std::round(Widget::sceneData.width / m_cols);
+        m_cellHeight = std::round(Widget::sceneData.height / m_rows);
     }
-    collisionFile.close();
 
-    rows = tileData.size() - 1;
-    cols = tileData[0].size() - 1;
+    for (const QString& p : names) {
+        m_players[p] = new Player(getPlayerStartPosition().x(), getPlayerStartPosition().y(), m_cellWidth, m_cellHeight, this);
+    }
+}
 
-    cellWidth = std::round(Widget::sceneData.width / cols);
-    cellHeight = std::round(Widget::sceneData.height / rows);*/
+void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart, const QVector<QString>& names) {
+    m_tileData.clear();
+    m_tileData = tileData;
 
-    generateLevel(3, 6, 8, 30, 40);
+    m_collisionData.clear();
+    m_collisionData = collisionData;
 
-    for (QString p : names) {
-        players[p] = new Player(getPlayerStartPosition().x(), getPlayerStartPosition().y(), cellWidth, cellHeight, this);
+    for (const QString& p : names) {
+        m_players[p] = new Player(playerStart.x(), playerStart.y(), m_cellWidth, m_cellHeight, this);
     }
 }
 
 bool Map::canMoveTo(int x, int y) {
-    int col = x / cellWidth;
-    int row = y / cellHeight;
+    int col = x / m_cellWidth;
+    int row = y / m_cellHeight;
 
-    if (row < 0 || row >= rows || col < 0 || col >= cols) {
+    if (row < 0 || row >= m_rows || col < 0 || col >= m_cols) {
         return false;
     }
 
-    return collisionData[row][col] == 0;
+    return m_collisionData[row][col] == 0;
 }
 
 Player* Map::getPlayer(const QString& name) {
-    if (players.contains(name))
-        return players[name];
+    if (m_players.contains(name))
+        return m_players[name];
 
     return nullptr;
 }
