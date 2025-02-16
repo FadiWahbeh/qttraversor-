@@ -57,7 +57,7 @@ void CreatePartyMenu::setup() {
     difficultyChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
     addToGroup(difficultyChoiceButton);
 
-    playerName = new TextInput(middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
+    playerName = new TextInput(middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton, "Player name");
     playerName->setCornerRadius(15);
     addToGroup(playerName);
 
@@ -70,12 +70,12 @@ void CreatePartyMenu::setup() {
     addToGroup(backButton);
 
     QObject::connect(playerName, &TextInput::textChanged, [](const QString &text) {
-        //Widget::sceneData.game->setPlayerName(text);
+        Widget::sceneData.game->setPlayerName(text);
     });
 
     QObject::connect(startButton, &Button::clicked, [this]() {
 
-        Widget::sceneData.game->setPlayerName(playerName->getText());
+        //Widget::sceneData.game->setPlayerName(playerName->getText());
 
         Widget::sceneData.networkManager->addServerPlayer(playerName->getText());
 
@@ -122,10 +122,13 @@ void CreatePartyMenu::resize() {
     startButton->setButtonSize(widthButton, heightButton);
 
     mapText->setTextPos(middle, backgroudMenuY + offset * 2 + heightButton);
+    mapText->setFontSize(widthButton/16);
+
     mapMultiChoiceButton->setMultiChoiceButtonPos(middle + widthButton/2, backgroudMenuY + 2 * offset + heightButton);
     mapMultiChoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
 
     difficultyText->setTextPos(middle, backgroudMenuY + offset + 2 * (heightButton + offset) - heightButton/4);
+    difficultyText->setFontSize(widthButton/16);
 
     difficultyChoiceButton->setMultiChoiceButtonPos(middle + widthButton/2, backgroudMenuY + 2 * offset + 2 * heightButton);
     difficultyChoiceButton->setMultiChoiceButtonSize(widthButton * 1/2, heightButton * 1/2);
@@ -135,7 +138,7 @@ void CreatePartyMenu::resize() {
     playerName->setTextInputPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
     playerName->setTextInputSize(textInputWidth, textInputHeight);
 
-    connectedPlayerCount->setTextPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
+    connectedPlayerCount->setTextPos(middle + widthButton/2 + textInputWidth/2, backgroudMenuY + heightButton * 3 + offset * 2);
     connectedPlayerCount->setFontSize(widthButton / 14);
 
     backButton->setButtonPos(middle, backgroudMenuY + heightButton * 4 + offset * 3);

@@ -59,7 +59,7 @@ void JoinPartyMenu::setup() {
 
     QObject::connect(joinButton, &Button::clicked, [this]() {
         Widget::sceneData.networkManager->setRole(NetworkManager::Client);
-        Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345, playerName->getText());
+        Widget::sceneData.networkManager->joinServer(ipAdress->getText(), 12345, playerName->getText());
     });
 
     QObject::connect(backButton, &Button::clicked, []() {

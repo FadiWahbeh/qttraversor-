@@ -4,7 +4,6 @@
 #include "Map.h"
 
 #include "Engine/Inputs/InputManager.h"
-#include "Engine/Network/Packets/PlayerPosPacket.h"
 #include "Engine/Network/Packets/SendPositionPacket.h"
 
 #include <QDebug>

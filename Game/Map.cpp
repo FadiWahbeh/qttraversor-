@@ -6,7 +6,7 @@
 #include "widget.h"
 
 Map::Map(const MapInfo &infos, QGraphicsItem *parent) : QGraphicsItem(parent), mapInfos(infos) {
-    generateLevel(3, 6, 8, 30, 40);
+
 }
 
 void Map::generateLevel(int roomCount, int roomMinSize, int roomMaxSize, int mapMinSize, int mapMaxSize) {
@@ -174,6 +174,8 @@ void Map::loadLevel(const QVector<QString>& names) {
 
     cellWidth = std::round(Widget::sceneData.width / cols);
     cellHeight = std::round(Widget::sceneData.height / rows);*/
+
+    generateLevel(3, 6, 8, 30, 40);
 
     for (QString p : names) {
         players[p] = new Player(getPlayerStartPosition().x(), getPlayerStartPosition().y(), cellWidth, cellHeight, this);
