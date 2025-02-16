@@ -39,6 +39,66 @@ void Map::loadLevel(const QVector<QString>& names) {
     }
 
     QTextStream in(&file);
+
+    QString line = in.readLine();
+    QStringList lineSplited = line.split(" ");
+    qDebug() << lineSplited;
+    QString id = lineSplited.at(0);
+    qDebug() << id;
+    int row = lineSplited.at(1).toInt();
+    qDebug() << row;
+    int col = lineSplited.at(2).toInt();
+    qDebug() << col;
+    if (id == "-tiles") {
+        tileData.clear();
+
+        for (int i = 0; i < col; i++) {
+            QString tilesLine = in.readLine();
+            QVector<int> row;
+            for (const QString &tile : tilesLine.split(',')) {
+                row.append(tile.toInt());
+            }
+            tileData.append(row);
+        }
+    }
+
+    /*line = in.readLine();
+    lineSplited = line.split(" ");
+    id = lineSplited[0];
+    rows = lineSplited[1].toInt();
+    cols = lineSplited[2].toInt();
+    if (id == "-collisions") {
+        collisionData.clear();
+
+        QString collisionsLine = in.readLine();
+        QVector<int> row;
+        for (const QString &cell : collisionsLine.split(',')) {
+            row.append(cell.toInt());
+        }
+        collisionData.append(row);
+    }
+
+    line = in.readLine();
+    lineSplited = line.split(" ");
+    id = lineSplited[0];
+    rows = lineSplited[1].toInt();
+    cols = lineSplited[2].toInt();
+    if (id == "-items") {
+        itemData.clear();
+
+        QString itemsLine = in.readLine();
+        QVector<int> row;
+        for (const QString &cell : itemsLine.split(',')) {
+            row.append(cell.toInt());
+        }
+        itemData.append(row);
+    }*/
+
+    file.close();
+
+    ////////////////////////////////
+
+    /*QTextStream in(&file);
     tileData.clear();
 
     while (!in.atEnd()) {
@@ -69,7 +129,9 @@ void Map::loadLevel(const QVector<QString>& names) {
         }
         collisionData.append(row);
     }
-    collisionFile.close();
+    collisionFile.close();*/
+
+    ///////////////////////////////
 
     rows = tileData.size() - 1;
     cols = tileData[0].size() - 1;

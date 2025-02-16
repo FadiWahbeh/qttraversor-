@@ -35,6 +35,7 @@ private:
 
     QVector<QVector<int>> tileData;
     QVector<QVector<int>> collisionData;
+    QVector<QVector<int>> itemData;
 
     MapInfo mapInfos;
 
