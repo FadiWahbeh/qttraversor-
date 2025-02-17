@@ -5,7 +5,21 @@
 
 #include "widget.h"
 
-Map::Map(const MapInfo &infos, QGraphicsItem *parent) : QGraphicsItem(parent), m_mapInfos(infos), m_cellWidth(64), m_cellHeight(64), m_playerStartPosition(QPoint(0, 0)), m_bossPosition(QPoint(0, 0)), m_shopPosition(QPoint(0, 0)), m_treasurePosition(QPoint(0, 0)) {
+Map::Map(const MapInfo &infos, QGraphicsItem *parent) :
+    QGraphicsItem(parent),
+    m_tileData({{}}),
+    m_collisionData({{}}),
+    m_itemData({{}}),
+    connectedRooms({}),
+    m_mapInfos(infos),
+    m_playerStartPosition(QPoint(0, 0)),
+    m_rows(0),
+    m_cols(0),
+    m_cellWidth(64),
+    m_cellHeight(64),
+    m_bossPosition(QPoint(0, 0)),
+    m_shopPosition(QPoint(0, 0)),
+    m_treasurePosition(QPoint(0, 0)) {
 
 }
 
@@ -27,7 +41,7 @@ void Map::generateLevel(int roomMinSize, int roomMaxSize, int mapMinSize, int ma
         int x = QRandomGenerator::global()->bounded(leaf->room.x(), leaf->room.x() + leaf->room.width() - w);
         int y = QRandomGenerator::global()->bounded(leaf->room.y(), leaf->room.y() + leaf->room.height() - h);
 
-        createRoom(x, y, w, h);
+        //createRoom(x, y, w, h);
         QRect room(x, y, w, h);
         rooms.append(room);
         roomCenters.append(room.center());
@@ -158,6 +172,17 @@ void Map::createCorridor(int x1, int y1, int x2, int y2) {
 }
 
 void Map::adjustCorridor(int x1, int y1, int x2, int y2, int r1w, int r1h, int r2w, int r2h) {
+    /*while (x1 != x2) {
+        if (x1 < x2) {
+            m_tileData[y1][x1] = 8;
+            m_tileData[y1][x1] = 8;
+        } else {
+            m_tileData[y1][x1] = 8;
+            m_tileData[y1][x1] = 8;
+        }
+
+        x1 += (x1 < x2) ? 1 : -1;
+    }*/
     /*if (x1 > 0 && x1 < m_tileData[0].size() - 1 && y1 > 0 && y1 < m_tileData.size() - 1) {
         if (x1 != x2) {
             if (x1 < x2) {
