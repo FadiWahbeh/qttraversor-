@@ -72,8 +72,8 @@ void PauseMenu::setup() {
 
     QObject::connect(mainMenuButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("click");
-        Widget::sceneData.menuManager->switchMenu("MainMenu");
         Widget::sceneData.game->unloadMap();
+        Widget::sceneData.menuManager->switchMenu("MainMenu");
     });
 }
 
@@ -86,22 +86,25 @@ void PauseMenu::resize() {
     int backgroudMenuHeight = offset/2 + (heightButton + offset/2) * nbButtons;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
+    int viewX = -Widget::sceneData.view->viewportTransform().dx();
+    int viewY = -Widget::sceneData.view->viewportTransform().dy();
+
+    backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
-    saveButton->setButtonPos(middle, backgroudMenuY + offset/2);
+    saveButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset/2);
     saveButton->setButtonSize(widthButton, heightButton);
 
-    loadSaveButton->setButtonPos(middle, backgroudMenuY + heightButton + offset * 1);
+    loadSaveButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton + offset * 1);
     loadSaveButton->setButtonSize(widthButton, heightButton);
 
-    settingsButton->setButtonPos(middle, backgroudMenuY + heightButton * 2 + offset * 1.5);
+    settingsButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 2 + offset * 1.5);
     settingsButton->setButtonSize(widthButton, heightButton);
 
-    backButton->setButtonPos(middle, backgroudMenuY + heightButton * 3 + offset * 2);
+    backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 3 + offset * 2);
     backButton->setButtonSize(widthButton, heightButton);
 
-    mainMenuButton->setButtonPos(middle, backgroudMenuY + heightButton * 4 + offset * 2.5);
+    mainMenuButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 4 + offset * 2.5);
     mainMenuButton->setButtonSize(widthButton, heightButton);
 }
 

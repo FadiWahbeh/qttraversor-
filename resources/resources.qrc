@@ -27,7 +27,6 @@
         <file>sounds/fire.wav</file>
         <file>sounds/water.wav</file>
         <file>levels/level1.txt</file>
-        <file>levels/level1collisions.txt</file>
         <file>textures/maps/grass_1.png</file>
         <file>textures/maps/grass_top_1.png</file>
         <file>textures/maps/grass_right_1.png</file>
@@ -63,5 +62,17 @@
         <file>textures/players/player_right_1.png</file>
         <file>textures/players/player_right_2.png</file>
         <file>textures/players/player_right_3.png</file>
+        <file>textures/maps/brick.png</file>
+        <file>textures/maps/black.png</file>
+
+        <file>textures/maps/dungeon_ground.png</file>
+        <file>textures/maps/dungeon_top.png</file>
+        <file>textures/maps/dungeon_bottom.png</file>
+        <file>textures/maps/dungeon_left.png</file>
+        <file>textures/maps/dungeon_right.png</file>
+        <file>textures/maps/dungeon_bottom_left.png</file>
+        <file>textures/maps/dungeon_bottom_right.png</file>
+        <file>textures/maps/dungeon_top_left.png</file>
+        <file>textures/maps/dungeon_top_right.png</file>
     </qresource>
 </RCC>

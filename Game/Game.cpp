@@ -40,8 +40,23 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/water.png")                        //22
     };
 
-    m_maps.insert("Map 1", { ":/levels/level1.txt", ":/levels/level1collisions.txt",  textures, false});
-    m_maps.insert("Procedural", { "", "",  textures, true});
+    QVector<QPixmap> rogue_like_textures = {
+        QPixmap(":/textures/maps/brick.png"),                       //0
+        QPixmap(":/textures/maps/black.png"),                       //1
+
+        QPixmap(":/textures/maps/dungeon_ground.png"),              //2
+        QPixmap(":/textures/maps/dungeon_top.png"),                 //3
+        QPixmap(":/textures/maps/dungeon_bottom.png"),              //4
+        QPixmap(":/textures/maps/dungeon_left.png"),                //5
+        QPixmap(":/textures/maps/dungeon_right.png"),               //6
+        QPixmap(":/textures/maps/dungeon_bottom_left.png"),         //7
+        QPixmap(":/textures/maps/dungeon_bottom_right.png"),        //8
+        QPixmap(":/textures/maps/dungeon_top_left.png"),            //9
+        QPixmap(":/textures/maps/dungeon_top_right.png")            //10
+    };
+
+    m_maps.insert("Map 1", { ":/levels/level1.txt",  textures, false});
+    m_maps.insert("Procedural", { "",  rogue_like_textures, true});
 
     m_miniMap = new MiniMap(Widget::sceneData.width - 160, 10);
 
@@ -86,6 +101,8 @@ void Game::update() {
                     QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
                     centerCameraOnPlayer();
+
+                    Widget::sceneData.menuManager->resizeMenus();
 
                     QPointF topLeft = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().topLeft());
                     float offsetX = topLeft.x() + Widget::sceneData.view->viewport()->width() - m_miniMap->boundingRect().width() - 10;
@@ -139,7 +156,7 @@ void Game::loadMap(const QString& name) {
     Widget::sceneData.scene->addItem(m_currentMap);
 
     if (m_currentMap->getMapInfos().procedural) {
-        m_miniMap->loadMap(m_currentMap->getTileData());
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
         Widget::sceneData.scene->addItem(m_miniMap);
     }
 
@@ -154,11 +171,11 @@ void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, c
     Widget::sceneData.scene->addItem(m_currentMap);
 
     if (m_currentMap->getMapInfos().procedural) {
-        m_miniMap->loadMap(m_currentMap->getTileData());
+        m_miniMap->loadMap(m_currentMap->getTileData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
         Widget::sceneData.scene->addItem(m_miniMap);
     }
 
-    Widget::sceneData.scene->setSceneRect(m_currentMap->boundingRect());
+    Widget::sceneData.scene->setSceneRect(QRect(0, 0, m_currentMap->boundingRect().x(), m_currentMap->boundingRect().y()));
 }
 
 void Game::unloadMap() {
