@@ -23,7 +23,7 @@ void JoinPartyMenu::setup() {
 
     int nbButtons = 3;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
@@ -53,31 +53,19 @@ void JoinPartyMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
+    QObject::connect(playerName, &TextInput::textChanged, [](const QString &text) {
+        Widget::sceneData.game->setPlayerName(text);
+    });
+
     QObject::connect(joinButton, &Button::clicked, [this]() {
         Widget::sceneData.networkManager->setRole(NetworkManager::Client);
-        Widget::sceneData.networkManager->joinServer("127.0.0.1", 12345, playerName->getText());
-
-        Widget::sceneData.game->setPlayerName(playerName->getText());
+        Widget::sceneData.networkManager->joinServer(ipAdress->getText(), 12345, playerName->getText());
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
-
-    /*QObject::connect(Widget::sceneData.networkManager, &NetworkManager::stateChanged, [this](NetworkManager::State state) {
-        qDebug() << "(0) Nouvel état du NetworkManager:" << state;
-
-        if (!Widget::sceneData.menuManager->isCurrentMenu(this))
-            return;
-
-        qDebug() << "(1) Nouvel état du NetworkManager:" << state;
-
-        if (state == NetworkManager::WaitServerToStart) {
-            qDebug() << "WaitServerToStart:" << state;
-            Widget::sceneData.menuManager->switchMenu("WaitingMenu");
-        }
-    });*/
 }
 
 void JoinPartyMenu::resize() {
@@ -88,7 +76,7 @@ void JoinPartyMenu::resize() {
 
     int nbButtons = 3;
     int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
+    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
 
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);

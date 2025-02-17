@@ -7,6 +7,7 @@
 #include <QDataStream>
 #include <QIODevice>
 #include <QDebug>
+#include <QPoint>
 
 class SendPositionPacket : public Packet
 {

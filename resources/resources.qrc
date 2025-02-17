@@ -23,17 +23,11 @@
         <file>textures/gear.png</file>
         <file>textures/splash_screen.png</file>
         <file>textures/background.png</file>
-
         <file>sounds/click.wav</file>
         <file>sounds/fire.wav</file>
         <file>sounds/water.wav</file>
-
         <file>levels/level1.txt</file>
-        <file>levels/level1collisions.txt</file>
-    </qresource>
-    <qresource prefix="/">
         <file>textures/maps/grass_1.png</file>
-
         <file>textures/maps/grass_top_1.png</file>
         <file>textures/maps/grass_right_1.png</file>
         <file>textures/maps/grass_bottom_1.png</file>
@@ -42,14 +36,11 @@
         <file>textures/maps/grass_left_top_1.png</file>
         <file>textures/maps/grass_left_bottom_1.png</file>
         <file>textures/maps/grass_left.png</file>
-
         <file>textures/maps/dirt.png</file>
-
         <file>textures/maps/grass_left_bottom_corner.png</file>
         <file>textures/maps/grass_right_bottom_corner.png</file>
         <file>textures/maps/grass_right_top_corner.png</file>
         <file>textures/maps/grass_left_top_corner.png</file>
-
         <file>textures/maps/water_top.png</file>
         <file>textures/maps/water_right.png</file>
         <file>textures/maps/water_bottom.png</file>
@@ -58,27 +49,30 @@
         <file>textures/maps/water_left_top.png</file>
         <file>textures/maps/water_left_bottom.png</file>
         <file>textures/maps/water_left.png</file>
-
         <file>textures/maps/water.png</file>
-    </qresource>
-    <qresource prefix="/">
         <file>textures/players/player_up_1.png</file>
         <file>textures/players/player_up_2.png</file>
         <file>textures/players/player_up_3.png</file>
-
         <file>textures/players/player_down_1.png</file>
         <file>textures/players/player_down_2.png</file>
         <file>textures/players/player_down_3.png</file>
-
         <file>textures/players/player_left_1.png</file>
         <file>textures/players/player_left_2.png</file>
         <file>textures/players/player_left_3.png</file>
-
         <file>textures/players/player_right_1.png</file>
         <file>textures/players/player_right_2.png</file>
         <file>textures/players/player_right_3.png</file>
-    </qresource>
-    <qresource prefix="/">
-        <file>translations/QTraversor_fr_FR.qm</file>
+        <file>textures/maps/brick.png</file>
+        <file>textures/maps/black.png</file>
+
+        <file>textures/maps/dungeon_ground.png</file>
+        <file>textures/maps/dungeon_top.png</file>
+        <file>textures/maps/dungeon_bottom.png</file>
+        <file>textures/maps/dungeon_left.png</file>
+        <file>textures/maps/dungeon_right.png</file>
+        <file>textures/maps/dungeon_bottom_left.png</file>
+        <file>textures/maps/dungeon_bottom_right.png</file>
+        <file>textures/maps/dungeon_top_left.png</file>
+        <file>textures/maps/dungeon_top_right.png</file>
     </qresource>
 </RCC>

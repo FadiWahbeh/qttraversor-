@@ -1,9 +1,10 @@
 #include "NetworkManager.h"
 
-#include "Packets/PlayerPosPacket.h"
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
 #include "Packets/SendPositionPacket.h"
+#include "Packets/MapDataPacket.h"
+#include "Packets/WaitToServerStartPacket.h"
 
 #include "widget.h"
 
@@ -107,6 +108,9 @@ void NetworkManager::onDataReceived() {
         emit playerConnected(senderSocket, playerName);
 
         emit playerCountChanged(m_playerNames.size());
+
+        WaitToServerStartPacket waitToServerStartPacket;
+        sendToClient(senderSocket, waitToServerStartPacket);
     } else if (packetType == Packet::Type::WaitToServerStart) {
         m_state = WaitServerToStart;
         emit stateChanged(m_state);
@@ -116,17 +120,21 @@ void NetworkManager::onDataReceived() {
         StartGamePacket startGamePacket;
         startGamePacket.deserialize(data);
 
-        qDebug() << startGamePacket.getMapName() << " " << startGamePacket.getPlayerNames();
+        m_state = InGame;
+
+        Widget::sceneData.game->loadMap(startGamePacket.getMapName());
+        Widget::sceneData.game->setPlayers(startGamePacket.getPlayerNames());
+    } else if (packetType == Packet::Type::MapData) {
+        MapDataPacket mapDataPacket;
+        mapDataPacket.deserialize(data);
 
         m_state = InGame;
 
-        Widget::sceneData.menuManager->closeMenu();
-        Widget::sceneData.game->loadMap(startGamePacket.getMapName(), startGamePacket.getPlayerNames());
+        Widget::sceneData.game->loadMap(mapDataPacket.getMapName(), mapDataPacket.getTileData(), mapDataPacket.getCollisionData(), mapDataPacket.getPlayerStart());
+        Widget::sceneData.game->setPlayers(mapDataPacket.getPlayerNames());
     } else if (packetType == Packet::Type::PlayerPosition) {
         SendPositionPacket playerPosPacket;
         playerPosPacket.deserialize(data);
-
-        //qDebug() << playerPosPacket.getPlayerName() << " -> " << playerPosPacket.getPosition().x() << ", " << playerPosPacket.getPosition().y();
 
         Widget::sceneData.game->setPlayerPos(playerPosPacket.getPlayerName(), playerPosPacket.getPosition());
 
@@ -199,7 +207,6 @@ void NetworkManager::sendPacketToServer(const Packet &packet) {
     QByteArray data = packet.serialize();
     m_socket->write(data);
     m_socket->flush();
-    //qDebug() << "Packet envoyé au serveur : " << data.toHex();
 }
 
 void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet) {

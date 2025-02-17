@@ -11,7 +11,8 @@ public:
         PlayerPosition = 1,
         PlayerName,
         WaitToServerStart,
-        StartGame
+        StartGame,
+        MapData
     };
 
     virtual ~Packet() = default;

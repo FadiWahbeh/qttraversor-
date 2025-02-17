@@ -4,8 +4,8 @@
 #include <QDebug>
 
 Player::Player(int x, int y, int width, int height, QGraphicsItem *parent) : QGraphicsRectItem(0, 0, width, height, parent), deltaX(width), deltaY(height), direction(DOWN), animeFrame(0) {
-    setX(x);
-    setY(y);
+    setX(x * width);
+    setY(y * height);
 
     sprites[UP] = {
         QPixmap(":/textures/players/player_up_1.png"),
@@ -41,7 +41,7 @@ void Player::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 }
 
 void Player::setPosition(QPointF position) {
-    QPointF lastPos = QPointF(x(), y());
+    QPointF lastPos = getPosition();
     QPointF newPos = position;
 
     if (newPos.x() > lastPos.x()) {
@@ -96,9 +96,9 @@ void Player::setPosition(QPointF position) {
         direction = UP;
     }
 
-    setPos(position);
+    setPos(QPointF(position.x() * deltaX, position.y() * deltaY));
 }
 
 QPointF Player::getPosition() {
-    return QPointF(x(), y());
+    return QPointF(x() / deltaX, y() / deltaY);
 }

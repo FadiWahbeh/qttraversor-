@@ -8,6 +8,8 @@
 #include <QObject>
 
 #include "Map.h"
+#include "Player.h"
+#include "MiniMap.h"
 
 class Game : public QObject {
     Q_OBJECT
@@ -16,30 +18,41 @@ public:
     explicit Game();
     ~Game();
 
-    void loadMap(const QString& name, const QVector<QString>& names);
+    void loadMap(const QString& name);
+    void loadMap(const QString& name, const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart);
     void unloadMap();
 
-    void setPlayerName(const QString& playerName) { m_playerName = playerName; }
+    void setPlayerName(const QString& playerName);
     const QString& getPlayerName() { return m_playerName; }
+
+    void setPlayers(const QVector<QString>& names);
 
     void setPlayerPos(const QString& playerName, QPointF position);
 
     void update();
 
-    Map* getCurrentMap() { return currentMap; }
+    Map* getCurrentMap() { return m_currentMap; }
+    const MapInfo& getMapInfos(const QString& name) { return m_maps[name]; }
 
     void closePauseMenu();
 
 private:
-    QMap<QString, MapInfo> maps;
-    Map* currentMap;
+    void centerCameraOnPlayer();
+
+    QMap<QString, MapInfo> m_maps;
+    Map* m_currentMap;
+
     QString m_playerName;
+    Player* m_currentPlayer;
+    QMap<QString, Player*> m_players;
 
-    bool pauseMenu;
-    bool canMove = true;
+    MiniMap *m_miniMap;
 
-    QTimer updateTimer;
-    QTimer moveCooldownTimer;
+    bool m_pauseMenu;
+    bool m_canMove = true;
+
+    QTimer m_updateTimer;
+    QTimer m_moveCooldownTimer;
 };
 
 #endif // GAME_H
