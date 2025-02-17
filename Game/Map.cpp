@@ -210,6 +210,7 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
     }
 }
 
+<<<<<<< Game/Map.cpp
 void Map::loadLevel() {
     if (m_mapInfos.procedural) {
         generateLevel(10, 18, 60, 60);

@@ -50,7 +50,9 @@ private:
 
     void splitBSP(BSPNode* node, int minSize, QVector<BSPNode*>& leaves);
 
-    QString m_levelPath;
+    QVector<QVector<int>> tileData;
+    QVector<QVector<int>> collisionData;
+    QVector<QVector<int>> itemData;
 
     QVector<QVector<int>> m_tileData;
     QVector<QVector<int>> m_collisionData;
