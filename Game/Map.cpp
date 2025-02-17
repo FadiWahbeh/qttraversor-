@@ -43,7 +43,7 @@ void Map::generateLevel(int roomMinSize, int roomMaxSize, int mapMinSize, int ma
 
         if (!connectedRooms.contains(QPair<QPoint, QPoint>(room1, room2)) &&
             !connectedRooms.contains(QPair<QPoint, QPoint>(room2, room1))) {
-            createCorridor(room1.x(), room1.y(), room2.x(), room2.y(), room1rect.width(), room1rect.height(), room2rect.width(), room2rect.height());
+            createCorridor(room1.x(), room1.y(), room2.x(), room2.y());
             adjustCorridor(room1.x(), room1.y(), room2.x(), room2.y(), room1rect.width(), room1rect.height(), room2rect.width(), room2rect.height());
             connectedRooms.insert(QPair<QPoint, QPoint>(room1, room2));
         }
@@ -102,7 +102,7 @@ void Map::createRoom(int x, int y, int w, int h) {
     }
 }
 
-void Map::createCorridor(int x1, int y1, int x2, int y2, int r1w, int r1h, int r2w, int r2h) {
+void Map::createCorridor(int x1, int y1, int x2, int y2) {
     while (x1 != x2) {
         m_tileData[y1][x1] = 2;
         m_collisionData[y1][x1] = 0;
@@ -210,7 +210,6 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
     }
 }
 
-<<<<<<< Game/Map.cpp
 void Map::loadLevel() {
     if (m_mapInfos.procedural) {
         generateLevel(10, 18, 60, 60);

@@ -45,14 +45,10 @@ public:
 private:
     void generateLevel(int roomMinSize, int roomMaxSize, int mapMinSize, int mapMaxSize);
     void createRoom(int x, int y, int w, int h);
-    void createCorridor(int x1, int y1, int x2, int y2, int r1w, int r1h, int r2w, int r2h);
+    void createCorridor(int x1, int y1, int x2, int y2);
     void adjustCorridor(int x1, int y1, int x2, int y2, int r1w, int r1h, int r2w, int r2h);
 
     void splitBSP(BSPNode* node, int minSize, QVector<BSPNode*>& leaves);
-
-    QVector<QVector<int>> tileData;
-    QVector<QVector<int>> collisionData;
-    QVector<QVector<int>> itemData;
 
     QVector<QVector<int>> m_tileData;
     QVector<QVector<int>> m_collisionData;
