@@ -75,30 +75,6 @@ void Map::loadLevel() {
         } else {
             qWarning() << "Tile data is empty, unable to set rows and cols";
         }
-
-        /*
-
-        QVector<QVector<int>> tileData = dungeonProceduralGenerator.getTileData();
-        for (int col = 0; col < dungeonProceduralGenerator.getTileData().size(); col++) {
-            for (int row = 0; row < dungeonProceduralGenerator.getTileData()[0].size(); row++) {
-                m_tileData[col][row] = dungeonProceduralGenerator.getTileData()[col][row];
-                m_collisionData[col][row] = 0;
-            }
-        }*/
-        //m_tileData = std::move(tileData);
-
-        /*for (auto col : dungeonProceduralGenerator.getTileData()) {
-            for (auto row : col) {
-                int newX = pos.x();
-                int newY = pos.y();
-                m_tileData[newY][newX] = 2;
-                m_collisionData[newY][newX] = 0;
-            }
-        }*/
-
-        //m_rows = m_tileData.size() - 1;
-        //m_cols = m_tileData[0].size() - 1;
-
     } else {
         QFile file(m_mapInfos.filePath);
         if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {

@@ -11,7 +11,7 @@ DungeonProceduralGenerator::DungeonProceduralGenerator() :
     m_minRoomSize(12),
     m_maxRoomSize(32),
     m_minDungeonSize(100),
-    m_maxDungeonSize(120),
+    m_maxDungeonSize(100),
     m_offset(2),
     m_randomWalkRooms(true),
     m_playerStartPosition(QPoint(0, 0)),
