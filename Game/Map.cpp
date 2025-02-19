@@ -155,6 +155,8 @@ void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector
     m_cols = m_tileData[0].size();
 
     m_playerStartPosition = playerStart;
+
+    qDebug() << m_cols << " - " << m_rows;
 }
 
 bool Map::canMoveTo(int x, int y) {
