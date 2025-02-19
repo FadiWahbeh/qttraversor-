@@ -4,7 +4,7 @@
 #include "Map.h"
 
 #include "Engine/Inputs/InputManager.h"
-#include "Engine/Network/Packets/SendPositionPacket.h"
+#include "Engine/Network/Packets/PlayerPosPacket.h"
 
 #include <QDebug>
 
@@ -116,7 +116,7 @@ void Game::update() {
                     m_moveCooldownTimer.start(180);
 
                     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
-                        SendPositionPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
+                        PlayerPosPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
                         if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
                             Widget::sceneData.networkManager->sendToAll(playerPosPacket);
                         } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {

@@ -2,9 +2,9 @@
 
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
-#include "Packets/SendPositionPacket.h"
 #include "Packets/MapDataPacket.h"
 #include "Packets/WaitToServerStartPacket.h"
+#include "Packets/PlayerPosPacket.h"
 
 #include "widget.h"
 
@@ -153,6 +153,21 @@ void NetworkManager::onDataReceived() {
         break;
     }
 
+    case Packet::Type::WaitToServerStart: {
+        WaitToServerStartPacket waitPacket;
+        if (!waitPacket.deserialize(data)) {
+            qWarning() << "Invalid WaitToServerStart packet received";
+            return;
+        }
+
+        m_state = WaitServerToStart;
+        emit stateChanged(m_state);
+
+        Widget::sceneData.menuManager->switchMenu("WaitingMenu");
+
+        break;
+    }
+
     case Packet::Type::StartGame: {
         StartGamePacket startGamePacket;
         if (!startGamePacket.deserialize(data)) {
@@ -180,7 +195,7 @@ void NetworkManager::onDataReceived() {
     }
 
     case Packet::Type::PlayerPosition: {
-        SendPositionPacket playerPosPacket;
+        PlayerPosPacket playerPosPacket;
         if (!playerPosPacket.deserialize(data)) {
             qWarning() << "Invalid PlayerPosition packet received";
             return;
