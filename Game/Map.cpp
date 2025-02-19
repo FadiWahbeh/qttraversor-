@@ -145,6 +145,33 @@ void Map::loadLevel() {
 }
 
 void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart) {
+    qDebug() << "Loading level with tileData size:" << tileData.size()
+    << "x" << (tileData.isEmpty() ? 0 : tileData[0].size())
+    << " and collisionData size:" << collisionData.size()
+    << "x" << (collisionData.isEmpty() ? 0 : collisionData[0].size())
+    << " Player start position:" << playerStart;
+
+    if (tileData.isEmpty() || tileData[0].isEmpty()) {
+        qWarning() << "Error: tileData is empty!";
+        return;
+    }
+
+    if (collisionData.isEmpty() || collisionData[0].isEmpty()) {
+        qWarning() << "Error: collisionData is empty!";
+        return;
+    }
+
+    if (tileData.size() != collisionData.size() || tileData[0].size() != collisionData[0].size()) {
+        qWarning() << "Error: tileData and collisionData have different sizes!";
+        return;
+    }
+
+    if (playerStart.x() < 0 || playerStart.y() < 0 ||
+        playerStart.x() >= tileData[0].size() || playerStart.y() >= tileData.size()) {
+        qWarning() << "Error: Player start position is out of bounds!";
+        return;
+    }
+
     m_tileData.clear();
     m_tileData = tileData;
 
@@ -156,8 +183,9 @@ void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector
 
     m_playerStartPosition = playerStart;
 
-    qDebug() << m_cols << " - " << m_rows;
+    qDebug() << "Level loaded successfully. Rows:" << m_rows << "Cols:" << m_cols;
 }
+
 
 bool Map::canMoveTo(int x, int y) {
     if (y < 0 || y >= m_rows || x < 0 || x >= m_cols) {
