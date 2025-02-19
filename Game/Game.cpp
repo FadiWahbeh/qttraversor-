@@ -99,7 +99,7 @@ void Game::update() {
             if (x != 0 || y != 0) {
                 int newX = m_currentPlayer->getPosition().x() + x;
                 int newY = m_currentPlayer->getPosition().y() + y;
-                //if (m_currentMap->canMoveTo(newX, newY)) {
+                if (m_currentMap->canMoveTo(newX, newY)) {
                     QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
                     centerCameraOnPlayer();
@@ -123,7 +123,7 @@ void Game::update() {
                             Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
                         }
                     }
-                //}
+                }
             }
         }
     }
