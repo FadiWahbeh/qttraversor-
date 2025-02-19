@@ -156,114 +156,34 @@ void Game::setPlayerPos(const QString& playerName, QPointF position) {
 }
 
 void Game::loadMap(const QString& name) {
-    qDebug() << "Loading map:" << name;
-
     closePauseMenu();
-
-    if (!m_maps.contains(name)) {
-        qWarning() << "Error: Map" << name << "does not exist in m_maps!";
-        return;
-    }
-
     m_currentMap = new Map(m_maps[name]);
-
-    if (!m_currentMap) {
-        qWarning() << "Error: Failed to create Map object!";
-        return;
-    }
-
     m_currentMap->loadLevel();
+
     Widget::sceneData.scene->addItem(m_currentMap);
 
-    QPoint bossPos = m_currentMap->getBossPosition();
-    QPoint shopPos = m_currentMap->getShopPosition();
-    QPoint treasurePos = m_currentMap->getTreasurePosition();
-
     if (m_currentMap->getMapInfos().procedural) {
-        if (bossPos.x() < 0 || bossPos.y() < 0 || shopPos.x() < 0 || shopPos.y() < 0 || treasurePos.x() < 0 || treasurePos.y() < 0) {
-            qWarning() << "Warning: One or more special positions are invalid!"
-                       << " Boss:" << bossPos
-                       << " Shop:" << shopPos
-                       << " Treasure:" << treasurePos;
-        }
-
-        m_miniMap->loadMap(m_currentMap->getCollisionData(), bossPos, shopPos, treasurePos);
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
         Widget::sceneData.scene->addItem(m_miniMap);
     }
 
-    QRectF mapBounds = m_currentMap->boundingRect();
-    if (mapBounds.isEmpty()) {
-        qWarning() << "Warning: boundingRect() is empty!";
-    }
-    qDebug() << "Setting scene rect to:" << mapBounds;
-
-    Widget::sceneData.scene->setSceneRect(mapBounds);
+    Widget::sceneData.scene->setSceneRect(m_currentMap->boundingRect());
 }
 
-
 void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart) {
-    qDebug() << "Loading map:" << name;
-
     closePauseMenu();
-
-    if (!m_maps.contains(name)) {
-        qWarning() << "Error: Map" << name << "does not exist in m_maps!";
-        return;
-    }
-
-    if (tileData.isEmpty() || tileData[0].isEmpty()) {
-        qWarning() << "Error: tileData is empty!";
-        return;
-    }
-    if (collisionData.isEmpty() || collisionData[0].isEmpty()) {
-        qWarning() << "Error: collisionData is empty!";
-        return;
-    }
-
-    int rows = tileData.size();
-    int cols = tileData[0].size();
-    qDebug() << "TileData size: rows =" << rows << ", cols =" << cols;
-
-    if (collisionData.size() != rows || collisionData[0].size() != cols) {
-        qWarning() << "Error: collisionData dimensions do not match tileData dimensions!";
-        return;
-    }
-
-    if (playerStart.x() < 0 || playerStart.x() >= cols || playerStart.y() < 0 || playerStart.y() >= rows) {
-        qWarning() << "Error: playerStart position is out of bounds!" << playerStart;
-        return;
-    }
-
     m_currentMap = new Map(m_maps[name]);
     m_currentMap->loadLevel(tileData, collisionData, playerStart);
 
     Widget::sceneData.scene->addItem(m_currentMap);
 
-    QPoint bossPos = m_currentMap->getBossPosition();
-    QPoint shopPos = m_currentMap->getShopPosition();
-    QPoint treasurePos = m_currentMap->getTreasurePosition();
-
     if (m_currentMap->getMapInfos().procedural) {
-        if (bossPos.x() < 0 || bossPos.y() < 0 || shopPos.x() < 0 || shopPos.y() < 0 || treasurePos.x() < 0 || treasurePos.y() < 0) {
-            qWarning() << "Warning: One or more special positions are invalid!"
-                       << "Boss:" << bossPos
-                       << "Shop:" << shopPos
-                       << "Treasure:" << treasurePos;
-        }
-
-        m_miniMap->loadMap(m_currentMap->getTileData(), bossPos, shopPos, treasurePos);
+        m_miniMap->loadMap(m_currentMap->getTileData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
         Widget::sceneData.scene->addItem(m_miniMap);
     }
 
-    QRectF mapBounds = m_currentMap->boundingRect();
-    if (mapBounds.isEmpty()) {
-        qWarning() << "Warning: boundingRect() is empty!";
-    }
-    qDebug() << "Setting scene rect to:" << mapBounds;
-
-    Widget::sceneData.scene->setSceneRect(mapBounds);
+    Widget::sceneData.scene->setSceneRect(QRect(0, 0, m_currentMap->boundingRect().x(), m_currentMap->boundingRect().y()));
 }
-
 
 void Game::unloadMap() {
     if (m_currentMap) {
