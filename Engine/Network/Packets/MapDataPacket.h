@@ -16,8 +16,8 @@ public:
 
     int getRows() const { return rows; }
     int getCols() const { return cols; }
-    QVector<QVector<int>> getTileData() const { return tileData; }
-    QVector<QVector<int>> getCollisionData() const { return collisionData; }
+    const QVector<QVector<int>>& getTileData() const { return tileData; }
+    const QVector<QVector<int>>& getCollisionData() const { return collisionData; }
     QPoint getPlayerStart() const { return playerStart; }
 
     const QString& getMapName() { return name; }

@@ -126,7 +126,9 @@ void NetworkManager::onDataReceived() {
         Widget::sceneData.game->setPlayers(startGamePacket.getPlayerNames());
     } else if (packetType == Packet::Type::MapData) {
         MapDataPacket mapDataPacket;
-        mapDataPacket.deserialize(data);
+        if (!mapDataPacket.deserialize(data)) {
+            qWarning() << "Map initialization error";
+        }
 
         m_state = InGame;
 
