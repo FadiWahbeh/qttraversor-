@@ -11,7 +11,8 @@
 class StartGamePacket : public Packet
 {
 public:
-    StartGamePacket(const QString& name = "", const QVector<QString>& playerNames = {}) : m_name(name), m_playerNames(playerNames) {}
+    StartGamePacket(const QString& name = "", const QVector<QString>& playerNames = {})
+        : m_name(name), m_playerNames(playerNames) {}
 
     Type getType() const override { return Packet::Type::StartGame; }
 
@@ -19,59 +20,68 @@ public:
         QByteArray data;
         QDataStream stream(&data, QIODevice::WriteOnly);
 
-        stream << static_cast<quint8>(Packet::StartGame);
-        stream << m_name;
-        stream << m_playerNames.size();
-        for (auto n : m_playerNames) {
-            stream << n;
+        stream << static_cast<quint8>(getType())
+               << m_name
+               << m_playerNames.size();
+
+        for (const auto& name : m_playerNames) {
+            stream << name;
         }
 
-        qDebug() << "Create StartGamePacket with: " << static_cast<quint8>(Packet::StartGame) << " - " << m_name << " - " << m_playerNames.size() << " - " << m_playerNames;
+        qDebug() << "StartGamePacket serialized: "
+                 << getType() << " - "
+                 << m_name << " - "
+                 << m_playerNames.size() << " - "
+                 << m_playerNames;
 
         return data;
     }
 
-    void deserialize(const QByteArray &data) override {
+    bool deserialize(const QByteArray &data) override {
         QDataStream stream(data);
 
         quint8 packetType;
         stream >> packetType;
 
-        if (packetType != static_cast<quint8>(Packet::StartGame)) {
+        if (packetType != static_cast<quint8>(getType())) {
             qWarning() << "Erreur : mauvais type de paquet reçu pour StartGamePacket. Attendu:"
-                       << static_cast<quint8>(Packet::StartGame) << ", Reçu:" << packetType;
-            return;
+                       << static_cast<quint8>(getType()) << ", Reçu:" << packetType;
+            return false;
         }
 
         stream >> m_name;
-
         qsizetype count;
         stream >> count;
 
-        if (count < 0) {
+        if (count > stream.device()->size()) {
             qWarning() << "Erreur : nombre de joueurs invalide (" << count << ")";
-            return;
+            return false;
         }
 
         m_playerNames.clear();
         for (qsizetype i = 0; i < count; ++i) {
             QString name;
             stream >> name;
+
             if (stream.status() != QDataStream::Ok) {
                 qWarning() << "Erreur lors de la lecture du nom du joueur à l'index" << i;
-                return;
+                return false;
             }
+
             m_playerNames.append(name);
         }
 
-        qDebug() << "Deserialize StartGamePacket with: " << packetType
-                 << " - " << m_name
-                 << " - " << count
-                 << " - " << m_playerNames;
+        qDebug() << "StartGamePacket deserialized: "
+                 << packetType << " - "
+                 << m_name << " - "
+                 << count << " - "
+                 << m_playerNames;
+
+        return true;
     }
 
-    const QString& getMapName() { return m_name; }
-    const QVector<QString>& getPlayerNames() { return m_playerNames; }
+    const QString& getMapName() const { return m_name; }
+    const QVector<QString>& getPlayerNames() const { return m_playerNames; }
 
 private:
     QString m_name;

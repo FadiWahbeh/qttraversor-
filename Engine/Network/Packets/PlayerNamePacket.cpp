@@ -6,27 +6,30 @@
 PlayerNamePacket::PlayerNamePacket(const QString &playerName)
     : m_playerName(playerName) {}
 
-QByteArray PlayerNamePacket::serialize() const
-{
+QByteArray PlayerNamePacket::serialize() const {
     QByteArray data;
     QDataStream stream(&data, QIODevice::WriteOnly);
 
-    stream << static_cast<quint8>(Packet::Type::PlayerName);
-    stream << m_playerName;
+    stream << static_cast<quint8>(getType())
+           << m_playerName;
 
     return data;
 }
 
-void PlayerNamePacket::deserialize(const QByteArray &data)
-{
+bool PlayerNamePacket::deserialize(const QByteArray &data) {
     QDataStream stream(data);
     quint8 packetType;
     stream >> packetType;
 
-    if (packetType == Packet::Type::PlayerName) {
-        stream >> m_playerName;
+    if (packetType != getType() || stream.status() != QDataStream::Ok) {
+        return false;
     }
+
+    stream >> m_playerName;
+
+    return stream.status() == QDataStream::Ok;
 }
+
 
 QString PlayerNamePacket::getPlayerName() const
 {

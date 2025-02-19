@@ -18,15 +18,21 @@ public:
         QByteArray data;
         QDataStream stream(&data, QIODevice::WriteOnly);
 
-        stream << static_cast<quint8>(Packet::WaitToServerStart);
+        stream << static_cast<quint8>(getType());
 
         return data;
     }
 
-    void deserialize(const QByteArray &data) override {
+    bool deserialize(const QByteArray &data) override {
         QDataStream stream(data);
         quint8 packetType;
         stream >> packetType;
+
+        if (packetType != static_cast<quint8>(getType())) {
+            return false;
+        }
+
+        return true;
     }
 };
 

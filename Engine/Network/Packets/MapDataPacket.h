@@ -12,7 +12,7 @@ public:
 
     Type getType() const override { return Packet::Type::MapData; }
     QByteArray serialize() const override;
-    void deserialize(const QByteArray &data) override;
+    bool deserialize(const QByteArray &data) override;
 
     int getRows() const { return rows; }
     int getCols() const { return cols; }
