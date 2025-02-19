@@ -2,6 +2,7 @@
 
 #include <QDataStream>
 #include <QIODevice>
+#include <QDebug>
 
 PlayerPosPacket::PlayerPosPacket(const QString& playerName, const QPointF& position)
     : playerName(playerName), position(position) {}
@@ -20,18 +21,18 @@ QByteArray PlayerPosPacket::serialize() const {
 
 bool PlayerPosPacket::deserialize(const QByteArray &data) {
     QDataStream stream(data);
-    quint8 packetType;
+    quint8 type;
     qreal x, y;
 
-    stream >> packetType;
-    //if (packetType != getType() || stream.status() != QDataStream::Ok) {
-        //return false;
-    //}
+    stream >> type;
+
+    if (type != static_cast<quint8>(getType())) {
+        qWarning() << "Erreur : mauvais type de paquet reçu pour PlayerPosPacket. Attendu:"
+                   << static_cast<quint8>(getType()) << ", Reçu:" << type;
+        return false;
+    }
 
     stream >> playerName >> x >> y;
-    //if (stream.status() != QDataStream::Ok) {
-        //return false;
-    //}
 
     position = QPointF(x, y);
     return true;

@@ -40,12 +40,12 @@ public:
     bool deserialize(const QByteArray &data) override {
         QDataStream stream(data);
 
-        quint8 packetType;
-        stream >> packetType;
+        quint8 type;
+        stream >> type;
 
-        if (packetType != static_cast<quint8>(getType())) {
+        if (type != static_cast<quint8>(getType())) {
             qWarning() << "Erreur : mauvais type de paquet reçu pour StartGamePacket. Attendu:"
-                       << static_cast<quint8>(getType()) << ", Reçu:" << packetType;
+                       << static_cast<quint8>(getType()) << ", Reçu:" << type;
             return false;
         }
 
@@ -72,7 +72,7 @@ public:
         }
 
         qDebug() << "StartGamePacket deserialized: "
-                 << packetType << " - "
+                 << type << " - "
                  << m_name << " - "
                  << count << " - "
                  << m_playerNames;

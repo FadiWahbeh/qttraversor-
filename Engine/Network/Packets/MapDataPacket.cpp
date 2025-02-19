@@ -2,6 +2,7 @@
 
 #include <QDataStream>
 #include <QIODevice>
+#include <QDebug>
 
 MapDataPacket::MapDataPacket(const QString& name, const QVector<QString>& playerNames, int rows, int cols, const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart)
     : rows(rows), cols(cols), tileData(tileData), collisionData(collisionData), playerStart(playerStart), name(name), playerNames(playerNames) {}
@@ -41,30 +42,26 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     int playerX, playerY;
 
     stream >> type;
-    //if (type != getType() || stream.status() != QDataStream::Ok)
-        //return false;
+
+    if (type != static_cast<quint8>(getType())) {
+        qWarning() << "Erreur : mauvais type de paquet reçu pour MapDataPacket. Attendu:"
+                   << static_cast<quint8>(getType()) << ", Reçu:" << type;
+        return false;
+    }
 
     stream >> name;
-    //if (stream.status() != QDataStream::Ok)
-        //return false;
 
     qsizetype count;
     stream >> count;
-    //if (stream.status() != QDataStream::Ok || count < 0)
-        //return false;
 
     playerNames.clear();
     for (qsizetype i = 0; i < count; ++i) {
         QString playerName;
         stream >> playerName;
-        //if (stream.status() != QDataStream::Ok)
-            //return false;
         playerNames.append(playerName);
     }
 
     stream >> cols >> rows >> playerX >> playerY;
-    //if (stream.status() != QDataStream::Ok || rows <= 0 || cols <= 0)
-        //return false;
 
     playerStart = QPoint(playerX, playerY);
 
@@ -74,16 +71,12 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
             stream >> tileData[j][i];
-            //if (stream.status() != QDataStream::Ok)
-                //return false;
         }
     }
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
             stream >> collisionData[j][i];
-            //if (stream.status() != QDataStream::Ok)
-                //return false;
         }
     }
 

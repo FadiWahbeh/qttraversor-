@@ -2,6 +2,7 @@
 
 #include <QDataStream>
 #include <QIODevice>
+#include <QDebug>
 
 PlayerNamePacket::PlayerNamePacket(const QString &playerName)
     : m_playerName(playerName) {}
@@ -18,12 +19,14 @@ QByteArray PlayerNamePacket::serialize() const {
 
 bool PlayerNamePacket::deserialize(const QByteArray &data) {
     QDataStream stream(data);
-    quint8 packetType;
-    stream >> packetType;
+    quint8 type;
+    stream >> type;
 
-    //if (packetType != getType() || stream.status() != QDataStream::Ok) {
-        //return false;
-    //}
+    if (type != static_cast<quint8>(getType())) {
+        qWarning() << "Erreur : mauvais type de paquet reçu pour PlayerNamePacket. Attendu:"
+                   << static_cast<quint8>(getType()) << ", Reçu:" << type;
+        return false;
+    }
 
     stream >> m_playerName;
 

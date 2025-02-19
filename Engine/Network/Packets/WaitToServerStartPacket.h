@@ -6,6 +6,7 @@
 #include <QString>
 #include <QDataStream>
 #include <QIODevice>
+#include <QDebug>
 
 class WaitToServerStartPacket : public Packet
 {
@@ -25,10 +26,12 @@ public:
 
     bool deserialize(const QByteArray &data) override {
         QDataStream stream(data);
-        quint8 packetType;
-        stream >> packetType;
+        quint8 type;
+        stream >> type;
 
-        if (packetType != static_cast<quint8>(getType())) {
+        if (type != static_cast<quint8>(getType())) {
+            qWarning() << "Erreur : mauvais type de paquet reçu pour WaitToServerStartPacket. Attendu:"
+                       << static_cast<quint8>(getType()) << ", Reçu:" << type;
             return false;
         }
 
