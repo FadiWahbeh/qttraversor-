@@ -178,7 +178,7 @@ void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, c
     Widget::sceneData.scene->addItem(m_currentMap);
 
     if (m_currentMap->getMapInfos().procedural) {
-        m_miniMap->loadMap(m_currentMap->getTileData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
         Widget::sceneData.scene->addItem(m_miniMap);
     }
 
