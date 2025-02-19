@@ -2,224 +2,151 @@
 
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
+#include "Packets/PlayerPosPacket.h"
 #include "Packets/MapDataPacket.h"
 #include "Packets/WaitToServerStartPacket.h"
-#include "Packets/PlayerPosPacket.h"
 
 #include "widget.h"
 
 #include <QDebug>
 
-NetworkManager::NetworkManager(QObject *parent)
-    : QObject(parent), m_role(Client), m_state(WaitingPlayers), m_server(nullptr), m_socket(nullptr) {}
+NetworkManager::NetworkManager(QObject *parent) : QObject(parent), m_role(Client), m_state(WaitingPlayers), m_server(nullptr), m_socket(nullptr) {
+}
 
 NetworkManager::~NetworkManager() {
     if (m_role == Server && m_server) {
         m_server->close();
         delete m_server;
-        m_server = nullptr;
     }
 
     if (m_socket) {
         m_socket->close();
         delete m_socket;
-        m_socket = nullptr;
     }
 
     for (QTcpSocket *client : m_playerNames.values()) {
-        if (client) {
-            client->close();
-            client->deleteLater();
-        }
+        client->close();
+        client->deleteLater();
     }
-
     m_playerNames.clear();
     m_usedNames.clear();
 }
 
-
 void NetworkManager::startServer(quint16 port) {
-    if (m_role != Server) {
-        qWarning() << "Cannot start server: incorrect role";
-        return;
-    }
+    if (m_role == Server) {
+        m_server = new QTcpServer(this);
+        if (!m_server->listen(QHostAddress::Any, port)) {
+            qDebug() << "Unable to start server:" << m_server->errorString();
+            return;
+        }
 
-    if (m_server) {
-        qWarning() << "Server already running!";
-        return;
+        connect(m_server, &QTcpServer::newConnection, this, &NetworkManager::onNewConnection);
+        qDebug() << "Server started on port" << port;
     }
-
-    m_server = new QTcpServer(this);
-    if (!m_server->listen(QHostAddress::Any, port)) {
-        qWarning() << "Failed to start server:" << m_server->errorString();
-        delete m_server;
-        m_server = nullptr;
-        return;
-    }
-
-    connect(m_server, &QTcpServer::newConnection, this, &NetworkManager::onNewConnection);
-    qDebug() << "Server started on port" << port;
 }
-
 
 void NetworkManager::joinServer(const QString &host, quint16 port, const QString &playerName) {
-    if (m_role != Client) {
-        qWarning() << "Cannot join server: incorrect role";
-        return;
+    if (m_role == Client) {
+        m_socket = new QTcpSocket(this);
+        connect(m_socket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
+        connect(m_socket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
+
+        m_socket->connectToHost(host, port);
+
+        if (m_socket->waitForConnected()) {
+            qDebug() << "Connected to server" << host << "on port" << port;
+
+            PlayerNamePacket namePacket(playerName);
+            m_socket->write(namePacket.serialize());
+        } else {
+            qDebug() << "Failed to connect to server:" << m_socket->errorString();
+        }
     }
-
-    if (m_socket) {
-        qWarning() << "Already connected to a server!";
-        return;
-    }
-
-    m_socket = new QTcpSocket(this);
-    connect(m_socket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
-    connect(m_socket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
-
-    m_socket->connectToHost(host, port);
-
-    if (!m_socket->waitForConnected(5000)) {
-        qWarning() << "Failed to connect to server:" << m_socket->errorString();
-        delete m_socket;
-        m_socket = nullptr;
-        return;
-    }
-
-    qDebug() << "Connected to server" << host << "on port" << port;
-
-    PlayerNamePacket namePacket(playerName);
-    m_socket->write(namePacket.serialize());
 }
-
 
 void NetworkManager::setRole(Role role) {
     m_role = role;
 }
 
 void NetworkManager::onNewConnection() {
-    if (m_role != Server || !m_server) {
-        qWarning() << "Unexpected new connection";
-        return;
+    if (m_role == Server && m_server) {
+        QTcpSocket *clientSocket = m_server->nextPendingConnection();
+
+        connect(clientSocket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
+        connect(clientSocket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
+
+        qDebug() << "New connection, waiting for player name...";
     }
-
-    QTcpSocket *clientSocket = m_server->nextPendingConnection();
-    if (!clientSocket) {
-        qWarning() << "Null client socket received";
-        return;
-    }
-
-    connect(clientSocket, &QTcpSocket::readyRead, this, &NetworkManager::onDataReceived);
-    connect(clientSocket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
-
-    qDebug() << "New client connected, waiting for name...";
 }
-
 
 void NetworkManager::onDataReceived() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
 
     QByteArray data = senderSocket->readAll();
-    if (data.isEmpty()) {
-        qWarning() << "Received empty data packet!";
-        return;
-    }
-
     QDataStream stream(data);
+
     quint8 packetType;
     stream >> packetType;
 
-    switch (packetType) {
-    case Packet::Type::PlayerName: {
+    if (packetType == Packet::Type::PlayerName) {
         PlayerNamePacket namePacket;
-        if (!namePacket.deserialize(data)) {
-            qWarning() << "Invalid PlayerName packet received";
-            return;
-        }
+        namePacket.deserialize(data);
 
         QString playerName = namePacket.getPlayerName();
+
         if (m_usedNames.contains(playerName)) {
-            qWarning() << "Rejected duplicate name:" << playerName;
+            qDebug() << "Rejected duplicate name:" << playerName;
             senderSocket->disconnectFromHost();
             return;
         }
 
         m_playerNames[playerName] = senderSocket;
         m_usedNames.insert(playerName);
+
         qDebug() << "Player connected with name:" << playerName;
         emit playerConnected(senderSocket, playerName);
+
         emit playerCountChanged(m_playerNames.size());
 
         WaitToServerStartPacket waitToServerStartPacket;
         sendToClient(senderSocket, waitToServerStartPacket);
-
-        break;
-    }
-
-    case Packet::Type::WaitToServerStart: {
-        WaitToServerStartPacket waitPacket;
-        if (!waitPacket.deserialize(data)) {
-            qWarning() << "Invalid WaitToServerStart packet received";
-            return;
-        }
-
+    } else if (packetType == Packet::Type::WaitToServerStart) {
         m_state = WaitServerToStart;
         emit stateChanged(m_state);
 
         Widget::sceneData.menuManager->switchMenu("WaitingMenu");
-
-        break;
-    }
-
-    case Packet::Type::StartGame: {
+    } else if (packetType == Packet::Type::StartGame) {
         StartGamePacket startGamePacket;
-        if (!startGamePacket.deserialize(data)) {
-            qWarning() << "Invalid StartGame packet received";
-            return;
-        }
+        startGamePacket.deserialize(data);
 
         m_state = InGame;
+
         Widget::sceneData.game->loadMap(startGamePacket.getMapName());
         Widget::sceneData.game->setPlayers(startGamePacket.getPlayerNames());
-        break;
-    }
-
-    case Packet::Type::MapData: {
+    } else if (packetType == Packet::Type::MapData) {
         MapDataPacket mapDataPacket;
-        if (!mapDataPacket.deserialize(data)) {
-            qWarning() << "Invalid MapData packet received";
-            return;
-        }
+        mapDataPacket.deserialize(data);
 
         m_state = InGame;
+
         Widget::sceneData.game->loadMap(mapDataPacket.getMapName(), mapDataPacket.getTileData(), mapDataPacket.getCollisionData(), mapDataPacket.getPlayerStart());
         Widget::sceneData.game->setPlayers(mapDataPacket.getPlayerNames());
-        break;
-    }
-
-    case Packet::Type::PlayerPosition: {
+    } else if (packetType == Packet::Type::PlayerPosition) {
         PlayerPosPacket playerPosPacket;
-        if (!playerPosPacket.deserialize(data)) {
-            qWarning() << "Invalid PlayerPosition packet received";
-            return;
-        }
+        playerPosPacket.deserialize(data);
 
         Widget::sceneData.game->setPlayerPos(playerPosPacket.getPlayerName(), playerPosPacket.getPosition());
 
         if (m_role == Server) {
             sendToAll(playerPosPacket);
         }
-        break;
-    }
-
-    default:
-        qWarning() << "Invalid packet received, type:" << packetType;
+    } else {
+        qDebug() << "Invalid packet received, type:" << packetType;
     }
 
     emit dataReceived(senderSocket, data);
 }
-
 
 void NetworkManager::addServerPlayer(const QString &playerName)
 {
@@ -249,19 +176,17 @@ void NetworkManager::onDisconnected() {
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
 
-    QString playerName = m_playerNames.key(senderSocket, QString());
-    if (!playerName.isEmpty()) {
-        m_usedNames.remove(playerName);
-        m_playerNames.remove(playerName);
-    }
+    QString playerName = m_playerNames.key(senderSocket);
+    m_usedNames.remove(playerName);
+    m_playerNames.remove(playerName);
 
     senderSocket->deleteLater();
 
     qDebug() << "Player" << playerName << "disconnected";
     emit playerDisconnected(senderSocket);
+
     emit playerCountChanged(m_playerNames.size());
 }
-
 
 void NetworkManager::sendToAll(const Packet &packet) {
     QByteArray data = packet.serialize();
