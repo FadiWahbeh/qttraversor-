@@ -150,6 +150,10 @@ void NetworkManager::onDataReceived() {
         qDebug() << "Player connected with name:" << playerName;
         emit playerConnected(senderSocket, playerName);
         emit playerCountChanged(m_playerNames.size());
+
+        WaitToServerStartPacket waitToServerStartPacket;
+        sendToClient(senderSocket, waitToServerStartPacket);
+
         break;
     }
 
