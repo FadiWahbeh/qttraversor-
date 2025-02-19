@@ -41,17 +41,17 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     int playerX, playerY;
 
     stream >> type;
-    if (type != getType() || stream.status() != QDataStream::Ok)
-        return false;
+    //if (type != getType() || stream.status() != QDataStream::Ok)
+        //return false;
 
     stream >> name;
-    if (stream.status() != QDataStream::Ok)
-        return false;
+    //if (stream.status() != QDataStream::Ok)
+        //return false;
 
     qsizetype count;
     stream >> count;
-    if (stream.status() != QDataStream::Ok || count < 0)
-        return false;
+    //if (stream.status() != QDataStream::Ok || count < 0)
+        //return false;
 
     playerNames.clear();
     for (qsizetype i = 0; i < count; ++i) {
@@ -63,8 +63,8 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     }
 
     stream >> cols >> rows >> playerX >> playerY;
-    if (stream.status() != QDataStream::Ok || rows <= 0 || cols <= 0)
-        return false;
+    //if (stream.status() != QDataStream::Ok || rows <= 0 || cols <= 0)
+        //return false;
 
     playerStart = QPoint(playerX, playerY);
 
@@ -74,16 +74,16 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
             stream >> tileData[j][i];
-            if (stream.status() != QDataStream::Ok)
-                return false;
+            //if (stream.status() != QDataStream::Ok)
+                //return false;
         }
     }
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
             stream >> collisionData[j][i];
-            if (stream.status() != QDataStream::Ok)
-                return false;
+            //if (stream.status() != QDataStream::Ok)
+                //return false;
         }
     }
 
