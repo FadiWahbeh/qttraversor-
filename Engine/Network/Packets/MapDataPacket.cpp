@@ -68,8 +68,8 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
 
     playerStart = QPoint(playerX, playerY);
 
-    tileData.resize(rows, QVector<int>(cols, 0));
-    collisionData.resize(rows, QVector<int>(cols, 0));
+    tileData = QVector<QVector<int>>(cols, QVector<int>(rows, 1));
+    collisionData = QVector<QVector<int>>(cols, QVector<int>(rows, 1));
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
