@@ -21,13 +21,13 @@ bool PlayerNamePacket::deserialize(const QByteArray &data) {
     quint8 packetType;
     stream >> packetType;
 
-    if (packetType != getType() || stream.status() != QDataStream::Ok) {
-        return false;
-    }
+    //if (packetType != getType() || stream.status() != QDataStream::Ok) {
+        //return false;
+    //}
 
     stream >> m_playerName;
 
-    return stream.status() == QDataStream::Ok;
+    return true;
 }
 
 

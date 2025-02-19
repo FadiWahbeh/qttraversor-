@@ -24,14 +24,14 @@ bool PlayerPosPacket::deserialize(const QByteArray &data) {
     qreal x, y;
 
     stream >> packetType;
-    if (packetType != getType() || stream.status() != QDataStream::Ok) {
-        return false;
-    }
+    //if (packetType != getType() || stream.status() != QDataStream::Ok) {
+        //return false;
+    //}
 
     stream >> playerName >> x >> y;
-    if (stream.status() != QDataStream::Ok) {
-        return false;
-    }
+    //if (stream.status() != QDataStream::Ok) {
+        //return false;
+    //}
 
     position = QPointF(x, y);
     return true;
