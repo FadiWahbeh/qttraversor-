@@ -52,7 +52,9 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/dungeon_bottom_left.png"),         //7
         QPixmap(":/textures/maps/dungeon_bottom_right.png"),        //8
         QPixmap(":/textures/maps/dungeon_top_left.png"),            //9
-        QPixmap(":/textures/maps/dungeon_top_right.png")            //10
+        QPixmap(":/textures/maps/dungeon_top_right.png"),           //10
+        QPixmap(":/textures/maps/grass_1.png"),
+        QPixmap(":/textures/maps/dirt.png")
     };
 
     m_maps.insert("Map 1", { ":/levels/level1.txt",  textures, false});
@@ -97,7 +99,7 @@ void Game::update() {
             if (x != 0 || y != 0) {
                 int newX = m_currentPlayer->getPosition().x() + x;
                 int newY = m_currentPlayer->getPosition().y() + y;
-                if (m_currentMap->canMoveTo(newX, newY)) {
+                //if (m_currentMap->canMoveTo(newX, newY)) {
                     QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
                     centerCameraOnPlayer();
@@ -121,7 +123,7 @@ void Game::update() {
                             Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
                         }
                     }
-                }
+                //}
             }
         }
     }

@@ -20,6 +20,9 @@ SOURCES += \
     Engine/Widgets/Button.cpp \
     Game/Game.cpp \
     Game/Map.cpp \
+    Game/MapGenerator/DungeonProceduralGenerator.cpp \
+    Game/MapGenerator/ProceduralGenerationAlgorithms.cpp \
+    Game/MapGenerator/SimpleRandomWalkDungeonGenerator.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
@@ -65,6 +68,10 @@ HEADERS += \
     Engine/Widgets/Button.h \
     Game/Game.h \
     Game/Map.h \
+    Game/MapGenerator/DungeonProceduralGenerator.h \
+    Game/MapGenerator/ProceduralGenerationAlgorithms.h \
+    Game/MapGenerator/SimpleRandomWalkDungeonGenerator.h \
+    Game/MapGenerator/WallByteTypes.h \
     Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
