@@ -148,3 +148,20 @@ void CreatePartyMenu::resize() {
     backButton->setButtonPos(middle, backgroudMenuY + heightButton * 4 + offset * 3);
     backButton->setButtonSize(widthButton, heightButton);
 }
+
+void CreatePartyMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        startButton->setText("Start");
+        mapText->setText("Map");
+        difficultyText->setText("Difficulty");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        startButton->setText("Commencer");
+        mapText->setText("Carte");
+        difficultyText->setText("Difficulté");
+        backButton->setText("Retour");
+    }
+};

@@ -15,6 +15,7 @@ public:
 
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
 private:
     Button *settingsButton;

@@ -50,3 +50,5 @@ void SplashScreen::resize()
 {
     splashScreen->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 }
+
+void SplashScreen::changeLanguage(){};

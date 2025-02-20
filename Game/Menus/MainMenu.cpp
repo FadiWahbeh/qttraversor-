@@ -97,3 +97,19 @@ void MainMenu::resize() {
     exitButton->setButtonSize(widthButton, heightButton);
 }
 
+void MainMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        playSoloButton->setText("Solo");
+        playMultiButton->setText("Multiplayer");
+        tutoButton->setText("Tutorial");
+        exitButton->setText("Quit");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        playSoloButton->setText("Seul");
+        playMultiButton->setText("Multijoueur");
+        tutoButton->setText("Tutoriel");
+        exitButton->setText("Quitter");
+    }
+};

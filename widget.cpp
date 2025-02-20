@@ -21,11 +21,8 @@
 #include "Game/Menus/LoadMenu.h"
 #include "Game/Menus/CreatePartyMenu.h"
 #include "Game/Menus/JoinPartyMenu.h"
-<<<<<<< HEAD
 #include "Game/Menus/WaitingMenu.h"
-=======
 #include "Game/Menus/TutoMenu.h"
->>>>>>> 7cd8854 (modification du bouton about vers tuto, ajout des 2 textures pour le tuto en français et en anglais)
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -89,7 +86,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.menuManager = new MenuManager();
 
-    //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
     sceneData.menuManager->addMenu("MainMenu", new MainMenu());
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
@@ -104,20 +101,19 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("LoadMenu", new LoadMenu());
     sceneData.menuManager->addMenu("CreatePartyMenu", new CreatePartyMenu());
     sceneData.menuManager->addMenu("JoinPartyMenu", new JoinPartyMenu());
-<<<<<<< HEAD
     sceneData.menuManager->addMenu("WaitingMenu", new WaitingMenu());
-=======
     sceneData.menuManager->addMenu("TutoMenu", new TutoMenu());
->>>>>>> 7cd8854 (modification du bouton about vers tuto, ajout des 2 textures pour le tuto en français et en anglais)
 
-    //sceneData.menuManager->switchMenu("SplashScreen");
-    sceneData.menuManager->switchMenu("MainMenu");
+    sceneData.menuManager->switchMenu("SplashScreen");
+    //sceneData.menuManager->switchMenu("MainMenu");
 
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
 
     sceneData.game = new Game();
+
+    sceneData.language = "ENG";
 
     sceneData.view->resize(this->size());
     sceneData.view->show();

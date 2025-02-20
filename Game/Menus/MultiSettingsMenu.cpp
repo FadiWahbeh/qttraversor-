@@ -110,7 +110,21 @@ void MultiSettingsMenu::resize()
     joinPartyButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
     joinPartyButton->setButtonSize(widthButton, heightButton);
 
-
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);
 }
+
+void MultiSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        createPartyButton->setText("Create Party");
+        joinPartyButton->setText("Join Party");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        createPartyButton->setText("Créer partie");
+        joinPartyButton->setText("Rejoindre partie");
+        backButton->setText("Retour");
+    }
+};

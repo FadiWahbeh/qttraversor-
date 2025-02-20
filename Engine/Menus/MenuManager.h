@@ -26,6 +26,8 @@ public:
 
     void resizeMenus();
     void updateMenus();
+    void changeMenuLanguage();
+
 private:
     QMap<QString, Menu*> menus;
     Menu *currentMenu;

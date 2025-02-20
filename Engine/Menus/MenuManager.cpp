@@ -74,7 +74,16 @@ void MenuManager::updateMenus() {
             qWarning() << "Menu invalide (nullptr) détecté pour:" << it.key();
             continue;
         }
-
         it.value()->update();
+    }
+}
+
+void MenuManager::changeMenuLanguage(){
+    for (auto it = menus.begin(); it != menus.end(); ++it) {
+        if (!it.value()) {
+            qWarning() << "Menu invalide (nullptr) détecté pour:" << it.key();
+            continue;
+        }
+        it.value()->changeLanguage();
     }
 }

@@ -6,24 +6,17 @@
 
 #include <QPropertyAnimation>
 
-QString language = "fr_FR";
-
 TutoMenu::TutoMenu() : Menu() {
     setup();
 }
 
 void TutoMenu::setup() {
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    if (language == "fr_FR")
-    {
-        background->setTexture(":/Tuto/tuto_fr_FR.png");
-    }
-    else {
-        background->setTexture(":/Tuto/tuto_eng_ENG.png");
-    }
+
+    background->setTexture(":/Tuto/tuto_eng_ENG.png");
     addToGroup(background);
 
-    backButton = new Button("", 10, 10, 60, 60);
+    backButton = new Button("", 10, 10, 50, 50);
     backButton->setTexture(":/textures/checkbox_blue_crossed.png", ":/textures/checkbox_blue_crossed.png", ":/textures/checkbox_blue_crossed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
@@ -38,3 +31,14 @@ void TutoMenu::resize()
 {
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 }
+
+void TutoMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        background->setTexture(":/Tuto/tuto_eng_ENG.png");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        background->setTexture(":/Tuto/tuto_fr_FR.png");
+    }
+};
