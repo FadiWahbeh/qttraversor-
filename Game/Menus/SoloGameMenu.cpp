@@ -21,7 +21,7 @@ void SoloGameMenu::setup() {
     mapText = new Text("Map",0,0,20);
     addToGroup(mapText);
 
-    QStringList mapMultiChoiceOption = { "Map 1" };
+    QStringList mapMultiChoiceOption = { "Map 1", "Map 2", "Procedural" };
 
     mapMultiChoiceButton = new MultiChoiceButton(0,0,200,200, mapMultiChoiceOption);
     mapMultiChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
@@ -43,8 +43,7 @@ void SoloGameMenu::setup() {
     addToGroup(backButton);
 
     QObject::connect(startButton, &Button::clicked, [this]() {
-        qDebug() << "Lancement du jeu...";
-        Widget::sceneData.soundManager->playSound("start");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->closeMenu();
 
         Widget::sceneData.game->setPlayerName("local");
@@ -52,8 +51,7 @@ void SoloGameMenu::setup() {
         Widget::sceneData.game->setPlayers({"local"});
     });
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
-        qDebug() << "Retour au menu principal";
+    QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });

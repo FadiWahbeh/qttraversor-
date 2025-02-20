@@ -39,27 +39,27 @@ void PauseMenu::setup() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     QObject::connect(saveButton, &Button::clicked, []() {
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("InGameSaveMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.game->closePauseMenu();
     });
 
     QObject::connect(loadSaveButton, &Button::clicked, []() {
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("InGameLoadMenu");
     });
 
     QObject::connect(settingsButton, &Button::clicked, []() {
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
     });
 
     QObject::connect(mainMenuButton, &Button::clicked, []() {
-        Widget::sceneData.soundManager->playSound("click");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.game->unloadMap();
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });

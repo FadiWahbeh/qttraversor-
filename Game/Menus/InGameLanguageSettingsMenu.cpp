@@ -36,14 +36,12 @@ void InGameLanguageSettingsMenu::setup() {
     addItem(applyButton,2,0);
     addItem(backButton,3,0);
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
-        qDebug() << "Retour au menu principal";
+    QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameSettingsMenu");
     });
 
-    QObject::connect(applyButton, &Button::clicked, [this]() {
-        qDebug() << "Application des paramètres";
+    QObject::connect(applyButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.soundManager->playSound("level");
     });
@@ -72,10 +70,14 @@ void InGameLanguageSettingsMenu::resize()
 void InGameLanguageSettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {
-
+        languageText->setText("Language");
+        applyButton->setText("Apply");
+        backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-
+        languageText->setText("Langue");
+        applyButton->setText("Appliquer");
+        backButton->setText("Retour");
     }
 }

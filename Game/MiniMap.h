@@ -7,13 +7,13 @@
 
 class MiniMap : public QGraphicsItem {
 public:
-    MiniMap(int x, int y, QGraphicsItem *parent = nullptr);
+    MiniMap(QGraphicsItem *parent = nullptr);
 
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
     void loadMap(const QVector<QVector<int>> &collisionData, QPoint bossPosition, QPoint shopPosition, QPoint treasurePosition);
-    void updateMiniMap(QPoint playerPosition, QPoint miniMapPosition);
+    void updateMiniMap(QPoint playerPosition);
 
     int getMiniMapSize() { return m_miniMapSize; }
 
@@ -26,9 +26,11 @@ private:
     QPoint m_shopPosition;
     QPoint m_treasurePosition;
 
-    int m_mapWidth;
-    int m_mapHeight;
-    int m_miniMapSize = 200;
+    qreal m_offset;
+
+    qreal m_mapWidth;
+    qreal m_mapHeight;
+    qreal m_miniMapSize;
 };
 
 #endif // MINIMAP_H

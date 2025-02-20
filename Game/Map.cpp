@@ -28,11 +28,7 @@ Map::Map(const MapInfo &infos, QGraphicsItem *parent) :
 }
 
 QRectF Map::boundingRect() const {
-    if (m_mapInfos.procedural) {
-        return QRectF(0, 0, m_cols * m_cellWidth, m_rows * m_cellHeight);
-    } else {
-        return QRectF(0, 0, Widget::sceneData.width, Widget::sceneData.height);
-    }
+    return QRectF(0, 0, m_cols * m_cellWidth, m_rows * m_cellHeight);
 }
 
 void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
@@ -41,10 +37,13 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
 
     painter->setRenderHint(QPainter::SmoothPixmapTransform, false);
 
-    if (!m_mapInfos.procedural) {
-        m_cellWidth = std::round(static_cast<float>(Widget::sceneData.width) / static_cast<float>(m_cols));
-        m_cellHeight = std::round(static_cast<float>(Widget::sceneData.height) / static_cast<float>(m_rows));
-    }
+    //if (!m_mapInfos.procedural) {
+    //    m_cellWidth = std::round(static_cast<float>(Widget::sceneData.width) / static_cast<float>(m_cols));
+    //    m_cellHeight = std::round(static_cast<float>(Widget::sceneData.height) / static_cast<float>(m_rows));
+    //}
+
+    //m_cellWidth = Widget::sceneData.width / 20;
+    //m_cellHeight = Widget::sceneData.width / 20;
 
     for (int row = 0; row < m_rows; ++row) {
         for (int col = 0; col < m_cols; ++col) {
@@ -131,6 +130,22 @@ void Map::loadLevel() {
                     }
                     m_itemData.append(row);
                 }
+            } else if (id == "-spawn") {
+                qreal x = lineSplited[1].toInt();
+                qreal y = lineSplited[2].toInt();
+                m_playerStartPosition = QPoint(x, y);
+            } else if (id == "-boss") {
+                qreal x = lineSplited[1].toInt();
+                qreal y = lineSplited[2].toInt();
+                m_bossPosition = QPoint(x, y);
+            } else if (id == "-shop") {
+                qreal x = lineSplited[1].toInt();
+                qreal y = lineSplited[2].toInt();
+                m_shopPosition = QPoint(x, y);
+            } else if (id == "-treasure") {
+                qreal x = lineSplited[1].toInt();
+                qreal y = lineSplited[2].toInt();
+                m_treasurePosition = QPoint(x, y);
             }
         }
 
@@ -138,9 +153,6 @@ void Map::loadLevel() {
 
         m_rows = m_tileData.size();
         m_cols = m_tileData[0].size();
-
-        m_cellWidth = std::round(static_cast<float>(Widget::sceneData.width) / static_cast<float>(m_cols));
-        m_cellHeight = std::round(static_cast<float>(Widget::sceneData.height) / static_cast<float>(m_rows));
     }
 }
 

@@ -3,7 +3,7 @@
 #include <QPainter>
 #include <QDebug>
 
-Player::Player(int x, int y, int width, int height, QGraphicsItem *parent) : QGraphicsRectItem(0, 0, width, height, parent), deltaX(width), deltaY(height), direction(DOWN), animeFrame(0) {
+Player::Player(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent) : QGraphicsRectItem(0, 0, width, height, parent), deltaX(width), deltaY(height), direction(DOWN), animeFrame(0) {
     setX(x * width);
     setY(y * height);
 }

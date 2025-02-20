@@ -40,13 +40,11 @@ void LanguageSettingsMenu::setup() {
     addItem(backButton,3,0);
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
     QObject::connect(applyButton, &Button::clicked, [this]() {
-        qDebug() << "Application des paramètres";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.language = languageMultichoiceButton->getCurrentOption();
         Widget::sceneData.menuManager->changeMenuLanguage();

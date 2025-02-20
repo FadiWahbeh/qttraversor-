@@ -50,7 +50,7 @@ void JoinPartyMenu::setup() {
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 }

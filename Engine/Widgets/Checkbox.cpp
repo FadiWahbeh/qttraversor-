@@ -2,13 +2,15 @@
 
 #include <QGraphicsSceneMouseEvent>
 
-Checkbox::Checkbox(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent)
+Checkbox::Checkbox(qreal x, qreal y, qreal width, qreal height, bool value, QGraphicsItem *parent)
     : QGraphicsRectItem(parent), checked(false) {
     setPos(x, y);
     setRect(0, 0, width, height);
 
     brush.setColor(Qt::white);
     setBrush(brush);
+
+
 }
 
 void Checkbox::setTexture(const QString &checkboxTexturePath, const QString &activeCheckboxTexturePath)
@@ -85,24 +87,28 @@ bool Checkbox::isChecked() const {
     return checked;
 }
 
+void Checkbox::setCheckbox(bool value) {
+    checked = value;
+    if (checked)
+    {
+        if (!activeCheckboxTexture.isNull())
+        {
+            brush.setTexture(activeCheckboxTexture);
+        }
+    }
+    else
+    {
+        if (!checkboxTexture.isNull())
+        {
+            brush.setTexture(checkboxTexture);
+        }
+    }
+    emit toggled(checked);
+    update();
+}
+
 void Checkbox::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     if (rect().contains(event->pos())) {
-        checked = !checked;
-        if (checked)
-        {
-            if (!activeCheckboxTexture.isNull())
-            {
-                brush.setTexture(activeCheckboxTexture);
-            }
-        }
-        else
-        {
-            if (!checkboxTexture.isNull())
-            {
-                brush.setTexture(checkboxTexture);
-            }
-        }
-        emit toggled(checked);
-        update();
+        setCheckbox(!checked);
     }
 }

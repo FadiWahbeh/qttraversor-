@@ -56,8 +56,7 @@ void ControlSettingsMenu::setup() {
     addItem(backButton,4,0);
 
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
-        qDebug() << "Retour au menu principal";
+    QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
