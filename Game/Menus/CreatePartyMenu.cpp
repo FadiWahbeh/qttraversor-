@@ -96,7 +96,7 @@ void CreatePartyMenu::setup() {
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("MultiSettingsMenu");
     });
 
     QObject::connect(Widget::sceneData.networkManager, &NetworkManager::playerCountChanged, [this](int playerCount) {

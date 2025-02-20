@@ -22,6 +22,13 @@
 #include "Game/Menus/CreatePartyMenu.h"
 #include "Game/Menus/JoinPartyMenu.h"
 #include "Game/Menus/WaitingMenu.h"
+#include "Game/Menus/InGameSettingsMenu.h"
+#include "Game/Menus/InGameSoundSettingsMenu.h"
+#include "Game/Menus/InGameDisplaySettingsMenu.h"
+#include "Game/Menus/InGameSaveMenu.h"
+#include "Game/Menus/InGameLoadMenu.h"
+#include "Game/Menus/InGameControlSettingsMenu.h"
+#include "Game/Menus/InGameLanguageSettingsMenu.h"
 #include "Game/Menus/TutoMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
@@ -32,6 +39,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Widget)
 {
+
+
     ui->setupUi(this);
 
     InputManager::instance();
@@ -102,6 +111,13 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("CreatePartyMenu", new CreatePartyMenu());
     sceneData.menuManager->addMenu("JoinPartyMenu", new JoinPartyMenu());
     sceneData.menuManager->addMenu("WaitingMenu", new WaitingMenu());
+    sceneData.menuManager->addMenu("InGameSettingsMenu", new InGameSettingsMenu());
+    sceneData.menuManager->addMenu("InGameSoundSettingsMenu", new InGameSoundSettingsMenu());
+    sceneData.menuManager->addMenu("InGameDisplaySettingsMenu", new InGameDisplaySettingsMenu());
+    sceneData.menuManager->addMenu("InGameSaveMenu", new InGameSaveMenu());
+    sceneData.menuManager->addMenu("InGameLoadMenu", new InGameLoadMenu());
+    sceneData.menuManager->addMenu("InGameControlSettingsMenu", new InGameControlSettingsMenu());
+    sceneData.menuManager->addMenu("InGameLanguageSettingsMenu", new InGameLanguageSettingsMenu());
     sceneData.menuManager->addMenu("TutoMenu", new TutoMenu());
 
     sceneData.menuManager->switchMenu("SplashScreen");
@@ -157,7 +173,9 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
 
         sceneData.menuManager->resizeMenus();
     //}
+
 }
+
 
 Widget::~Widget()
 {

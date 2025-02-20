@@ -37,6 +37,9 @@ public:
     void closePauseMenu();
 
 private:
+
+    QPointF m_lastCameraPos;
+
     void centerCameraOnPlayer();
 
     QMap<QString, MapInfo> m_maps;
