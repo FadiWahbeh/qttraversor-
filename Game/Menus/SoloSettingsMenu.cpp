@@ -87,3 +87,18 @@ void SoloSettingsMenu::resize()
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);
 }
+
+void SoloSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        newGameButton->setText("Create Game");
+        loadSaveButton->setText("Load Game");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        newGameButton->setText("Créer une partie");
+        loadSaveButton->setText("Charger partie");
+        backButton->setText("Retour");
+    }
+};

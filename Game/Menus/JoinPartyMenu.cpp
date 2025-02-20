@@ -98,3 +98,18 @@ void JoinPartyMenu::resize() {
     backButton->setButtonPos(middle, backgroudMenuY + heightButton * 2 + offset * 2);
     backButton->setButtonSize(widthButton, heightButton);
 }
+
+void JoinPartyMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        playerName->setText("Player Name");
+        joinButton->setText("Join");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        playerName->setText("Nom joueur");
+        joinButton->setText("Rejoindre");
+        backButton->setText("Retour");
+    }
+};

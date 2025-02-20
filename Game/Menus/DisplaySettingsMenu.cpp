@@ -101,3 +101,20 @@ void DisplaySettingsMenu::resize() {
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
     backButton->setButtonSize(widthButton, heightButton);
 }
+
+void DisplaySettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        fullscreenText->setText("Fullscreen");
+        resolutionText->setText("Map");
+        applyButton->setText("Resolution");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        fullscreenText->setText("Pleine écran");
+        resolutionText->setText("Résolution");
+        applyButton->setText("Apply");
+        backButton->setText("Retour");
+    }
+}

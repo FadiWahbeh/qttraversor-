@@ -14,6 +14,7 @@ public:
     virtual void setup() = 0;
     virtual void resize() = 0;
     virtual void update();
+    virtual void changeLanguage() = 0;
     void clear();
 };
 

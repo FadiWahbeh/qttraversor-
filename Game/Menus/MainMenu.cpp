@@ -35,10 +35,10 @@ void MainMenu::setup() {
     playMultiButton->setCornerRadius(15);
     addToGroup(playMultiButton);
 
-    aboutButton = new Button("About", middle, (heightButton + 5) * 3, widthButton, heightButton);
-    aboutButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
-    aboutButton->setCornerRadius(15);
-    addToGroup(aboutButton);
+    tutoButton = new Button("Tuto", middle, (heightButton + 5) * 3, widthButton, heightButton);
+    tutoButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
+    tutoButton->setCornerRadius(15);
+    addToGroup(tutoButton);
 
     exitButton = new Button("Quit", middle, (heightButton + 5) * 4, widthButton, heightButton);
     exitButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
@@ -64,6 +64,12 @@ void MainMenu::setup() {
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
+    QObject::connect(tutoButton, &Button::clicked, []() {
+        qDebug() << "Ouvrir le tuto";
+        Widget::sceneData.soundManager->playSound("rclick");
+        Widget::sceneData.menuManager->switchMenu("TutoMenu");
+    });
+
     QObject::connect(exitButton, &Button::clicked, []() {
         qDebug() << "Quitter le jeu";
         Widget::sceneData.soundManager->playSound("rclick");
@@ -84,10 +90,26 @@ void MainMenu::resize() {
     playMultiButton->setButtonPos(middle, (heightButton + 5) * 2);
     playMultiButton->setButtonSize(widthButton, heightButton);
 
-    aboutButton->setButtonPos(middle, (heightButton + 5) * 3);
-    aboutButton->setButtonSize(widthButton, heightButton);
+    tutoButton->setButtonPos(middle, (heightButton + 5) * 3);
+    tutoButton->setButtonSize(widthButton, heightButton);
 
     exitButton->setButtonPos(middle, (heightButton + 5) * 4);
     exitButton->setButtonSize(widthButton, heightButton);
 }
 
+void MainMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        playSoloButton->setText("Solo");
+        playMultiButton->setText("Multiplayer");
+        tutoButton->setText("Tutorial");
+        exitButton->setText("Quit");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        playSoloButton->setText("Seul");
+        playMultiButton->setText("Multijoueur");
+        tutoButton->setText("Tutoriel");
+        exitButton->setText("Quitter");
+    }
+};

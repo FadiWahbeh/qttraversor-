@@ -22,6 +22,7 @@
 #include "Game/Menus/CreatePartyMenu.h"
 #include "Game/Menus/JoinPartyMenu.h"
 #include "Game/Menus/WaitingMenu.h"
+#include "Game/Menus/TutoMenu.h"
 
 #include "Engine/Menus/SplashScreen.h"
 
@@ -85,7 +86,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.menuManager = new MenuManager();
 
-    //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
     sceneData.menuManager->addMenu("MainMenu", new MainMenu());
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
@@ -101,15 +102,18 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("CreatePartyMenu", new CreatePartyMenu());
     sceneData.menuManager->addMenu("JoinPartyMenu", new JoinPartyMenu());
     sceneData.menuManager->addMenu("WaitingMenu", new WaitingMenu());
+    sceneData.menuManager->addMenu("TutoMenu", new TutoMenu());
 
-    //sceneData.menuManager->switchMenu("SplashScreen");
-    sceneData.menuManager->switchMenu("MainMenu");
+    sceneData.menuManager->switchMenu("SplashScreen");
+    //sceneData.menuManager->switchMenu("MainMenu");
 
     //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
 
     sceneData.game = new Game();
+
+    sceneData.language = "ENG";
 
     sceneData.view->resize(this->size());
     sceneData.view->show();

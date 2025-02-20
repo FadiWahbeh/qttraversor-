@@ -48,6 +48,7 @@ SOURCES += \
     Engine/Widgets/TextInput.cpp \
     Game/Menus/WaitingMenu.cpp \
     Game/MiniMap.cpp \
+    Game/Menus/TutoMenu.cpp \
     Game/Player.cpp \
     main.cpp \
     widget.cpp
@@ -96,6 +97,8 @@ HEADERS += \
     Engine/Widgets/TextInput.h \
     Game/Menus/WaitingMenu.h \
     Game/MiniMap.h \
+    Game/Menus/TutoMenu.h \
+    Game/Menus/test.h \
     Game/Player.h \
     widget.h
 

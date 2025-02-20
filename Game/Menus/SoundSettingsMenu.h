@@ -14,14 +14,15 @@ public:
 
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
+private:
     Panel *background;
     Panel *backgroundMenu;
 
     Text *gameSoundText;
     Text *musicText;
     Text *soundEffectText;
-
 
     //Text *gameSoundValue;
     //Text *musicValue;

@@ -126,3 +126,20 @@ void SoundSettingsMenu::resize()
     backButton->setButtonSize(widthButton, heightButton);
 
 }
+
+void SoundSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        gameSoundText->setText("Game Sound");
+        musicText->setText("Music");
+        soundEffectText->setText("Sound Effect");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        gameSoundText->setText("Son Game");
+        musicText->setText("Musique");
+        soundEffectText->setText("Effet son");
+        backButton->setText("Retour");
+    }
+};
