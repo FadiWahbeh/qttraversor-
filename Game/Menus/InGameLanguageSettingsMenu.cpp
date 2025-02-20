@@ -44,14 +44,12 @@ void InGameLanguageSettingsMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
-        qDebug() << "Retour au menu principal";
+    QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameSettingsMenu");
     });
 
-    QObject::connect(applyButton, &Button::clicked, [this]() {
-        qDebug() << "Application des paramètres";
+    QObject::connect(applyButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.soundManager->playSound("level");
     });

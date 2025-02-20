@@ -68,8 +68,7 @@ void MultiSettingsMenu::setup() {
     addToGroup(mapLevelText);*/
 
     QObject::connect(createPartyButton, &Button::clicked, []() {
-        qDebug() << "Création de la partie";
-        Widget::sceneData.soundManager->playSound("start");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.networkManager->setRole(NetworkManager::Server);
         Widget::sceneData.networkManager->startServer(12345);
 
@@ -77,13 +76,11 @@ void MultiSettingsMenu::setup() {
     });
 
     QObject::connect(joinPartyButton, &Button::clicked, []() {
-        qDebug() << "Connexion à la partie";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("JoinPartyMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });

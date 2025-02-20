@@ -14,7 +14,9 @@ void SoundManager::addSound(const QString &id, const QString &resourcePath, Soun
     if (!soundMap.contains(id)) {
         QSoundEffect *sound = new QSoundEffect(this);
 
-        sound->setSource(QUrl::fromLocalFile(resourcePath));
+        QUrl soundUrl = (resourcePath.startsWith(":/")) ? QUrl("qrc" + resourcePath) : QUrl::fromLocalFile(resourcePath);
+
+        sound->setSource(soundUrl);
         sound->setVolume(categoryVolumes[category]);
 
         connect(sound, &QSoundEffect::statusChanged, this, [=]() {
@@ -65,7 +67,9 @@ void SoundManager::startBackgroundMusic(const QString &id, const QString &resour
         return;
     }
 
-    backgroundMusic->setSource(QUrl::fromLocalFile(resourcePath));
+    QUrl soundUrl = (resourcePath.startsWith(":/")) ? QUrl("qrc" + resourcePath) : QUrl::fromLocalFile(resourcePath);
+
+    backgroundMusic->setSource(soundUrl);
     backgroundMusic->setLoopCount(QSoundEffect::Infinite);
     backgroundMusic->setVolume(categoryVolumes[Music]);
     backgroundMusic->play();

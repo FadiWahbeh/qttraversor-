@@ -43,6 +43,15 @@ void MultiChoiceButton::setTexture(const QString &middleTexturePath, const QStri
     }
 }
 
+void MultiChoiceButton::setOption(QString option) {
+    if (options.isEmpty()) return;
+
+    if (options.contains(option)) {
+        currentIndex = options.indexOf(option);
+        emit optionChanged(options[currentIndex]);
+    }
+}
+
 void MultiChoiceButton::setItemPosition(qreal x, qreal y)
 {
     QGraphicsItem::setPos(x, y);

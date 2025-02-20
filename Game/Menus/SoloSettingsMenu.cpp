@@ -45,19 +45,16 @@ void SoloSettingsMenu::setup() {
     addToGroup(backButton);
 
     QObject::connect(newGameButton, &Button::clicked, []() {
-        qDebug() << "Choix des paramètres de partie";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SoloGameMenu");
     });
 
     QObject::connect(loadSaveButton, &Button::clicked, []() {
-        qDebug() << "Charger une sauvegarde";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("LoadMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("MainMenu");
     });

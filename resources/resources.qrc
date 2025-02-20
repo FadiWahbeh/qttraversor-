@@ -1,17 +1,5 @@
 <RCC>
     <qresource prefix="/">
-        <file>textures/grass.png</file>
-        <file>textures/water.png</file>
-        <file>textures/wall.png</file>
-        <file>textures/engrenage.png</file>
-        <file>textures/oui.png</file>
-        <file>textures/engrenage_sombre.png</file>
-        <file>textures/nuage.png</file>
-        <file>textures/background_panel.png</file>
-        <file>textures/nuage_button.png</file>
-        <file>textures/gris.png</file>
-        <file>textures/gris_clair.jpg</file>
-        <file>textures/gris_plus_clair.png</file>
         <file>textures/button.png</file>
         <file>textures/button_pressed.png</file>
         <file>textures/broken_button.png</file>
@@ -23,9 +11,6 @@
         <file>textures/gear.png</file>
         <file>textures/splash_screen.png</file>
         <file>textures/background.png</file>
-        <file>sounds/click.wav</file>
-        <file>sounds/fire.wav</file>
-        <file>sounds/water.wav</file>
         <file>levels/level1.txt</file>
         <file>textures/maps/grass_1.png</file>
         <file>textures/maps/grass_top_1.png</file>
@@ -61,7 +46,6 @@
         <file>textures/maps/dungeon_bottom_right.png</file>
         <file>textures/maps/dungeon_top_left.png</file>
         <file>textures/maps/dungeon_top_right.png</file>
-        <file>textures/player.png</file>
         <file>Tuto/tuto_eng_ENG.png</file>
         <file>Tuto/tuto_fr_FR.png</file>
         <file>textures/players/player_0_down_0.png</file>
@@ -112,5 +96,18 @@
         <file>textures/players/player_3_up_0.png</file>
         <file>textures/players/player_3_up_1.png</file>
         <file>textures/players/player_3_up_2.png</file>
+        <file>sounds/rclick.wav</file>
+        <file>sounds/background.wav</file>
+        <file>textures/maps/grass_2_bottom.png</file>
+        <file>textures/maps/grass_2_full_1.png</file>
+        <file>textures/maps/grass_2_full_2.png</file>
+        <file>textures/maps/grass_2_left.png</file>
+        <file>textures/maps/grass_2_left_bottom.png</file>
+        <file>textures/maps/grass_2_left_top.png</file>
+        <file>textures/maps/grass_2_right.png</file>
+        <file>textures/maps/grass_2_right_bottom.png</file>
+        <file>textures/maps/grass_2_right_top.png</file>
+        <file>textures/maps/grass_2_top.png</file>
+        <file>levels/level2.txt</file>
     </qresource>
 </RCC>

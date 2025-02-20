@@ -24,10 +24,6 @@ private:
     Text *musicText;
     Text *soundEffectText;
 
-    //Text *gameSoundValue;
-    //Text *musicValue;
-    //Text *soundEffectValue;
-
     Button *gameSoundButton;
     Button *musicButton;
     Button *soundEffectButton;
@@ -36,7 +32,5 @@ private:
     Slider *gameSoundSlider;
     Slider *musicSlider;
     Slider *soundEffectSlider;
-
-    void setupConnections();
 };
 #endif // SOUNDSETTINGSMENU_H

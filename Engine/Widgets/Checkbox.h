@@ -12,13 +12,15 @@ class Checkbox : public QObject, public QGraphicsRectItem, public Item {
     Q_OBJECT
 
 public:
-    Checkbox(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
+    Checkbox(qreal x, qreal y, qreal width, qreal height, bool value = false, QGraphicsItem *parent = nullptr);
     bool isChecked() const;
 
     void setTexture(const QString &checkboxTexturePath, const QString &activeCheckboxTexturePath);
 
     void setItemPosition(qreal x, qreal y) override;
     void setItemSize(qreal width, qreal height) override;
+
+    void setCheckbox(bool value);
 
 signals:
     void toggled(bool checked);

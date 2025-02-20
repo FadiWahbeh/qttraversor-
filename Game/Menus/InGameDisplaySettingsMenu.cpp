@@ -31,6 +31,7 @@ void InGameDisplaySettingsMenu::setup() {
 
     fullscreenCheckbox = new Checkbox(middle * 1.5, backgroudMenuY + offset, heightButton/2.5, heightButton/2.5);
     fullscreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
+    fullscreenCheckbox->setCheckbox(Widget::sceneData.settings->value("application/fullscreen", false).toBool());
     addToGroup(fullscreenCheckbox);
 
     resolutionText = new Text("Resolution", middle, backgroudMenuY + offset + heightButton + offset/2, 16);
@@ -39,6 +40,7 @@ void InGameDisplaySettingsMenu::setup() {
     QStringList resolutionOptions = { "720x480", "1280x720", "1920x1080", "2560x1440" };
     resolutionChoiceButton = new MultiChoiceButton(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2, widthButton/2, heightButton/2, resolutionOptions);
     resolutionChoiceButton->setTexture(":/textures/button.png", ":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
+    resolutionChoiceButton->setOption(Widget::sceneData.settings->value("application/resolution", "720x480").toString());
     addToGroup(resolutionChoiceButton);
 
     applyButton = new Button("Apply", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
@@ -52,13 +54,11 @@ void InGameDisplaySettingsMenu::setup() {
     addToGroup(backButton);
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameSettingsMenu");
     });
 
     QObject::connect(applyButton, &Button::clicked, [this]() {
-        qDebug() << "Application des paramètres";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::setResolution(fullscreenCheckbox->isChecked(), resolutionChoiceButton->getCurrentOption());
         Widget::sceneData.scene->setSceneRect( Widget::sceneData.game->getCurrentMap()->boundingRect());

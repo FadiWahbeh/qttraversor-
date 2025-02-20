@@ -24,13 +24,13 @@ class Player : public QObject, public QGraphicsRectItem {
     Q_OBJECT
 
 public:
-    explicit Player(int x, int y, int width, int height, QGraphicsItem *parent = nullptr);
+    explicit Player(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
 
     void setPosition(QPointF position);
     QPointF getPosition();
 
-    int getDeltaX() { return deltaX; }
-    int getDeltaY() { return deltaY; }
+    qreal getDeltaX() { return deltaX; }
+    qreal getDeltaY() { return deltaY; }
 
     void setPlayerTextures(const QMap<Direction, QVector<QPixmap>>& textures);
 
@@ -38,12 +38,12 @@ protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
-    int deltaX;
-    int deltaY;
+    qreal deltaX;
+    qreal deltaY;
 
     Direction direction;
 
-    int animeFrame;
+    qreal animeFrame;
     QMap<Direction, QVector<QPixmap>> sprites;
 };
 

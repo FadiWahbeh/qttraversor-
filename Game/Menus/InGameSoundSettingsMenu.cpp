@@ -76,7 +76,7 @@ void InGameSoundSettingsMenu::setup() {
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameSettingsMenu");
     });
 }
 

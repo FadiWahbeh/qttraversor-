@@ -25,6 +25,8 @@ public:
 
     const QString& getCurrentOption();
 
+    void setOption(QString option);
+
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 

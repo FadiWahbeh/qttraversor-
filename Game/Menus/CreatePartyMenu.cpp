@@ -43,7 +43,7 @@ void CreatePartyMenu::setup() {
     mapText = new Text("Map", middle, backgroudMenuY + offset + heightButton + offset, 16);
     addToGroup(mapText);
 
-    QStringList mapMultiChoiceOption = { "Map 1", "Procedural" };
+    QStringList mapMultiChoiceOption = { "Map 1", "Map 1", "Procedural" };
 
     mapMultiChoiceButton = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + 2 * offset + heightButton, widthButton * 1/2, heightButton * 1/2, mapMultiChoiceOption);
     mapMultiChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
@@ -96,12 +96,11 @@ void CreatePartyMenu::setup() {
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("MultiSettingsMenu");
     });
 
     QObject::connect(Widget::sceneData.networkManager, &NetworkManager::playerCountChanged, [this](int playerCount) {
-        qDebug() << "Nombre de joueurs connectés :" << playerCount;
-
         connectedPlayerCount->setText(QString::number(playerCount) + "/4");
     });
 }

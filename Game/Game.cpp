@@ -39,7 +39,7 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         };
     }
 
-    QVector<QPixmap> textures = {
+    QVector<QPixmap> setTextures_1 = {
         QPixmap(":/textures/maps/grass_1.png"),                     //0
 
         QPixmap(":/textures/maps/grass_top_1.png"),                 //1
@@ -70,6 +70,21 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/water.png")                        //22
     };
 
+    QVector<QPixmap> setTextures_2 = {
+        QPixmap(":/textures/maps/grass_2_full_1.png"),              //0
+
+        QPixmap(":/textures/maps/grass_2_top.png"),                 //1
+        QPixmap(":/textures/maps/grass_2_right.png"),               //2
+        QPixmap(":/textures/maps/grass_2_bottom.png"),              //3
+        QPixmap(":/textures/maps/grass_2_right_bottom.png"),        //4
+        QPixmap(":/textures/maps/grass_2_right_top.png"),           //5
+        QPixmap(":/textures/maps/grass_2_left_top.png"),            //6
+        QPixmap(":/textures/maps/grass_2_left_bottom.png"),         //7
+        QPixmap(":/textures/maps/grass_2_left.png"),                //8
+
+        QPixmap(":/textures/maps/grass_2_full_2.png")               //9
+    };
+
     QVector<QPixmap> rogue_like_textures = {
         QPixmap(":/textures/maps/brick.png"),                       //0
         QPixmap(":/textures/maps/black.png"),                       //1
@@ -87,10 +102,11 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/dirt.png")                         //12
     };
 
-    m_maps.insert("Map 1", { ":/levels/level1.txt",  textures, false});
+    m_maps.insert("Map 1", { ":/levels/level1.txt",  setTextures_1, false});
+    m_maps.insert("Map 2", { ":/levels/level2.txt",  setTextures_2, false});
     m_maps.insert("Procedural", { "",  rogue_like_textures, true});
 
-    m_miniMap = new MiniMap(Widget::sceneData.width - 160, 10);
+    m_miniMap = new MiniMap();
 
     connect(&m_updateTimer, &QTimer::timeout, this, &Game::update);
     m_updateTimer.start(32);
@@ -108,19 +124,12 @@ Game::~Game() {
 void Game::closePauseMenu() {
     m_pauseMenu = false;
     Widget::sceneData.menuManager->disableOverlay();
-
-    //Widget::sceneData.view->centerOn(m_lastCameraPos);
 }
 
 void Game::update() {
     if (InputManager::instance().isKeyPressed(Qt::Key_Escape)) {
-        //m_lastCameraPos = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
         m_pauseMenu = true;
-        Widget::sceneData.menuManager->enableOverlay("PauseMenu");
-
-        /*QTimer::singleShot(50, [this]() {
-            Widget::sceneData.view->centerOn(m_lastCameraPos);
-        });*/
+        Widget::sceneData.menuManager->switchMenu("PauseMenu");
     }
 
     if (m_currentMap && !m_pauseMenu && m_canMove) {
@@ -143,11 +152,7 @@ void Game::update() {
 
                     Widget::sceneData.menuManager->resizeMenus();
 
-                    QPointF topLeft = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().topLeft());
-                    float offsetX = topLeft.x() + Widget::sceneData.view->viewport()->width() - m_miniMap->boundingRect().width() - 10;
-                    float offsetY = topLeft.y() + 10;
-
-                    m_miniMap->updateMiniMap(pos, QPoint(offsetX, offsetY));
+                    m_miniMap->updateMiniMap(pos);
 
                     m_canMove = false;
                     m_moveCooldownTimer.start(180);
@@ -174,6 +179,7 @@ void Game::setPlayers(const QVector<QString>& names) {
 
         if (names[i] == m_playerName) {
             m_currentPlayer = m_players[names[i]];
+            centerCameraOnPlayer();
         }
     }
 }
@@ -200,9 +206,11 @@ void Game::loadMap(const QString& name) {
 
     Widget::sceneData.scene->addItem(m_currentMap);
 
-    if (m_currentMap->getMapInfos().procedural) {
-        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
-        Widget::sceneData.scene->addItem(m_miniMap);
+    m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
+    Widget::sceneData.scene->addItem(m_miniMap);
+
+    if (m_currentPlayer) {
+        m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
     }
 
     Widget::sceneData.scene->setSceneRect(m_currentMap->boundingRect());
@@ -215,9 +223,11 @@ void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, c
 
     Widget::sceneData.scene->addItem(m_currentMap);
 
-    if (m_currentMap->getMapInfos().procedural) {
-        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
-        Widget::sceneData.scene->addItem(m_miniMap);
+    m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
+    Widget::sceneData.scene->addItem(m_miniMap);
+
+    if (m_currentPlayer) {
+        m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
     }
 
     Widget::sceneData.scene->setSceneRect(QRect(0, 0, m_currentMap->boundingRect().x(), m_currentMap->boundingRect().y()));
@@ -226,14 +236,19 @@ void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, c
 void Game::unloadMap() {
     if (m_currentMap) {
         Widget::sceneData.scene->removeItem(m_currentMap);
-        delete m_currentMap;
-        m_currentMap = nullptr;
     }
     if (m_miniMap) {
         Widget::sceneData.scene->removeItem(m_miniMap);
-        delete m_miniMap;
-        m_miniMap = nullptr;
     }
+
+    for (const QString& name : m_players.keys()) {
+        Widget::sceneData.scene->removeItem(m_players[name]);
+    }
+
+    m_players.clear();
+
+    Widget::sceneData.networkManager->resetNetwork();
+
     Widget::sceneData.scene->setSceneRect(QRect(0, 0, Widget::sceneData.width, Widget::sceneData.height));
     Widget::sceneData.view->centerOn(0, 0);
     Widget::sceneData.menuManager->resizeMenus();

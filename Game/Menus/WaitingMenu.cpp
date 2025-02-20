@@ -19,7 +19,7 @@ void WaitingMenu::setup() {
 }
 
 void WaitingMenu::resize() {
-    //background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void WaitingMenu::changeLanguage(){

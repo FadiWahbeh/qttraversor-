@@ -30,6 +30,8 @@ public:
 
     void addServerPlayer(const QString &playerName);
 
+    void resetNetwork();
+
     const QVector<QString> getPlayerNames() { return m_playerNames.keys(); }
 
     const State& getState() { return m_state; }

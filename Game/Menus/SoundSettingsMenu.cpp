@@ -79,11 +79,6 @@ void SoundSettingsMenu::setup() {
     });
 }
 
-void SoundSettingsMenu::setupConnections() {
-    // Connexion du slider Game Sound
-
-}
-
 void SoundSettingsMenu::resize()
 {
     int widthButton = Widget::sceneData.width/3;

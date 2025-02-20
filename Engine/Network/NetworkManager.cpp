@@ -218,3 +218,36 @@ void NetworkManager::sendToClient(QTcpSocket *client, const Packet &packet) {
         client->flush();
     }
 }
+
+void NetworkManager::resetNetwork() {
+    qDebug() << "Resetting network...";
+
+    if (m_role == Server) {
+        if (m_server) {
+            for (QTcpSocket *client : m_playerNames.values()) {
+                if (client) {
+                    client->disconnectFromHost();
+                    client->deleteLater();
+                }
+            }
+            m_playerNames.clear();
+            m_usedNames.clear();
+
+            m_server->close();
+            delete m_server;
+            m_server = nullptr;
+        }
+    } else if (m_role == Client) {
+        if (m_socket) {
+            m_socket->disconnectFromHost();
+            m_socket->deleteLater();
+            m_socket = nullptr;
+        }
+    }
+
+    m_role = Client;
+    m_state = WaitingPlayers;
+
+    qDebug() << "Network reset complete.";
+}
+

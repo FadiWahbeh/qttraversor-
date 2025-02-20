@@ -46,32 +46,26 @@ void MainMenu::setup() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
-        qDebug() << "Lancer le jeu en Solo";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
     });
 
-
     QObject::connect(playMultiButton, &Button::clicked, []() {
-        qDebug() << "Lancer le jeu en Multi";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("MultiSettingsMenu");
     });
 
     QObject::connect(settingsButton, &Button::clicked, []() {
-        qDebug() << "Ouvrir les paramètres";
-        Widget::sceneData.soundManager->playSound("engrenage");
+        Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
     });
 
     QObject::connect(tutoButton, &Button::clicked, []() {
-        qDebug() << "Ouvrir le tuto";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("TutoMenu");
     });
 
     QObject::connect(exitButton, &Button::clicked, []() {
-        qDebug() << "Quitter le jeu";
         Widget::sceneData.soundManager->playSound("rclick");
         QApplication::quit();
     });

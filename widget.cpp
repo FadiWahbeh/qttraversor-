@@ -77,17 +77,9 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.soundManager = new SoundManager();
 
-    sceneData.soundManager->addSound("water", "../../resources/sounds/water.wav", SoundManager::Effect);
-    sceneData.soundManager->addSound("fire", "../../resources/sounds/fire.wav", SoundManager::Effect);
-    sceneData.soundManager->addSound("click", "../../resources/sounds/click.wav", SoundManager::Effect);
+    sceneData.soundManager->addSound("rclick", ":/sounds/rclick.wav", SoundManager::Effect);
 
-    sceneData.soundManager->addSound("beep", "../../resources/sounds/beep.wav", SoundManager::Effect);
-
-    sceneData.soundManager->addSound("engrenage", "../../resources/sounds/engrenage.wav", SoundManager::Effect);
-    sceneData.soundManager->addSound("rclick", "../../resources/sounds/rclick.wav", SoundManager::Effect);
-    sceneData.soundManager->addSound("start", "../../resources/sounds/game_start.wav", SoundManager::Effect);
-
-    sceneData.soundManager->startBackgroundMusic("background", "../../resources/sounds/background.wav");
+    sceneData.soundManager->startBackgroundMusic("background", ":/sounds/background.wav");
 
 
     sceneData.menuManager = new MenuManager();
@@ -144,17 +136,14 @@ void Widget::setResolution(bool fullscreen, const QString &resolution) {
     }
 
     QPair<int, int> newSize = sceneData.resolutions[resolution];
-    //QSize currentSize = sceneData.widget->size();
-    //if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
-        sceneData.widget->setFixedSize(newSize.first, newSize.second); // setFixedSize or resize
-        sceneData.width = newSize.first;
-        sceneData.height = newSize.second;
 
-        sceneData.settings->setValue("application/resolution", resolution);
+    sceneData.widget->setFixedSize(newSize.first, newSize.second);
+    sceneData.width = newSize.first;
+    sceneData.height = newSize.second;
 
-        sceneData.menuManager->resizeMenus();
-    //}
+    sceneData.settings->setValue("application/resolution", resolution);
 
+    sceneData.menuManager->resizeMenus();
 }
 
 

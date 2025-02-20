@@ -1,8 +1,14 @@
 #include "MiniMap.h"
+
 #include <QPainter>
 
-MiniMap::MiniMap(int x, int y, QGraphicsItem *parent) : QGraphicsItem(parent), m_collisionData({{}}), m_playerPos(QPoint(0, 0)), m_mapWidth(0), m_mapHeight(0) {
-    setPos(x, y);
+#include "widget.h"
+
+MiniMap::MiniMap(QGraphicsItem *parent) : QGraphicsItem(parent), m_collisionData({{}}), m_playerPos(QPoint(0, 0)), m_offset(20), m_mapWidth(0), m_mapHeight(0), m_miniMapSize(300) {
+    QPointF topLeft = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().topLeft());
+    float offsetX = topLeft.x() + Widget::sceneData.width - m_miniMapSize - m_offset;
+    float offsetY = topLeft.y() + m_offset;
+    setPos(offsetX, offsetY);
 
     setZValue(100);
 }
@@ -17,11 +23,11 @@ void MiniMap::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
 
     painter->setPen(Qt::NoPen);
 
-    float cellWidth = std::round(static_cast<float>(m_miniMapSize) / static_cast<float>(m_mapWidth));
-    float cellHeight = std::round(static_cast<float>(m_miniMapSize) / static_cast<float>(m_mapHeight));
+    float cellWidth = std::round(static_cast<float>(m_miniMapSize) / static_cast<float>(m_mapWidth + 1));
+    float cellHeight = std::round(static_cast<float>(m_miniMapSize) / static_cast<float>(m_mapHeight + 1));
 
-    for (int row = 0; row < m_collisionData.size(); ++row) {
-        for (int col = 0; col < m_collisionData[row].size(); ++col) {
+    for (int row = 0; row < m_mapHeight; ++row) {
+        for (int col = 0; col < m_mapWidth; ++col) {
             if (m_collisionData[row][col] == 0) {
                 painter->setBrush(Qt::gray);
             } else {
@@ -55,17 +61,22 @@ void MiniMap::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
 void MiniMap::loadMap(const QVector<QVector<int>> &collisionData, QPoint bossPosition, QPoint shopPosition, QPoint treasurePosition) {
     prepareGeometryChange();
     m_collisionData = collisionData;
-    m_mapWidth = m_collisionData.size() - 1;
-    m_mapHeight = m_collisionData[0].size() - 1;
+    m_mapWidth = m_collisionData.size();
+    m_mapHeight = m_collisionData[0].size();
 
     m_bossPosition = bossPosition;
     m_shopPosition = shopPosition;
     m_treasurePosition = treasurePosition;
 }
 
-void MiniMap::updateMiniMap(QPoint playerPosition, QPoint miniMapPosition) {
+void MiniMap::updateMiniMap(QPoint playerPosition) {
     prepareGeometryChange();
+
     m_playerPos = playerPosition;
-    setPos(miniMapPosition.x(), miniMapPosition.y());
+
+    QPointF topLeft = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().topLeft());
+    float offsetX = topLeft.x() + Widget::sceneData.width - m_miniMapSize - m_offset;
+    float offsetY = topLeft.y() + m_offset;
+    setPos(offsetX, offsetY);
     update();
 }

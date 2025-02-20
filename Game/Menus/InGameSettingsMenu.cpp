@@ -53,33 +53,28 @@ void InGameSettingsMenu::setup() {
     addToGroup(backButton);
 
     QObject::connect(soundButton, &Button::clicked, []() {
-        qDebug() << "Accéder aux paramètres de son";
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameSoundSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameSoundSettingsMenu");
     });
 
     QObject::connect(displayButton, &Button::clicked, []() {
-        qDebug() << "Accéder aux paramètres d'affichage";
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameDisplaySettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameDisplaySettingsMenu");
     });
 
     QObject::connect(languageButton, &Button::clicked, []() {
-        qDebug() << "Accéder aux paramètres de langue";
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameLanguageSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameLanguageSettingsMenu");
     });
 
     QObject::connect(controlButton, &Button::clicked, []() {
-        qDebug() << "Accéder aux paramètres de Controle";
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("InGameControlSettingsMenu");
+        Widget::sceneData.menuManager->enableOverlay("InGameControlSettingsMenu");
     });
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
-        qDebug() << "Retour au menu de pause";
+    QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("PauseMenu");
+        Widget::sceneData.menuManager->enableOverlay("PauseMenu");
     });
 }
 

@@ -51,24 +51,20 @@ void InGameSaveMenu::setup() {
     addToGroup(backButton);
 
     QObject::connect(firstSaveButton, &Button::clicked, []() {
-        qDebug() << "Sauvegarde dans la save n°1";
     });
 
     QObject::connect(secondSaveButton, &Button::clicked, []() {
-        qDebug() << "Sauvegarde dans la save n°2";
     });
 
     QObject::connect(thirdSaveButton, &Button::clicked, []() {
-        qDebug() << "Sauvegarde dans la save n°3";
     });
 
     QObject::connect(ForthSaveButton, &Button::clicked, []() {
-        qDebug() << "Sauvegarde dans la save n°4";
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
-        qDebug() << "Retour au menu principal";
-        Widget::sceneData.menuManager->switchMenu("PauseMenu");
+        Widget::sceneData.soundManager->playSound("rclick");
+        Widget::sceneData.menuManager->enableOverlay("PauseMenu");
     });
 }
 
