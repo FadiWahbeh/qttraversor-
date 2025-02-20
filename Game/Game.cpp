@@ -123,7 +123,7 @@ Game::~Game() {
 
 void Game::closePauseMenu() {
     m_pauseMenu = false;
-    Widget::sceneData.menuManager->disableOverlay();
+    Widget::sceneData.menuManager->closeMenu();
 }
 
 void Game::update() {
