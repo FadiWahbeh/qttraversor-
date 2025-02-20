@@ -10,53 +10,34 @@ SoloGameMenu::SoloGameMenu() : Menu() {
 
 
 void SoloGameMenu::setup() {
-    int widthButton = Widget::sceneData.width/3;
-    int heightButton = Widget::sceneData.height/6 - 5;
-
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
     addToGroup(background);
 
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
-    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    background->setTexture(":/textures/nuage.png");
-    addToGroup(background);
-
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
-
-    startButton = new Button("Start Game", middle, backgroudMenuY + offset, widthButton, heightButton);
+    startButton = new Button("Start Game", 0,0,200,200);
     startButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     addToGroup(startButton);
 
-    mapText = new Text("Map", middle, backgroudMenuY + offset + heightButton + offset, 16);
+    mapText = new Text("Map",0,0,20);
     addToGroup(mapText);
 
     QStringList mapMultiChoiceOption = { "Map 1" };
 
-    mapMultiChoiceButton = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + 2 * offset + heightButton, widthButton * 1/2, heightButton * 1/2, mapMultiChoiceOption);
+    mapMultiChoiceButton = new MultiChoiceButton(0,0,200,200, mapMultiChoiceOption);
     mapMultiChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
     addToGroup(mapMultiChoiceButton);
 
 
-    difficultyText = new Text("Difficulty", middle, backgroudMenuY + offset + 2 * (heightButton + offset) - heightButton/4, 16);
+    difficultyText = new Text("Difficulty", 0,0,20);
     addToGroup(difficultyText);
 
     QStringList difficultyChoiceOption = { "Normal", "Hard", "Easy" };
 
-    difficultyChoiceButton = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + 2 * offset + 2 * heightButton, widthButton * 1/2, heightButton * 1/2, difficultyChoiceOption);
+    difficultyChoiceButton = new MultiChoiceButton(0,0,200,200, difficultyChoiceOption);
     difficultyChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
     addToGroup(difficultyChoiceButton);
 
-    backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 3 + offset, widthButton, heightButton);
+    backButton = new Button("Back", 0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
     addToGroup(backButton);
@@ -79,15 +60,8 @@ void SoloGameMenu::setup() {
 }
 
 void SoloGameMenu::resize() {
-    int widthButton = Widget::sceneData.width/3;
-    int heightButton = Widget::sceneData.height/6 - 5;
 
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 

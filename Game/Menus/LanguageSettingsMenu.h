@@ -17,12 +17,9 @@ public:
 
 private:
     Panel *background;
-    Panel *backgroundMenu;
 
-    Text *voiceText;
-    MultiChoiceButton *voiceMultichoiceButton;
-    Text *subTittleText;
-    MultiChoiceButton *subTittleMultichoiceButton;
+    Text *languageText;
+    MultiChoiceButton *languageMultichoiceButton;
 
     Button *applyButton;
 

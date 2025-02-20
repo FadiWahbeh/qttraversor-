@@ -11,45 +11,38 @@ InGameDisplaySettingsMenu::InGameDisplaySettingsMenu() : Menu() {
 }
 
 void InGameDisplaySettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
+    fullscreenText = new Text("Fullscreen", 0, 0, 20);
 
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
 
-    int nbButtons = 5;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
-
-    fullscreenText = new Text("Fullscreen", middle, backgroudMenuY + offset, 16);
-    addToGroup(fullscreenText);
-
-    fullscreenCheckbox = new Checkbox(middle * 1.5, backgroudMenuY + offset, heightButton/2.5, heightButton/2.5);
+    fullscreenCheckbox = new Checkbox(0, 0, 200, 200);
     fullscreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
-    addToGroup(fullscreenCheckbox);
 
-    resolutionText = new Text("Resolution", middle, backgroudMenuY + offset + heightButton + offset/2, 16);
-    addToGroup(resolutionText);
+
+    resolutionText = new Text("Resolution", 0, 0, 20);
+
 
     QStringList resolutionOptions = { "720x480", "1280x720", "1920x1080", "2560x1440" };
-    resolutionChoiceButton = new MultiChoiceButton(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2, widthButton/2, heightButton/2, resolutionOptions);
+    resolutionChoiceButton = new MultiChoiceButton(0, 0, 200, 200, resolutionOptions);
     resolutionChoiceButton->setTexture(":/textures/button.png", ":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
-    addToGroup(resolutionChoiceButton);
+
 
     applyButton = new Button("Apply", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
     applyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/button_pressed.png");
     applyButton->setCornerRadius(15);
-    addToGroup(applyButton);
+
 
     backButton = new Button("Back", middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
+
+    addItem(fullscreenText,0,0);
+    addItem(fullscreenCheckbox,1,0);
+    addItem(resolutionText,2,0);
+    addItem(resolutionChoiceButton,3,0);
+    addItem(applyButton,4,0);
+    addItem(backButton,5,0);
+
 
     QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";

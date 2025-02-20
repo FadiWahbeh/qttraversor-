@@ -11,39 +11,43 @@ SettingsMenu::SettingsMenu() : Menu() {
 }
 
 void SettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/7 - 5;
-
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
 
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
-    addToGroup(background);
 
-    soundButton = new Button("Sound",middle, heightButton + 5, widthButton, heightButton);
+
+    soundButton = new Button("Sound",0,0,200,200);
     soundButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     soundButton->setCornerRadius(15);
-    addToGroup(soundButton);
 
-    displayButton = new Button("Display",middle, (heightButton + 5) * 2, widthButton, heightButton);
+
+    displayButton = new Button("Display",0,0,200,200);
     displayButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     displayButton->setCornerRadius(15);
-    addToGroup(displayButton);
 
-    languageButton = new Button("Language",middle, (heightButton + 5) * 3, widthButton, heightButton);
+
+    languageButton = new Button("Language",0,0,200,200);
     languageButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     languageButton->setCornerRadius(15);
-    addToGroup(languageButton);
 
-    controlButton = new Button("Control",middle, (heightButton + 5) * 4, widthButton, heightButton);
+
+    controlButton = new Button("Control",0,0,200,200);
     controlButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     controlButton->setCornerRadius(15);
-    addToGroup(controlButton);
 
-    backButton = new Button("Back",middle, (heightButton + 5) * 5, widthButton, heightButton);
+
+    backButton = new Button("Back",0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
+
+    addToGroup(background);
+
+    addItem(soundButton,0,0);
+    addItem(displayButton,1,0);
+    addItem(languageButton,2,0);
+    addItem(controlButton,3,0);
+    addItem(backButton,4,0);
 
     QObject::connect(soundButton, &Button::clicked, []() {
         qDebug() << "Accéder aux paramètres de son";
@@ -78,13 +82,8 @@ void SettingsMenu::setup() {
 
 void SettingsMenu::resize()
 {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 5;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 
