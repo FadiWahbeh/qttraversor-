@@ -132,9 +132,9 @@ void SoundSettingsMenu::changeLanguage(){
     }
     else if(Widget::sceneData.language == "FR")
     {
-        gameSoundText->setText("Son Game");
+        gameSoundText->setText("Son du jeu");
         musicText->setText("Musique");
-        soundEffectText->setText("Effet son");
+        soundEffectText->setText("Effet sonore");
         backButton->setText("Retour");
     }
 };

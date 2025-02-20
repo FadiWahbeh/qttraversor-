@@ -103,10 +103,16 @@ void InGameLoadMenu::resize()
 void InGameLoadMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {
-
+        firstSaveButton->setText("Save 1");
+        secondSaveButton->setText("Save 2");
+        thirdSaveButton->setText("Save 3");
+        backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-
+        firstSaveButton->setText("Sauvegarde 1");
+        secondSaveButton->setText("Sauvegarde 2");
+        thirdSaveButton->setText("Sauvegarde 3");
+        backButton->setText("Retour");
     }
 }

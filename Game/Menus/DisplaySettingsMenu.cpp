@@ -106,15 +106,15 @@ void DisplaySettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {
         fullscreenText->setText("Fullscreen");
-        resolutionText->setText("Map");
-        applyButton->setText("Resolution");
+        resolutionText->setText("Resolution");
+        applyButton->setText("Apply");
         backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-        fullscreenText->setText("Pleine écran");
+        fullscreenText->setText("Plein écran");
         resolutionText->setText("Résolution");
-        applyButton->setText("Apply");
+        applyButton->setText("Appliquer");
         backButton->setText("Retour");
     }
 }

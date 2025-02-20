@@ -102,10 +102,16 @@ void InGameDisplaySettingsMenu::resize() {
 void InGameDisplaySettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {
-
+        fullscreenText->setText("Fullscreen");
+        resolutionText->setText("Resolution");
+        applyButton->setText("Apply");
+        backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-
+        fullscreenText->setText("Plein écran");
+        resolutionText->setText("Résolution");
+        applyButton->setText("Appliquer");
+        backButton->setText("Retour");
     }
 }
