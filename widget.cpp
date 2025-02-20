@@ -37,10 +37,7 @@ Widget::SceneData Widget::sceneData;
 
 Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     : QWidget(parent)
-    , ui(new Ui::Widget)
-{
-
-
+    , ui(new Ui::Widget) {
     ui->setupUi(this);
 
     InputManager::instance();
@@ -133,20 +130,6 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.view->resize(this->size());
     sceneData.view->show();
-
-    changeLanguage("fr_FR");
-
-    qDebug() << QObject::tr("Back");
-}
-
-void Widget::changeLanguage(const QString &languageCode) {
-    static QTranslator translator;
-    QApplication::removeTranslator(&translator);
-
-    if (translator.load(":/translations/" + languageCode + ".qm")) {
-        QApplication::installTranslator(&translator);
-        qDebug() << "Langue changée en" << languageCode;
-    }
 }
 
 void Widget::setResolution(bool fullscreen, const QString &resolution) {

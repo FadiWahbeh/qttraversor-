@@ -59,8 +59,6 @@ void InGameLanguageSettingsMenu::setup() {
 
 void InGameLanguageSettingsMenu::resize()
 {
-
-
     int widthButton = Widget::sceneData.width/4;
     int heightButton = Widget::sceneData.height/6 - 5;
     int middle = Widget::sceneData.width/2 -  widthButton/2;
@@ -86,4 +84,15 @@ void InGameLanguageSettingsMenu::resize()
 
     backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset + (heightButton + offset) * 2);
     backButton->setButtonSize(widthButton, heightButton);
+}
+
+void InGameLanguageSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+
+    }
 }

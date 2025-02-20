@@ -37,7 +37,6 @@ public:
     void closePauseMenu();
 
 private:
-
     QPointF m_lastCameraPos;
 
     void centerCameraOnPlayer();

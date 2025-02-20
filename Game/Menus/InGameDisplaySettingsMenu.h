@@ -13,9 +13,12 @@
 class InGameDisplaySettingsMenu : public Menu {
 public:
     explicit InGameDisplaySettingsMenu();
+
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
+private:
     Panel *backgroundMenu;
 
     Text *fullscreenText;

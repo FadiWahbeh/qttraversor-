@@ -17,10 +17,8 @@ void SoundManager::addSound(const QString &id, const QString &resourcePath, Soun
         sound->setSource(QUrl::fromLocalFile(resourcePath));
         sound->setVolume(categoryVolumes[category]);
 
-        qDebug() << "Trying to load sound: " << resourcePath;
         connect(sound, &QSoundEffect::statusChanged, this, [=]() {
             if (sound->status() == QSoundEffect::Ready) {
-                qDebug() << "Sound loaded successfully: " << id;
             } else if (sound->status() == QSoundEffect::Error) {
                 qDebug() << "Error loading sound: " << id << " from " << resourcePath;
             }
@@ -34,7 +32,6 @@ void SoundManager::playSound(const QString &id) {
     if (soundMap.contains(id)) {
         QSoundEffect* sound = soundMap[id].effect;
 
-        qDebug() << "Playing sound:" << id;
         if (sound->status() == QSoundEffect::Ready) {
             sound->play();
         } else {
@@ -61,12 +58,10 @@ void SoundManager::setCategoryVolume(SoundCategory category, qreal volume) {
 
 void SoundManager::startBackgroundMusic(const QString &id, const QString &resourcePath) {
     if (currentMusicId == id) {
-        qDebug() << "La musique de fond" << id << "est déjà en cours.";
         return;
     }
 
     if (!QFile::exists(resourcePath)) {
-        qWarning() << "Le fichier audio n'existe pas:" << resourcePath;
         return;
     }
 
@@ -76,14 +71,11 @@ void SoundManager::startBackgroundMusic(const QString &id, const QString &resour
     backgroundMusic->play();
 
     currentMusicId = id;
-
-    qDebug() << "Lecture de la musique de fond:" << id;
 }
 
 void SoundManager::stopBackgroundMusic() {
     if (backgroundMusic->isPlaying()) {
         backgroundMusic->stop();
-        qDebug() << "Arrêt de la musique de fond:" << currentMusicId;
         currentMusicId.clear();
     }
 }

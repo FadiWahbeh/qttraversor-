@@ -59,8 +59,6 @@ public:
     Widget(unsigned int width, unsigned int height, QWidget *parent = nullptr);
     ~Widget();
 
-    void changeLanguage(const QString &languageCode);
-
     static void setResolution(bool fullscreen, const QString &resolution);
 
     void resizeEvent(QResizeEvent* event) override {
@@ -71,8 +69,6 @@ public:
         sceneData.view->setGeometry(0, 0, newWidth, newHeight);
         sceneData.scene->setSceneRect(0, 0, newWidth, newHeight);
     }
-
-
 
 private:
     Ui::Widget *ui;

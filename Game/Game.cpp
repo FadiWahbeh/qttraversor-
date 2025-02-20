@@ -53,8 +53,8 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/dungeon_bottom_right.png"),        //8
         QPixmap(":/textures/maps/dungeon_top_left.png"),            //9
         QPixmap(":/textures/maps/dungeon_top_right.png"),           //10
-        QPixmap(":/textures/maps/grass_1.png"),
-        QPixmap(":/textures/maps/dirt.png")
+        QPixmap(":/textures/maps/grass_1.png"),                     //11
+        QPixmap(":/textures/maps/dirt.png")                         //12
     };
 
     m_maps.insert("Map 1", { ":/levels/level1.txt",  textures, false});
@@ -79,29 +79,19 @@ void Game::closePauseMenu() {
     m_pauseMenu = false;
     Widget::sceneData.menuManager->disableOverlay();
 
-    // Restaure la position de la caméra
     Widget::sceneData.view->centerOn(m_lastCameraPos);
 }
 
-
-
 void Game::update() {
-
-    qDebug() << "Camera position: " << Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
-
-
     if (InputManager::instance().isKeyPressed(Qt::Key_Escape)) {
         m_lastCameraPos = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
         m_pauseMenu = true;
         Widget::sceneData.menuManager->enableOverlay("PauseMenu");
 
-        // Restaure la position après 50ms (évite le reset)
         QTimer::singleShot(50, [this]() {
             Widget::sceneData.view->centerOn(m_lastCameraPos);
         });
     }
-
-
 
     if (m_currentMap && !m_pauseMenu && m_canMove) {
         if (m_currentPlayer) {

@@ -80,11 +80,6 @@ void InGameSoundSettingsMenu::setup() {
     });
 }
 
-void InGameSoundSettingsMenu::setupConnections() {
-    // Connexion du slider Game Sound
-
-}
-
 void InGameSoundSettingsMenu::resize()
 {
     int widthButton = Widget::sceneData.width/4;
@@ -97,7 +92,6 @@ void InGameSoundSettingsMenu::resize()
 
     int viewX = -Widget::sceneData.view->viewportTransform().dx();
     int viewY = -Widget::sceneData.view->viewportTransform().dy();
-
 
     backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset*4, backgroudMenuHeight); // +50 pour plus de largeur
@@ -122,4 +116,15 @@ void InGameSoundSettingsMenu::resize()
 
     backButton->setButtonPos(viewX + middle + offset *1.5, viewY + backgroudMenuY + offset + (heightButton + offset) * 3);
     backButton->setButtonSize(widthButton, heightButton);
+}
+
+void InGameSoundSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+
+    }
 }

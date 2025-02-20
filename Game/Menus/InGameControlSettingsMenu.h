@@ -10,9 +10,12 @@
 class InGameControlSettingsMenu : public Menu {
 public:
     explicit InGameControlSettingsMenu();
+
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
+private:
     Panel *backgroundMenu;
 
     Text *upButton;

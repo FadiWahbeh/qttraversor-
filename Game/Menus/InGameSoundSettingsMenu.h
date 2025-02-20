@@ -13,17 +13,14 @@ public:
 
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
+private:
     Panel *backgroundMenu;
 
     Text *gameSoundText;
     Text *musicText;
     Text *soundEffectText;
-
-
-    //Text *gameSoundValue;
-    //Text *musicValue;
-    //Text *soundEffectValue;
 
     Button *gameSoundButton;
     Button *musicButton;
@@ -33,7 +30,5 @@ public:
     Slider *gameSoundSlider;
     Slider *musicSlider;
     Slider *soundEffectSlider;
-
-    void setupConnections();
 };
 #endif // INGAMESOUNDSETTINGS_H

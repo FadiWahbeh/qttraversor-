@@ -114,4 +114,13 @@ void InGameSettingsMenu::resize() {
     backButton->setButtonSize(widthButton, heightButton);
 }
 
+void InGameSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
 
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+
+    }
+}
