@@ -46,8 +46,12 @@ SOURCES += \
     Game/Menus/SoundSettingsMenu.cpp \
     Engine/Widgets/Text.cpp \
     Engine/Widgets/TextInput.cpp \
+<<<<<<< HEAD
     Game/Menus/WaitingMenu.cpp \
     Game/MiniMap.cpp \
+=======
+    Game/Menus/TutoMenu.cpp \
+>>>>>>> 7cd8854 (modification du bouton about vers tuto, ajout des 2 textures pour le tuto en français et en anglais)
     Game/Player.cpp \
     main.cpp \
     widget.cpp
@@ -94,8 +98,13 @@ HEADERS += \
     Game/Menus/SoundSettingsMenu.h \
     Engine/Widgets/Text.h \
     Engine/Widgets/TextInput.h \
+<<<<<<< HEAD
     Game/Menus/WaitingMenu.h \
     Game/MiniMap.h \
+=======
+    Game/Menus/TutoMenu.h \
+    Game/Menus/test.h \
+>>>>>>> 7cd8854 (modification du bouton about vers tuto, ajout des 2 textures pour le tuto en français et en anglais)
     Game/Player.h \
     widget.h
 

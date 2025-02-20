@@ -21,7 +21,7 @@ private:
 
     Button *playSoloButton;
     Button *playMultiButton;
-    Button *aboutButton;
+    Button *tutoButton;
     Button *exitButton;
 
     Panel *background;
