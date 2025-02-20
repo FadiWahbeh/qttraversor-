@@ -6,30 +6,10 @@
 Player::Player(int x, int y, int width, int height, QGraphicsItem *parent) : QGraphicsRectItem(0, 0, width, height, parent), deltaX(width), deltaY(height), direction(DOWN), animeFrame(0) {
     setX(x * width);
     setY(y * height);
+}
 
-    sprites[UP] = {
-        QPixmap(":/textures/players/player_up_1.png"),
-        QPixmap(":/textures/players/player_up_2.png"),
-        QPixmap(":/textures/players/player_up_3.png")
-    };
-
-    sprites[DOWN] = {
-        QPixmap(":/textures/players/player_down_1.png"),
-        QPixmap(":/textures/players/player_down_2.png"),
-        QPixmap(":/textures/players/player_down_3.png")
-    };
-
-    sprites[RIGHT] = {
-        QPixmap(":/textures/players/player_right_1.png"),
-        QPixmap(":/textures/players/player_right_2.png"),
-        QPixmap(":/textures/players/player_right_3.png")
-    };
-
-    sprites[LEFT] = {
-        QPixmap(":/textures/players/player_left_1.png"),
-        QPixmap(":/textures/players/player_left_2.png"),
-        QPixmap(":/textures/players/player_left_3.png")
-    };
+void Player::setPlayerTextures(const QMap<Direction, QVector<QPixmap>>& textures) {
+    sprites = textures;
 }
 
 void Player::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {

@@ -55,6 +55,8 @@ private:
 
     QTimer m_updateTimer;
     QTimer m_moveCooldownTimer;
+
+    QVector<QMap<Direction, QVector<QPixmap>>> playerSprites;
 };
 
 #endif // GAME_H

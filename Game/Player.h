@@ -32,6 +32,8 @@ public:
     int getDeltaX() { return deltaX; }
     int getDeltaY() { return deltaY; }
 
+    void setPlayerTextures(const QMap<Direction, QVector<QPixmap>>& textures);
+
 protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 

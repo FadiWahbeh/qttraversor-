@@ -50,21 +50,8 @@
         <file>textures/maps/water_left_bottom.png</file>
         <file>textures/maps/water_left.png</file>
         <file>textures/maps/water.png</file>
-        <file>textures/players/player_up_1.png</file>
-        <file>textures/players/player_up_2.png</file>
-        <file>textures/players/player_up_3.png</file>
-        <file>textures/players/player_down_1.png</file>
-        <file>textures/players/player_down_2.png</file>
-        <file>textures/players/player_down_3.png</file>
-        <file>textures/players/player_left_1.png</file>
-        <file>textures/players/player_left_2.png</file>
-        <file>textures/players/player_left_3.png</file>
-        <file>textures/players/player_right_1.png</file>
-        <file>textures/players/player_right_2.png</file>
-        <file>textures/players/player_right_3.png</file>
         <file>textures/maps/brick.png</file>
         <file>textures/maps/black.png</file>
-
         <file>textures/maps/dungeon_ground.png</file>
         <file>textures/maps/dungeon_top.png</file>
         <file>textures/maps/dungeon_bottom.png</file>
@@ -74,9 +61,56 @@
         <file>textures/maps/dungeon_bottom_right.png</file>
         <file>textures/maps/dungeon_top_left.png</file>
         <file>textures/maps/dungeon_top_right.png</file>
-
         <file>textures/player.png</file>
         <file>Tuto/tuto_eng_ENG.png</file>
         <file>Tuto/tuto_fr_FR.png</file>
+        <file>textures/players/player_0_down_0.png</file>
+        <file>textures/players/player_0_down_1.png</file>
+        <file>textures/players/player_0_down_2.png</file>
+        <file>textures/players/player_0_left_0.png</file>
+        <file>textures/players/player_0_left_1.png</file>
+        <file>textures/players/player_0_left_2.png</file>
+        <file>textures/players/player_0_right_0.png</file>
+        <file>textures/players/player_0_right_1.png</file>
+        <file>textures/players/player_0_right_2.png</file>
+        <file>textures/players/player_0_up_0.png</file>
+        <file>textures/players/player_0_up_1.png</file>
+        <file>textures/players/player_0_up_2.png</file>
+        <file>textures/players/player_1_down_0.png</file>
+        <file>textures/players/player_1_down_1.png</file>
+        <file>textures/players/player_1_down_2.png</file>
+        <file>textures/players/player_1_left_0.png</file>
+        <file>textures/players/player_1_left_1.png</file>
+        <file>textures/players/player_1_left_2.png</file>
+        <file>textures/players/player_1_right_0.png</file>
+        <file>textures/players/player_1_right_1.png</file>
+        <file>textures/players/player_1_right_2.png</file>
+        <file>textures/players/player_1_up_0.png</file>
+        <file>textures/players/player_1_up_1.png</file>
+        <file>textures/players/player_1_up_2.png</file>
+        <file>textures/players/player_2_down_0.png</file>
+        <file>textures/players/player_2_down_1.png</file>
+        <file>textures/players/player_2_down_2.png</file>
+        <file>textures/players/player_2_left_0.png</file>
+        <file>textures/players/player_2_left_1.png</file>
+        <file>textures/players/player_2_left_2.png</file>
+        <file>textures/players/player_2_right_0.png</file>
+        <file>textures/players/player_2_right_1.png</file>
+        <file>textures/players/player_2_right_2.png</file>
+        <file>textures/players/player_2_up_0.png</file>
+        <file>textures/players/player_2_up_1.png</file>
+        <file>textures/players/player_2_up_2.png</file>
+        <file>textures/players/player_3_down_0.png</file>
+        <file>textures/players/player_3_down_1.png</file>
+        <file>textures/players/player_3_down_2.png</file>
+        <file>textures/players/player_3_left_0.png</file>
+        <file>textures/players/player_3_left_1.png</file>
+        <file>textures/players/player_3_left_2.png</file>
+        <file>textures/players/player_3_right_0.png</file>
+        <file>textures/players/player_3_right_1.png</file>
+        <file>textures/players/player_3_right_2.png</file>
+        <file>textures/players/player_3_up_0.png</file>
+        <file>textures/players/player_3_up_1.png</file>
+        <file>textures/players/player_3_up_2.png</file>
     </qresource>
 </RCC>

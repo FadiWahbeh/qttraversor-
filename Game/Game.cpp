@@ -9,6 +9,38 @@
 #include <QDebug>
 
 Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
+    const int numCharacters = 4;
+
+    playerSprites.resize(numCharacters);
+
+    for (int i = 0; i < numCharacters; ++i) {
+        playerSprites[i][UP] = {
+            QPixmap(QString(":/textures/players/player_%1_up_0.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_up_1.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_up_2.png").arg(i))
+        };
+
+        playerSprites[i][DOWN] = {
+            QPixmap(QString(":/textures/players/player_%1_down_0.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_down_1.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_down_2.png").arg(i))
+        };
+
+        playerSprites[i][RIGHT] = {
+            QPixmap(QString(":/textures/players/player_%1_right_0.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_right_1.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_right_2.png").arg(i))
+        };
+
+        playerSprites[i][LEFT] = {
+            QPixmap(QString(":/textures/players/player_%1_left_0.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_left_1.png").arg(i)),
+            QPixmap(QString(":/textures/players/player_%1_left_2.png").arg(i))
+        };
+    }
+
+    qDebug() << playerSprites;
+
     QVector<QPixmap> textures = {
         QPixmap(":/textures/maps/grass_1.png"),                     //0
 
@@ -137,12 +169,13 @@ void Game::update() {
 }
 
 void Game::setPlayers(const QVector<QString>& names) {
-    for (const QString& p : names) {
-        m_players[p] = new Player(m_currentMap->getPlayerStartPosition().x(), m_currentMap->getPlayerStartPosition().y(), m_currentMap->getCellWidth(), m_currentMap->getCellHeight());
-        Widget::sceneData.scene->addItem(m_players[p]);
+    for (int i = 0; i < names.size(); i++) {
+        m_players[names[i]] = new Player(m_currentMap->getPlayerStartPosition().x(), m_currentMap->getPlayerStartPosition().y(), m_currentMap->getCellWidth(), m_currentMap->getCellHeight());
+        m_players[names[i]]->setPlayerTextures(playerSprites[i]);
+        Widget::sceneData.scene->addItem(m_players[names[i]]);
 
-        if (p == m_playerName) {
-            m_currentPlayer = m_players[p];
+        if (names[i] == m_playerName) {
+            m_currentPlayer = m_players[names[i]];
         }
     }
 }
