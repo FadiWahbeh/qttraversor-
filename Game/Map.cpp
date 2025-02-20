@@ -41,7 +41,7 @@ void Map::generateLevel(int roomMinSize, int roomMaxSize, int mapMinSize, int ma
         int x = QRandomGenerator::global()->bounded(leaf->room.x(), leaf->room.x() + leaf->room.width() - w);
         int y = QRandomGenerator::global()->bounded(leaf->room.y(), leaf->room.y() + leaf->room.height() - h);
 
-        //createRoom(x, y, w, h);
+        createRoom(x, y, w, h);
         QRect room(x, y, w, h);
         rooms.append(room);
         roomCenters.append(room.center());

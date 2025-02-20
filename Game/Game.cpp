@@ -76,13 +76,30 @@ Game::~Game() {
 void Game::closePauseMenu() {
     m_pauseMenu = false;
     Widget::sceneData.menuManager->disableOverlay();
+
+    // Restaure la position de la caméra
+    Widget::sceneData.view->centerOn(m_lastCameraPos);
 }
 
+
+
 void Game::update() {
+
+    qDebug() << "Camera position: " << Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
+
+
     if (InputManager::instance().isKeyPressed(Qt::Key_Escape)) {
+        m_lastCameraPos = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
         m_pauseMenu = true;
         Widget::sceneData.menuManager->enableOverlay("PauseMenu");
+
+        // Restaure la position après 50ms (évite le reset)
+        QTimer::singleShot(50, [this]() {
+            Widget::sceneData.view->centerOn(m_lastCameraPos);
+        });
     }
+
+
 
     if (m_currentMap && !m_pauseMenu && m_canMove) {
         if (m_currentPlayer) {

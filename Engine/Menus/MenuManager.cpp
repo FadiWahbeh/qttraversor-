@@ -30,7 +30,7 @@ void MenuManager::switchMenu(const QString &name) {
         Widget::sceneData.scene->addItem(currentMenu);
     }
 
-    Widget::sceneData.scene->setSceneRect(QRectF(0, 0, Widget::sceneData.width, Widget::sceneData.height));
+    //Widget::sceneData.scene->setSceneRect(QRectF(0, 0, Widget::sceneData.width, Widget::sceneData.height));
 }
 
 void MenuManager::closeMenu() {

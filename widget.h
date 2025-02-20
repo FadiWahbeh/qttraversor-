@@ -32,6 +32,7 @@ class Widget : public QWidget
     Q_OBJECT
 
 public:
+
     struct SceneData
     {
         QGraphicsScene *scene;
@@ -68,6 +69,8 @@ public:
         sceneData.view->setGeometry(0, 0, newWidth, newHeight);
         sceneData.scene->setSceneRect(0, 0, newWidth, newHeight);
     }
+
+
 
 private:
     Ui::Widget *ui;

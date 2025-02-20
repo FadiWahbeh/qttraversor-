@@ -25,6 +25,13 @@ SOURCES += \
     Game/Menus/DisplaySettingsMenu.cpp \
     Engine/Widgets/Checkbox.cpp \
     Engine/Widgets/DropdownMenu.cpp \
+    Game/Menus/InGameControlSettingsMenu.cpp \
+    Game/Menus/InGameDisplaySettingsMenu.cpp \
+    Game/Menus/InGameLanguageSettingsMenu.cpp \
+    Game/Menus/InGameLoadMenu.cpp \
+    Game/Menus/InGameSaveMenu.cpp \
+    Game/Menus/InGameSettingsMenu.cpp \
+    Game/Menus/InGameSoundSettingsMenu.cpp \
     Game/Menus/JoinPartyMenu.cpp \
     Game/Menus/LanguageSettingsMenu.cpp \
     Game/Menus/LoadMenu.cpp \
@@ -70,6 +77,13 @@ HEADERS += \
     Game/Menus/DisplaySettingsMenu.h \
     Engine/Widgets/Checkbox.h \
     Engine/Widgets/DropdownMenu.h \
+    Game/Menus/InGameControlSettingsMenu.h \
+    Game/Menus/InGameDisplaySettingsMenu.h \
+    Game/Menus/InGameLanguageSettingsMenu.h \
+    Game/Menus/InGameLoadMenu.h \
+    Game/Menus/InGameSaveMenu.h \
+    Game/Menus/InGameSettingsMenu.h \
+    Game/Menus/InGameSoundSettingsMenu.h \
     Game/Menus/JoinPartyMenu.h \
     Game/Menus/LanguageSettingsMenu.h \
     Game/Menus/LoadMenu.h \
