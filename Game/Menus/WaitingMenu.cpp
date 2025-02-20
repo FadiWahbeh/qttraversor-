@@ -22,3 +22,14 @@ void WaitingMenu::resize() {
     background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
+void WaitingMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+
+    }
+};
+

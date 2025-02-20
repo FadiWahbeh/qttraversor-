@@ -15,13 +15,14 @@ public:
 
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
 private:
     Button *settingsButton;
 
     Button *playSoloButton;
     Button *playMultiButton;
-    Button *aboutButton;
+    Button *tutoButton;
     Button *exitButton;
 
     Panel *background;

@@ -13,7 +13,7 @@ public:
 
     Type getType() const override { return PlayerPosition; }
     QByteArray serialize() const override;
-    void deserialize(const QByteArray &data) override;
+    bool deserialize(const QByteArray &data) override;
 
     QString getPlayerName() const { return playerName; }
     QPointF getPosition() const { return position; }

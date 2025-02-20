@@ -14,7 +14,9 @@ public:
     explicit PauseMenu();
     void setup() override;
     void resize() override;
+    void changeLanguage() override;
 
+private:
     Panel *backgroundMenu;
 
     Button *saveButton;

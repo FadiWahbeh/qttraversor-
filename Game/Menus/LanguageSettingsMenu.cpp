@@ -55,7 +55,7 @@ void LanguageSettingsMenu::setup() {
     backButton->setCornerRadius(15);
     addToGroup(backButton);
 
-    QObject::connect(backButton, &Button::clicked, [this]() {
+    QObject::connect(backButton, &Button::clicked, []() {
         qDebug() << "Retour au menu principal";
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
@@ -64,7 +64,8 @@ void LanguageSettingsMenu::setup() {
     QObject::connect(applyButton, &Button::clicked, [this]() {
         qDebug() << "Application des paramètres";
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.soundManager->playSound("level");
+        Widget::sceneData.language = subTittleMultichoiceButton->getCurrentOption();
+        Widget::sceneData.menuManager->changeMenuLanguage();
     });
 }
 
@@ -100,4 +101,21 @@ void LanguageSettingsMenu::resize()
 
     backButton->setButtonPos(middle, backgroudMenuY + offset + 3 * (heightButton + offset/2));
     backButton->setButtonSize(widthButton, heightButton);
+}
+
+void LanguageSettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        voiceText->setText("Voice");
+        subTittleText->setText("Subtittle");
+        applyButton->setText("Apply");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        voiceText->setText("Voix");
+        subTittleText->setText("Sous-titre");
+        applyButton->setText("Appliquer");
+        backButton->setText("Retour");
+    }
 }

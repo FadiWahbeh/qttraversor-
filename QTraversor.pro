@@ -20,6 +20,9 @@ SOURCES += \
     Engine/Widgets/Button.cpp \
     Game/Game.cpp \
     Game/Map.cpp \
+    Game/MapGenerator/DungeonProceduralGenerator.cpp \
+    Game/MapGenerator/ProceduralGenerationAlgorithms.cpp \
+    Game/MapGenerator/SimpleRandomWalkDungeonGenerator.cpp \
     Game/Menus/ControlSettingsMenu.cpp \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
@@ -52,6 +55,7 @@ SOURCES += \
     Engine/Widgets/TextInput.cpp \
     Game/Menus/WaitingMenu.cpp \
     Game/MiniMap.cpp \
+    Game/Menus/TutoMenu.cpp \
     Game/Player.cpp \
     main.cpp \
     widget.cpp
@@ -65,13 +69,16 @@ HEADERS += \
     Engine/Network/Packets/MapInfosPacket.h \
     Engine/Network/Packets/PlayerNamePacket.h \
     Engine/Network/Packets/PlayerPosPacket.h \
-    Engine/Network/Packets/SendPositionPacket.h \
     Engine/Network/Packets/StartGamePacket.h \
     Engine/Network/Packets/WaitToServerStartPacket.h \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Game/Game.h \
     Game/Map.h \
+    Game/MapGenerator/DungeonProceduralGenerator.h \
+    Game/MapGenerator/ProceduralGenerationAlgorithms.h \
+    Game/MapGenerator/SimpleRandomWalkDungeonGenerator.h \
+    Game/MapGenerator/WallByteTypes.h \
     Game/Menus/ControlSettingsMenu.h \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
@@ -104,18 +111,19 @@ HEADERS += \
     Engine/Widgets/TextInput.h \
     Game/Menus/WaitingMenu.h \
     Game/MiniMap.h \
+    Game/Menus/TutoMenu.h \
+    Game/Menus/test.h \
     Game/Player.h \
     widget.h
 
 FORMS += \
     widget.ui
 
-TRANSLATIONS += \
-    QTraversor_fr_FR.ts
+# TRANSLATIONS +=
 
-CONFIG += lupdate
-CONFIG += lrelease
-CONFIG += embed_translations
+# CONFIG += lupdate
+# CONFIG += lrelease
+# CONFIG += embed_translations
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

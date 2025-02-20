@@ -4,7 +4,7 @@
 #include "Map.h"
 
 #include "Engine/Inputs/InputManager.h"
-#include "Engine/Network/Packets/SendPositionPacket.h"
+#include "Engine/Network/Packets/PlayerPosPacket.h"
 
 #include <QDebug>
 
@@ -52,7 +52,9 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/dungeon_bottom_left.png"),         //7
         QPixmap(":/textures/maps/dungeon_bottom_right.png"),        //8
         QPixmap(":/textures/maps/dungeon_top_left.png"),            //9
-        QPixmap(":/textures/maps/dungeon_top_right.png")            //10
+        QPixmap(":/textures/maps/dungeon_top_right.png"),           //10
+        QPixmap(":/textures/maps/grass_1.png"),
+        QPixmap(":/textures/maps/dirt.png")
     };
 
     m_maps.insert("Map 1", { ":/levels/level1.txt",  textures, false});
@@ -131,7 +133,7 @@ void Game::update() {
                     m_moveCooldownTimer.start(180);
 
                     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
-                        SendPositionPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
+                        PlayerPosPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
                         if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
                             Widget::sceneData.networkManager->sendToAll(playerPosPacket);
                         } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
@@ -160,6 +162,11 @@ void Game::setPlayerName(const QString& playerName) {
 }
 
 void Game::setPlayerPos(const QString& playerName, QPointF position) {
+    if (!m_players.contains(playerName)) {
+        qWarning() << "Player not found:" << playerName;
+        return;
+    }
+
     if (playerName != m_playerName) {
         m_players[playerName]->setPosition(position);
     }
@@ -188,7 +195,7 @@ void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, c
     Widget::sceneData.scene->addItem(m_currentMap);
 
     if (m_currentMap->getMapInfos().procedural) {
-        m_miniMap->loadMap(m_currentMap->getTileData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
         Widget::sceneData.scene->addItem(m_miniMap);
     }
 

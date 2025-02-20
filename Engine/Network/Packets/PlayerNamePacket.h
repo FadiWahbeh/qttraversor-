@@ -12,7 +12,7 @@ public:
 
     Type getType() const override { return Packet::Type::PlayerName; }
     QByteArray serialize() const override;
-    void deserialize(const QByteArray &data) override;
+    bool deserialize(const QByteArray &data) override;
 
     QString getPlayerName() const;
 

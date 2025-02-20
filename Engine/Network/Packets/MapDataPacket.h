@@ -12,12 +12,12 @@ public:
 
     Type getType() const override { return Packet::Type::MapData; }
     QByteArray serialize() const override;
-    void deserialize(const QByteArray &data) override;
+    bool deserialize(const QByteArray &data) override;
 
     int getRows() const { return rows; }
     int getCols() const { return cols; }
-    QVector<QVector<int>> getTileData() const { return tileData; }
-    QVector<QVector<int>> getCollisionData() const { return collisionData; }
+    const QVector<QVector<int>>& getTileData() const { return tileData; }
+    const QVector<QVector<int>>& getCollisionData() const { return collisionData; }
     QPoint getPlayerStart() const { return playerStart; }
 
     const QString& getMapName() { return name; }

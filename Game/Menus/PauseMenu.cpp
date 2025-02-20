@@ -108,4 +108,17 @@ void PauseMenu::resize() {
     mainMenuButton->setButtonSize(widthButton, heightButton);
 }
 
-
+void PauseMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        saveButton->setText("Save");
+        loadSaveButton->setText("Load");
+        mainMenuButton->setText("Main Menu");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        saveButton->setText("Sauvegarder");
+        loadSaveButton->setText("Charger");
+        mainMenuButton->setText("Menu Principale");
+    }
+};

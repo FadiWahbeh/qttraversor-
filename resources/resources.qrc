@@ -74,5 +74,9 @@
         <file>textures/maps/dungeon_bottom_right.png</file>
         <file>textures/maps/dungeon_top_left.png</file>
         <file>textures/maps/dungeon_top_right.png</file>
+
+        <file>textures/player.png</file>
+        <file>Tuto/tuto_eng_ENG.png</file>
+        <file>Tuto/tuto_fr_FR.png</file>
     </qresource>
 </RCC>

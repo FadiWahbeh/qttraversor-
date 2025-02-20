@@ -104,3 +104,22 @@ void SettingsMenu::resize()
     backButton->setButtonSize(widthButton, heightButton);
 
 }
+
+void SettingsMenu::changeLanguage(){
+    if(Widget::sceneData.language == "ENG")
+    {
+        soundButton->setText("Sound");
+        displayButton->setText("Display");
+        languageButton->setText("Language");
+        controlButton->setText("Control");
+        backButton->setText("Back");
+    }
+    else if(Widget::sceneData.language == "FR")
+    {
+        soundButton->setText("Son");
+        displayButton->setText("Affichage");
+        languageButton->setText("Langue");
+        controlButton->setText("Contrôle");
+        backButton->setText("Retour");
+    }
+};

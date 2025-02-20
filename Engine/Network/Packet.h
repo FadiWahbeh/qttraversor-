@@ -19,7 +19,7 @@ public:
 
     virtual Type getType() const = 0;
     virtual QByteArray serialize() const = 0;
-    virtual void deserialize(const QByteArray &data) = 0;
+    virtual bool deserialize(const QByteArray &data) = 0;
 
     //static Packet* createPacket(Type type, const QByteArray &data);
 };

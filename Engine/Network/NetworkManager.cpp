@@ -2,7 +2,7 @@
 
 #include "Packets/PlayerNamePacket.h"
 #include "Packets/StartGamePacket.h"
-#include "Packets/SendPositionPacket.h"
+#include "Packets/PlayerPosPacket.h"
 #include "Packets/MapDataPacket.h"
 #include "Packets/WaitToServerStartPacket.h"
 
@@ -126,14 +126,16 @@ void NetworkManager::onDataReceived() {
         Widget::sceneData.game->setPlayers(startGamePacket.getPlayerNames());
     } else if (packetType == Packet::Type::MapData) {
         MapDataPacket mapDataPacket;
-        mapDataPacket.deserialize(data);
+        if (!mapDataPacket.deserialize(data)) {
+            qWarning() << "Map initialization error";
+        }
 
         m_state = InGame;
 
         Widget::sceneData.game->loadMap(mapDataPacket.getMapName(), mapDataPacket.getTileData(), mapDataPacket.getCollisionData(), mapDataPacket.getPlayerStart());
         Widget::sceneData.game->setPlayers(mapDataPacket.getPlayerNames());
     } else if (packetType == Packet::Type::PlayerPosition) {
-        SendPositionPacket playerPosPacket;
+        PlayerPosPacket playerPosPacket;
         playerPosPacket.deserialize(data);
 
         Widget::sceneData.game->setPlayerPos(playerPosPacket.getPlayerName(), playerPosPacket.getPosition());

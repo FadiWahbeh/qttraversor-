@@ -50,6 +50,8 @@ public:
         Widget *widget;
 
         Game *game;
+
+        QString language;
     };
     static SceneData sceneData;
 
