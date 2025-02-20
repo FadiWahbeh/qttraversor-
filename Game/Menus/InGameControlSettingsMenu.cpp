@@ -116,10 +116,18 @@ void InGameControlSettingsMenu::resize() {
 void InGameControlSettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {
-
+        upButton->setText("Up");
+        downButton->setText("Down");
+        leftButton->setText("Left");
+        rightButton->setText("Right");
+        backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-
+        upButton->setText("Haut");
+        downButton->setText("Bas");
+        leftButton->setText("Gauche");
+        rightButton->setText("Droite");
+        backButton->setText("Retour");
     }
 }

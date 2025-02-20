@@ -89,10 +89,14 @@ void InGameLanguageSettingsMenu::resize()
 void InGameLanguageSettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {
-
+        languageText->setText("Language");
+        applyButton->setText("Apply");
+        backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-
+        languageText->setText("Langue");
+        applyButton->setText("Appliquer");
+        backButton->setText("Retour");
     }
 }

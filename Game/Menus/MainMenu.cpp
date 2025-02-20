@@ -93,7 +93,7 @@ void MainMenu::changeLanguage(){
     }
     else if(Widget::sceneData.language == "FR")
     {
-        playSoloButton->setText("Seul");
+        playSoloButton->setText("Solo");
         playMultiButton->setText("Multijoueur");
         tutoButton->setText("Tutoriel");
         exitButton->setText("Quitter");
