@@ -10,39 +10,31 @@ InGameLanguageSettingsMenu::InGameLanguageSettingsMenu() : Menu() {
 }
 
 void InGameLanguageSettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
-
     QStringList voiceChoiceOption = { "ENG", "FR" };
 
-    languageText = new Text("Language", middle, backgroudMenuY + offset + heightButton + offset/2, 16);
-    addToGroup(languageText);
+    languageText = new Text("Language", 0, 0, 20);
 
-    QStringList subTittleChoiceOption = { "ENG","FR" };
 
-    languageMultiChoice = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + offset + heightButton + offset/2, widthButton * 1/2, heightButton * 1/2, subTittleChoiceOption);
+    QStringList languageCoiceOption = { "ENG","FR" };
+
+    languageMultiChoice = new MultiChoiceButton(0, 0, 200, 200, languageCoiceOption);
     languageMultiChoice->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
-    addToGroup(languageMultiChoice);
 
-    applyButton = new Button("Apply", middle, backgroudMenuY + offset + 2 * (heightButton + offset/2), widthButton, heightButton/2);
+
+    applyButton = new Button("Apply", 0, 0, 200, 200);
     applyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     applyButton->setCornerRadius(15);
-    addToGroup(applyButton);
 
-    backButton = new Button("Back", middle, backgroudMenuY + offset + 3 * (heightButton + offset/2), widthButton, heightButton/2);
+
+    backButton = new Button("Back", 0, 0, 200, 200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
+
+    addItem(languageText,0,0);
+    addItem(languageMultiChoice,1,0);
+    addItem(applyButton,2,0);
+    addItem(backButton,3,0);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
@@ -57,16 +49,7 @@ void InGameLanguageSettingsMenu::setup() {
 
 void InGameLanguageSettingsMenu::resize()
 {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 5;
-    int offset = 30;
-    int backgroudMenuHeight = offset/2 + (heightButton + offset/2) * nbButtons;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
-    int viewX = -Widget::sceneData.view->viewportTransform().dx();
-    int viewY = -Widget::sceneData.view->viewportTransform().dy();
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     /*backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);

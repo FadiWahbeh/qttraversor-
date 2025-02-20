@@ -10,38 +10,24 @@ MultiSettingsMenu::MultiSettingsMenu() : Menu() {
 }
 
 void MultiSettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/2;
-    int heightButton = Widget::sceneData.height/6 - 5;
-
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
-    addToGroup(background);
 
-    int nbButtons = 3;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2; // Widget::sceneData.height * 4/6 + heightButton/2 + offset
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset , backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
 
-    createPartyButton = new Button("Create Party", middle, backgroudMenuY + offset, widthButton, heightButton);
+    createPartyButton = new Button("Create Party", 0,0,200,200);
     createPartyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     createPartyButton->setCornerRadius(15);
-    addToGroup(createPartyButton);
 
-    joinPartyButton = new Button("Join Party", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
+
+    joinPartyButton = new Button("Join Party", 0,0,200,200);
     joinPartyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     joinPartyButton->setCornerRadius(15);
-    addToGroup(joinPartyButton);
 
-    backButton = new Button("Back", middle, backgroudMenuY + offset + heightButton * 2 + offset, widthButton, heightButton);
+
+    backButton = new Button("Back", 0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
 
     /*numberPanel = new Panel(middle, (heightButton + 5) * 2, widthButton, heightButton);
     numberPanel->setTexture(":/textures/gris_clair.png");
@@ -67,6 +53,11 @@ void MultiSettingsMenu::setup() {
     mapLevelText = new Text("Map/Level", middle + 5, (heightButton + 5) * 4 + heightButton / 3, 16);
     addToGroup(mapLevelText);*/
 
+    addToGroup(background);
+    addItem(createPartyButton,0,0);
+    addItem(joinPartyButton,1,0);
+    addItem(backButton,2,0);
+
     QObject::connect(createPartyButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.networkManager->setRole(NetworkManager::Server);
@@ -88,13 +79,8 @@ void MultiSettingsMenu::setup() {
 
 void MultiSettingsMenu::resize()
 {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 3;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 

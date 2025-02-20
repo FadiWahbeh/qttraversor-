@@ -16,7 +16,6 @@ public:
     void changeLanguage() override;
 
 private:
-    Panel *backgroundMenu;
 
     Text *languageText;
     MultiChoiceButton *languageMultiChoice;

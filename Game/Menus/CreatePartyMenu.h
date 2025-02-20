@@ -20,7 +20,6 @@ public:
 
 private:
     Panel *background;
-    Panel *backgroundMenu;
 
     Button *startButton;
 

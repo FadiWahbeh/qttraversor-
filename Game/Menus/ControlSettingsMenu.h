@@ -16,7 +16,6 @@ public:
 
 private:
     Panel *background;
-    Panel *backgroundMenu;
 
     Text *upButton;
     Text *downButton;

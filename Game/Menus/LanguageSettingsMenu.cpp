@@ -10,50 +10,34 @@ LanguageSettingsMenu::LanguageSettingsMenu() : Menu() {
 }
 
 void LanguageSettingsMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
-    addToGroup(background);
 
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
+    languageText = new Text("SubTittle", 0,0,20);
 
-    voiceText = new Text("Voice", middle, backgroudMenuY + offset, 16);
-    addToGroup(voiceText);
 
-    QStringList voiceChoiceOption = { "ENG", "FR" };
+    QStringList languageChoiceOption = { "ENG","FR" };
 
-    voiceMultichoiceButton = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + offset, widthButton * 1/2, heightButton * 1/2, voiceChoiceOption);
-    voiceMultichoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
-    addToGroup(voiceMultichoiceButton);
+    languageMultichoiceButton = new MultiChoiceButton( 0,0,200,200, languageChoiceOption);
+    languageMultichoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
 
-    subTittleText = new Text("SubTittle", middle, backgroudMenuY + offset + heightButton + offset/2, 16);
-    addToGroup(subTittleText);
 
-    QStringList subTittleChoiceOption = { "ENG","FR" };
-
-    subTittleMultichoiceButton = new MultiChoiceButton(middle + widthButton/2, backgroudMenuY + offset + heightButton + offset/2, widthButton * 1/2, heightButton * 1/2, subTittleChoiceOption);
-    subTittleMultichoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
-    addToGroup(subTittleMultichoiceButton);
-
-    applyButton = new Button("Apply", middle, backgroudMenuY + offset + 2 * (heightButton + offset/2), widthButton, heightButton/2);
+    applyButton = new Button("Apply",  0,0,200,200);
     applyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     applyButton->setCornerRadius(15);
-    addToGroup(applyButton);
 
-    backButton = new Button("Back", middle, backgroudMenuY + offset + 3 * (heightButton + offset/2), widthButton, heightButton/2);
+
+    backButton = new Button("Back",  0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
+
+    addToGroup(background);
+
+    addItem(languageText,0,0);
+    addItem(languageMultichoiceButton,1,0);
+    addItem(applyButton,2,0);
+    addItem(backButton,3,0);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
@@ -62,20 +46,15 @@ void LanguageSettingsMenu::setup() {
 
     QObject::connect(applyButton, &Button::clicked, [this]() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.language = subTittleMultichoiceButton->getCurrentOption();
+        Widget::sceneData.language = languageMultichoiceButton->getCurrentOption();
         Widget::sceneData.menuManager->changeMenuLanguage();
     });
 }
 
 void LanguageSettingsMenu::resize()
 {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 
@@ -103,16 +82,14 @@ void LanguageSettingsMenu::resize()
 
 void LanguageSettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
-    {
-        voiceText->setText("Voice");
-        subTittleText->setText("Subtittle");
+    {   
+        languageText->setText("Subtittle");
         applyButton->setText("Apply");
         backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-        voiceText->setText("Voix");
-        subTittleText->setText("Sous-titre");
+        languageText->setText("Sous-titre");
         applyButton->setText("Appliquer");
         backButton->setText("Retour");
     }

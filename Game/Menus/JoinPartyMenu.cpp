@@ -12,46 +12,33 @@ JoinPartyMenu::JoinPartyMenu() : Menu() {
 
 
 void JoinPartyMenu::setup() {
-    int widthButton = Widget::sceneData.width/3;
-    int heightButton = Widget::sceneData.height/6 - 5;
-
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-
-    background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    background->setTexture(":/textures/background.png");
-    addToGroup(background);
-
-    int nbButtons = 3;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/nuage.png");
-    addToGroup(background);
 
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
 
-    playerName = new TextInput(middle, backgroudMenuY + heightButton * 2 + offset * 1, widthButton, heightButton, "Player name");
+    playerName = new TextInput(0,0,200,200, "Player name");
     playerName->setCornerRadius(15);
-    addToGroup(playerName);
 
-    ipAdress = new TextInput(middle, backgroudMenuY + heightButton * 2 + offset * 1, widthButton, heightButton, "IP Adress");
+
+    ipAdress = new TextInput(0,0,200,200, "IP Adress");
     ipAdress->setCornerRadius(15);
-    addToGroup(ipAdress);
+    addItem(ipAdress,1,0);
 
-    joinButton = new Button("Join", middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
+    joinButton = new Button("Join",  0,0,200,200);
     joinButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     joinButton->setCornerRadius(15);
-    addToGroup(joinButton);
 
-    backButton = new Button("Back", middle, backgroudMenuY + heightButton * 4 + offset * 3, widthButton, heightButton);
+
+    backButton = new Button("Back",  0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
+
+    addToGroup(background);
+
+    addItem(playerName,0,0);
+    addItem(joinButton,2,0);
+    addItem(backButton,3,0);
 
     QObject::connect(playerName, &TextInput::textChanged, [](const QString &text) {
         Widget::sceneData.game->setPlayerName(text);
@@ -69,15 +56,8 @@ void JoinPartyMenu::setup() {
 }
 
 void JoinPartyMenu::resize() {
-    int widthButton = Widget::sceneData.width/3;
-    int heightButton = Widget::sceneData.height/6 - 5;
 
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-
-    int nbButtons = 3;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 
