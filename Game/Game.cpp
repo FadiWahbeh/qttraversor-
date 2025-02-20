@@ -39,8 +39,6 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         };
     }
 
-    qDebug() << playerSprites;
-
     QVector<QPixmap> textures = {
         QPixmap(":/textures/maps/grass_1.png"),                     //0
 
@@ -111,18 +109,18 @@ void Game::closePauseMenu() {
     m_pauseMenu = false;
     Widget::sceneData.menuManager->disableOverlay();
 
-    Widget::sceneData.view->centerOn(m_lastCameraPos);
+    //Widget::sceneData.view->centerOn(m_lastCameraPos);
 }
 
 void Game::update() {
     if (InputManager::instance().isKeyPressed(Qt::Key_Escape)) {
-        m_lastCameraPos = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
+        //m_lastCameraPos = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().center());
         m_pauseMenu = true;
         Widget::sceneData.menuManager->enableOverlay("PauseMenu");
 
-        QTimer::singleShot(50, [this]() {
+        /*QTimer::singleShot(50, [this]() {
             Widget::sceneData.view->centerOn(m_lastCameraPos);
-        });
+        });*/
     }
 
     if (m_currentMap && !m_pauseMenu && m_canMove) {
@@ -231,7 +229,14 @@ void Game::unloadMap() {
         delete m_currentMap;
         m_currentMap = nullptr;
     }
+    if (m_miniMap) {
+        Widget::sceneData.scene->removeItem(m_miniMap);
+        delete m_miniMap;
+        m_miniMap = nullptr;
+    }
     Widget::sceneData.scene->setSceneRect(QRect(0, 0, Widget::sceneData.width, Widget::sceneData.height));
+    Widget::sceneData.view->centerOn(0, 0);
+    Widget::sceneData.menuManager->resizeMenus();
 }
 
 void Game::centerCameraOnPlayer() {

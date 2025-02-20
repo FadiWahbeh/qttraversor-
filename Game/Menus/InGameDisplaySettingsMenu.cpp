@@ -77,7 +77,7 @@ void InGameDisplaySettingsMenu::resize() {
     int viewX = -Widget::sceneData.view->viewportTransform().dx();
     int viewY = -Widget::sceneData.view->viewportTransform().dy();
 
-    backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
+    /*backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
     fullscreenText->setTextPos(viewX + middle, viewY + backgroudMenuY + offset);
@@ -96,7 +96,7 @@ void InGameDisplaySettingsMenu::resize() {
     applyButton->setButtonSize(widthButton, heightButton);
 
     backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset + (heightButton + offset) * 3);
-    backButton->setButtonSize(widthButton, heightButton);
+    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void InGameDisplaySettingsMenu::changeLanguage(){

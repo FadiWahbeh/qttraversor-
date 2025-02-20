@@ -5,7 +5,9 @@
 #include <QObject>
 #include <QBrush>
 
-class Slider : public QObject, public QGraphicsRectItem {
+#include "Item.h"
+
+class Slider : public QObject, public QGraphicsRectItem, public Item {
     Q_OBJECT
 
 public:
@@ -14,8 +16,9 @@ public:
     void setCornerRadius(qreal radius);
 
     qreal getValue() const;
-    void setSliderPos(qreal x, qreal y);
-    void setSliderSize(qreal width, qreal height);
+
+    void setItemPosition(qreal x, qreal y) override;
+    void setItemSize(qreal width, qreal height) override;
 
     void updateBounds();
 

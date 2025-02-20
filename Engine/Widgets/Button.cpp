@@ -55,12 +55,12 @@ void Button::setCornerRadius(qreal radius) {
     update();
 }
 
-void Button::setButtonPos(qreal x, qreal y)
+void Button::setItemPosition(qreal x, qreal y)
 {
     QGraphicsRectItem::setPos(x, y);
 }
 
-void Button::setButtonSize(qreal width, qreal height)
+void Button::setItemSize(qreal width, qreal height)
 {
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));

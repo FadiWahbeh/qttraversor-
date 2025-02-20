@@ -27,7 +27,6 @@ SOURCES += \
     Engine/Widgets/MultiChoiceButton.cpp \
     Game/Menus/DisplaySettingsMenu.cpp \
     Engine/Widgets/Checkbox.cpp \
-    Engine/Widgets/DropdownMenu.cpp \
     Game/Menus/InGameControlSettingsMenu.cpp \
     Game/Menus/InGameDisplaySettingsMenu.cpp \
     Game/Menus/InGameLanguageSettingsMenu.cpp \
@@ -73,6 +72,7 @@ HEADERS += \
     Engine/Network/Packets/WaitToServerStartPacket.h \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
+    Engine/Widgets/Item.h \
     Game/Game.h \
     Game/Map.h \
     Game/MapGenerator/DungeonProceduralGenerator.h \
@@ -83,7 +83,6 @@ HEADERS += \
     Engine/Widgets/MultiChoiceButton.h \
     Game/Menus/DisplaySettingsMenu.h \
     Engine/Widgets/Checkbox.h \
-    Engine/Widgets/DropdownMenu.h \
     Game/Menus/InGameControlSettingsMenu.h \
     Game/Menus/InGameDisplaySettingsMenu.h \
     Game/Menus/InGameLanguageSettingsMenu.h \

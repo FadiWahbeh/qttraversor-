@@ -9,8 +9,9 @@
 #include <QObject>
 #include <QString>
 
-class Button : public QObject, public QGraphicsRectItem
-{
+#include "Item.h"
+
+class Button : public QObject, public QGraphicsRectItem, public Item {
     Q_OBJECT
 
 public:
@@ -22,8 +23,8 @@ public:
 
     void setCornerRadius(qreal radius);
 
-    void setButtonPos(qreal x, qreal y);
-    void setButtonSize(qreal width, qreal height);
+    void setItemPosition(qreal x, qreal y) override;
+    void setItemSize(qreal width, qreal height) override;
 
 signals:
     void clicked();

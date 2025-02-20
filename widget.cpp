@@ -92,7 +92,7 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.menuManager = new MenuManager();
 
-    sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
+    //sceneData.menuManager->addMenu("SplashScreen", new SplashScreen());
     sceneData.menuManager->addMenu("MainMenu", new MainMenu());
     sceneData.menuManager->addMenu("SettingsMenu", new SettingsMenu());
     sceneData.menuManager->addMenu("SoundSettingsMenu", new SoundSettingsMenu());
@@ -117,10 +117,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
     sceneData.menuManager->addMenu("InGameLanguageSettingsMenu", new InGameLanguageSettingsMenu());
     sceneData.menuManager->addMenu("TutoMenu", new TutoMenu());
 
-    sceneData.menuManager->switchMenu("SplashScreen");
-    //sceneData.menuManager->switchMenu("MainMenu");
-
-    //sceneData.menuManager->switchMenu("DisplaySettingsMenu");
+    //sceneData.menuManager->switchMenu("SplashScreen");
+    sceneData.menuManager->switchMenu("MainMenu");
 
     setResolution(Widget::sceneData.settings->value("application/fullscreen", false).toBool(), Widget::sceneData.settings->value("application/resolution", "720x480").toString());
 

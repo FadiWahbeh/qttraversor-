@@ -33,7 +33,12 @@ void Text::setBold(bool bold) {
     setFont(font);
 }
 
-void Text::setTextPos(int x, int y) {
+void Text::setItemPosition(qreal x, qreal y) {
     //this->setPos(x - this->boundingRect().width() / 2, y - this->boundingRect().height() / 2);
     QGraphicsTextItem::setPos(x, y);
+}
+
+void Text::setItemSize(qreal width, qreal height)
+{
+
 }

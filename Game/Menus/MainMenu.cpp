@@ -4,7 +4,7 @@
 
 #include <QApplication>
 
-MainMenu::MainMenu() : Menu() {
+MainMenu::MainMenu() : Menu(20) {
     setup();
 }
 
@@ -13,37 +13,37 @@ MainMenu::~MainMenu() {
 }
 
 void MainMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
-    addToGroup(background);
 
     settingsButton = new Button("", 0, 0, 60, 60);
     settingsButton->setTexture(":/textures/gear.png", ":/textures/gear.png", "");
-    addToGroup(settingsButton);
 
-    playSoloButton = new Button(QObject::tr("Solo"), middle, heightButton +5, widthButton, heightButton);
+    playSoloButton = new Button(QObject::tr("Solo"), 0, 0, 200, 200);
     playSoloButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playSoloButton->setCornerRadius(15);
-    addToGroup(playSoloButton);
 
-    playMultiButton = new Button("Multiplayer", middle, (heightButton + 5) * 2, widthButton, heightButton);
+    playMultiButton = new Button("Multiplayer", 0, 0, 200, 200);
     playMultiButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     playMultiButton->setCornerRadius(15);
-    addToGroup(playMultiButton);
 
-    tutoButton = new Button("Tuto", middle, (heightButton + 5) * 3, widthButton, heightButton);
+    tutoButton = new Button("Tuto", 0, 0, 200, 200);
     tutoButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     tutoButton->setCornerRadius(15);
-    addToGroup(tutoButton);
 
-    exitButton = new Button("Quit", middle, (heightButton + 5) * 4, widthButton, heightButton);
+    exitButton = new Button("Quit", 0, 0, 200, 200);
     exitButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     exitButton->setCornerRadius(15);
-    addToGroup(exitButton);
+
+    addToGroup(background);
+    addToGroup(settingsButton);
+
+    addItem(playSoloButton, 0, 0);
+    addItem(playMultiButton, 1, 0);
+    addItem(tutoButton, 2, 0);
+    addItem(exitButton, 3, 0);
+
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     QObject::connect(playSoloButton, &Button::clicked, []() {
         qDebug() << "Lancer le jeu en Solo";
@@ -78,23 +78,9 @@ void MainMenu::setup() {
 }
 
 void MainMenu::resize() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
-    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    playSoloButton->setButtonPos(middle, heightButton +5);
-    playSoloButton->setButtonSize(widthButton, heightButton);
-
-    playMultiButton->setButtonPos(middle, (heightButton + 5) * 2);
-    playMultiButton->setButtonSize(widthButton, heightButton);
-
-    tutoButton->setButtonPos(middle, (heightButton + 5) * 3);
-    tutoButton->setButtonSize(widthButton, heightButton);
-
-    exitButton->setButtonPos(middle, (heightButton + 5) * 4);
-    exitButton->setButtonSize(widthButton, heightButton);
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void MainMenu::changeLanguage(){

@@ -6,7 +6,9 @@
 #include <QPixmap>
 #include <QObject>
 
-class Panel : public QObject, public QGraphicsRectItem {
+#include "Item.h"
+
+class Panel : public QObject, public QGraphicsRectItem, public Item {
     Q_OBJECT
     Q_PROPERTY(qreal customOpacity READ customOpacity WRITE setCustomOpacity NOTIFY opacityChanged)
 
@@ -16,8 +18,8 @@ public:
     void setColor(const QColor &color);
     void setTexture(const QString &texturePath);
 
-    void setPanelPos(qreal x, qreal y);
-    void setPanelSize(qreal width, qreal height);
+    void setItemPosition(qreal x, qreal y) override;
+    void setItemSize(qreal width, qreal height) override;
 
     void setCornerRadius(qreal radius);
 

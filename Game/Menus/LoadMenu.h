@@ -17,7 +17,6 @@ public:
 
 private:
     Panel *background;
-    Panel *backgroundMenu;
 
     Button *firstSaveButton;
     Button *secondSaveButton;

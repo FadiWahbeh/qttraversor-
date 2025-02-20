@@ -25,12 +25,12 @@ void Checkbox::setTexture(const QString &checkboxTexturePath, const QString &act
     }
 }
 
-void Checkbox::setCheckboxPos(qreal x, qreal y)
+void Checkbox::setItemPosition(qreal x, qreal y)
 {
     QGraphicsRectItem::setPos(x, y);
 }
 
-void Checkbox::setCheckboxSize(qreal width, qreal height)
+void Checkbox::setItemSize(qreal width, qreal height)
 {
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));

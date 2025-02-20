@@ -6,7 +6,9 @@
 #include <QBrush>
 #include <QPainter>
 
-class Checkbox : public QObject, public QGraphicsRectItem {
+#include "Item.h"
+
+class Checkbox : public QObject, public QGraphicsRectItem, public Item {
     Q_OBJECT
 
 public:
@@ -15,8 +17,8 @@ public:
 
     void setTexture(const QString &checkboxTexturePath, const QString &activeCheckboxTexturePath);
 
-    void setCheckboxPos(qreal x, qreal y);
-    void setCheckboxSize(qreal width, qreal height);
+    void setItemPosition(qreal x, qreal y) override;
+    void setItemSize(qreal width, qreal height) override;
 
 signals:
     void toggled(bool checked);

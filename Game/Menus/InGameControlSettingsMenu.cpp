@@ -80,7 +80,7 @@ void InGameControlSettingsMenu::resize() {
     int viewX = -Widget::sceneData.view->viewportTransform().dx();
     int viewY = -Widget::sceneData.view->viewportTransform().dy();
 
-    backgroundMenu->setPanelPos(viewX + middle - offset / 2, viewY + backgroudMenuY);
+    /*backgroundMenu->setPanelPos(viewX + middle - offset / 2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
     // Set positions for text elements
@@ -110,7 +110,7 @@ void InGameControlSettingsMenu::resize() {
     rightButtonValue->setButtonSize(widthButton / 2, heightButton / 2 - 3);
 
     backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset + (heightButton + offset / 2) * 4);
-    backButton->setButtonSize(widthButton, heightButton);
+    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void InGameControlSettingsMenu::changeLanguage(){

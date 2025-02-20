@@ -29,7 +29,7 @@ void TutoMenu::setup() {
 
 void TutoMenu::resize()
 {
-    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+    //background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void TutoMenu::changeLanguage(){

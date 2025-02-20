@@ -6,7 +6,9 @@
 #include <QBrush>
 #include <QPainter>
 
-class MultiChoiceButton : public QObject, public QGraphicsItem {
+#include "Item.h"
+
+class MultiChoiceButton : public QObject, public QGraphicsItem, public Item {
     Q_OBJECT
     Q_INTERFACES(QGraphicsItem)
 
@@ -18,8 +20,8 @@ public:
 
     void setTexture(const QString &middleTexturePath, const QString &leftButtonTexturePath, const QString &rightButtonTexturePath);
 
-    void setMultiChoiceButtonPos(qreal x, qreal y);
-    void setMultiChoiceButtonSize(qreal width, qreal height);
+    void setItemPosition(qreal x, qreal y) override;
+    void setItemSize(qreal width, qreal height) override;
 
     const QString& getCurrentOption();
 

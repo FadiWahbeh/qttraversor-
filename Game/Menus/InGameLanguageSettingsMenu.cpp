@@ -70,7 +70,7 @@ void InGameLanguageSettingsMenu::resize()
     int viewX = -Widget::sceneData.view->viewportTransform().dx();
     int viewY = -Widget::sceneData.view->viewportTransform().dy();
 
-    backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
+    /*backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
     languageText->setTextPos(viewX + middle, viewY + backgroudMenuY + offset);
@@ -83,7 +83,7 @@ void InGameLanguageSettingsMenu::resize()
     applyButton->setButtonSize(widthButton, heightButton);
 
     backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset + (heightButton + offset) * 2);
-    backButton->setButtonSize(widthButton, heightButton);
+    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void InGameLanguageSettingsMenu::changeLanguage(){

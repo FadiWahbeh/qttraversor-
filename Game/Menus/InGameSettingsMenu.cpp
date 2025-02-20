@@ -95,7 +95,7 @@ void InGameSettingsMenu::resize() {
     int viewX = -Widget::sceneData.view->viewportTransform().dx();
     int viewY = -Widget::sceneData.view->viewportTransform().dy();
 
-    backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
+    /*backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
     soundButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset/2);
@@ -111,7 +111,7 @@ void InGameSettingsMenu::resize() {
     controlButton->setButtonSize(widthButton, heightButton);
 
     backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 4 + offset * 2.5);
-    backButton->setButtonSize(widthButton, heightButton);
+    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void InGameSettingsMenu::changeLanguage(){

@@ -43,12 +43,12 @@ void MultiChoiceButton::setTexture(const QString &middleTexturePath, const QStri
     }
 }
 
-void MultiChoiceButton::setMultiChoiceButtonPos(qreal x, qreal y)
+void MultiChoiceButton::setItemPosition(qreal x, qreal y)
 {
     QGraphicsItem::setPos(x, y);
 }
 
-void MultiChoiceButton::setMultiChoiceButtonSize(qreal width, qreal height)
+void MultiChoiceButton::setItemSize(qreal width, qreal height)
 {
     qreal buttonWidth = width * 0.2;
     qreal textWidth = width * 0.6;

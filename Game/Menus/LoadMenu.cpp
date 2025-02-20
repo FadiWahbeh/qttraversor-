@@ -10,42 +10,33 @@ LoadMenu::LoadMenu() : Menu() {
 }
 
 void LoadMenu::setup() {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
-    addToGroup(background);
 
-    backgroundMenu = new Panel(middle - offset/2, backgroudMenuY, widthButton + offset, backgroudMenuHeight);
-    backgroundMenu->setTexture(":/textures/gris.png");
-    backgroundMenu->setCornerRadius(15);
-    addToGroup(backgroundMenu);
-
-    firstSaveButton = new Button("Save 1", middle, backgroudMenuY + offset, widthButton, heightButton);
+    firstSaveButton = new Button("Save 1", 0, 0, 200, 200);
     firstSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     firstSaveButton->setCornerRadius(15);
-    addToGroup(firstSaveButton);
 
-    secondSaveButton = new Button("Save 2", middle, backgroudMenuY + offset + heightButton + offset/2, widthButton, heightButton);
+    secondSaveButton = new Button("Save 2", 0, 0, 200, 200);
     secondSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     secondSaveButton->setCornerRadius(15);
-    addToGroup(secondSaveButton);
 
-    thirdSaveButton = new Button("Save 3", middle, backgroudMenuY + offset + 2 * (heightButton + offset/2), widthButton, heightButton);
+    thirdSaveButton = new Button("Save 3", 0, 0, 200, 200);
     thirdSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     thirdSaveButton->setCornerRadius(15);
-    addToGroup(thirdSaveButton);
 
-    backButton = new Button("Back", middle, backgroudMenuY + offset + 3 * (heightButton + offset/2), widthButton, heightButton);
+    backButton = new Button("Back", 0, 0, 200, 200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-    addToGroup(backButton);
+
+    addToGroup(background);
+
+    addItem(firstSaveButton, 0, 0);
+    addItem(secondSaveButton, 1, 0);
+    addItem(thirdSaveButton, 2, 0);
+    addItem(backButton, 3, 0);
+
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     QObject::connect(firstSaveButton, &Button::clicked, []() {
         qDebug() << "Sauvegarde dans la save n°1";
@@ -67,33 +58,12 @@ void LoadMenu::setup() {
 
 void LoadMenu::resize()
 {
-    int widthButton = Widget::sceneData.width/4;
-    int heightButton = Widget::sceneData.height/6 - 5;
-    int middle = Widget::sceneData.width/2 -  widthButton/2;
-    int nbButtons = 4;
-    int offset = 30;
-    int backgroudMenuHeight = offset + (heightButton + offset/2) * nbButtons + offset/2;
-    int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
-    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    firstSaveButton->setButtonPos(middle, backgroudMenuY + offset);
-    firstSaveButton->setButtonSize(widthButton, heightButton);
-
-    secondSaveButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
-    secondSaveButton->setButtonSize(widthButton, heightButton);
-
-    thirdSaveButton->setButtonPos(middle, backgroudMenuY + offset + 2 * (heightButton + offset/2));
-    thirdSaveButton->setButtonSize(widthButton, heightButton);
-
-    backButton->setButtonPos(middle, backgroudMenuY + offset + 3 * (heightButton + offset/2));
-    backButton->setButtonSize(widthButton, heightButton);
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
-void LoadMenu::changeLanguage(){
+void LoadMenu::changeLanguage() {
     if(Widget::sceneData.language == "ENG")
     {
         firstSaveButton->setText("Save 1");

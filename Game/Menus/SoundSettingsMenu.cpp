@@ -95,7 +95,7 @@ void SoundSettingsMenu::resize()
     int backgroudMenuY = Widget::sceneData.height/2 - backgroudMenuHeight/2;
     int fontSize = widthButton/16;
 
-    background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
+    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
 
     backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
@@ -123,7 +123,7 @@ void SoundSettingsMenu::resize()
     soundEffectSlider->setSliderSize(widthButton/2, heightButton/4);
 
     backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
-    backButton->setButtonSize(widthButton, heightButton);
+    backButton->setButtonSize(widthButton, heightButton);*/
 
 }
 

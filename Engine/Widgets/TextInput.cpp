@@ -23,14 +23,14 @@ TextInput::TextInput(qreal x, qreal y, qreal width, qreal height, const QString&
     updateTextPosition();
 }
 
-void TextInput::setTextInputPos(qreal x, qreal y)
+void TextInput::setItemPosition(qreal x, qreal y)
 {
     QGraphicsRectItem::setPos(x, y);
 
     updateTextPosition();
 }
 
-void TextInput::setTextInputSize(qreal width, qreal height)
+void TextInput::setItemSize(qreal width, qreal height)
 {
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));

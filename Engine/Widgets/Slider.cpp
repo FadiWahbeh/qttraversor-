@@ -28,12 +28,12 @@ qreal Slider::getValue() const {
     return value;
 }
 
-void Slider::setSliderPos(qreal x, qreal y) {
+void Slider::setItemPosition(qreal x, qreal y) {
     setRect(x, y, rect().width(), rect().height());
     updateBounds();
 }
 
-void Slider::setSliderSize(qreal width, qreal height) {
+void Slider::setItemSize(qreal width, qreal height) {
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));
     this->setRect(rect);

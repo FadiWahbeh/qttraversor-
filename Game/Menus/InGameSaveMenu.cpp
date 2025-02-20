@@ -85,7 +85,7 @@ void InGameSaveMenu::resize()
     int viewX = -Widget::sceneData.view->viewportTransform().dx();
     int viewY = -Widget::sceneData.view->viewportTransform().dy();
 
-    backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
+    /*backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
     backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
 
     firstSaveButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset/2);
@@ -101,7 +101,7 @@ void InGameSaveMenu::resize()
     ForthSaveButton->setButtonSize(widthButton, heightButton);
 
     backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 4 + offset * 2.5);
-    backButton->setButtonSize(widthButton, heightButton);
+    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void InGameSaveMenu::changeLanguage(){

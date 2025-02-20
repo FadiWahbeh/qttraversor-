@@ -35,14 +35,14 @@ void Panel::setCustomOpacity(qreal opacity) {
     }
 }
 
-void Panel::setPanelPos(qreal x, qreal y)
+void Panel::setItemPosition(qreal x, qreal y)
 {
     QRectF rect = this->rect();
     rect.setRect(x, y, rect.width(), rect.height());
     this->setRect(rect);
 }
 
-void Panel::setPanelSize(qreal width, qreal height)
+void Panel::setItemSize(qreal width, qreal height)
 {
     QRectF rect = this->rect();
     rect.setSize(QSizeF(width, height));
