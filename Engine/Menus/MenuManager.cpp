@@ -26,6 +26,13 @@ void MenuManager::switchMenu(const QString &name) {
             Widget::sceneData.scene->removeItem(currentMenu);
         }
 
+        /*if (Widget::sceneData.game) {
+            Map* map = Widget::sceneData.game->getCurrentMap();
+            if (map) {
+                map->update();
+            }
+        }*/
+
         currentMenu = menus[name];
         Widget::sceneData.scene->addItem(currentMenu);
     }
@@ -42,6 +49,13 @@ void MenuManager::enableOverlay(const QString &name) {
         if (currentOverlay) {
             Widget::sceneData.scene->removeItem(currentOverlay);
         }
+
+        /*if (Widget::sceneData.game) {
+            Map* map = Widget::sceneData.game->getCurrentMap();
+            if (map) {
+                map->update();
+            }
+        }*/
 
         currentOverlay = menus[name];
         Widget::sceneData.scene->addItem(currentOverlay);

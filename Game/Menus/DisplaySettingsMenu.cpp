@@ -36,12 +36,13 @@ void DisplaySettingsMenu::setup() {
     backButton->setCornerRadius(15);
 
     addToGroup(background);
-    addItem(fullscreenText,1,0);
-    addItem(fullscreenCheckbox,2,0);
-    addItem(resolutionText,3,0);
-    addItem(resolutionChoiceButton,4,0);
-    addItem(applyButton,5,0);
-    addItem(backButton,6,0);
+
+    addItem(fullscreenText,0,0);
+    addItem(fullscreenCheckbox,0,1, 0.2, 0.2, true);
+    addItem(resolutionText,1,0);
+    addItem(resolutionChoiceButton,1,1, 1, 0.6);
+    addItem(applyButton,2,0);
+    addItem(backButton,3,0);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");

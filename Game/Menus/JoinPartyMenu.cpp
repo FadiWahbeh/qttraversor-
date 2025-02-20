@@ -13,32 +13,30 @@ JoinPartyMenu::JoinPartyMenu() : Menu() {
 
 void JoinPartyMenu::setup() {
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
-    background->setTexture(":/textures/nuage.png");
-
+    background->setTexture(":/textures/background.png");
 
     playerName = new TextInput(0,0,200,200, "Player name");
     playerName->setCornerRadius(15);
 
-
     ipAdress = new TextInput(0,0,200,200, "IP Adress");
     ipAdress->setCornerRadius(15);
-    addItem(ipAdress,1,0);
 
     joinButton = new Button("Join",  0,0,200,200);
     joinButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     joinButton->setCornerRadius(15);
 
-
     backButton = new Button("Back",  0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
 
-
     addToGroup(background);
 
     addItem(playerName,0,0);
-    addItem(joinButton,2,0);
-    addItem(backButton,3,0);
+    addItem(ipAdress,0,1);
+    addItem(joinButton,1,0);
+    addItem(backButton,1,1);
+
+    applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     QObject::connect(playerName, &TextInput::textChanged, [](const QString &text) {
         Widget::sceneData.game->setPlayerName(text);
@@ -51,32 +49,14 @@ void JoinPartyMenu::setup() {
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->switchMenu("SoloSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("MultiSettingsMenu");
     });
 }
 
 void JoinPartyMenu::resize() {
-
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
-    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    int textInputWidth = widthButton/2;
-    int textInputHeight = heightButton/2;
-    playerName->setTextInputPos(middle, backgroudMenuY + heightButton * 0 + offset * 1);
-    playerName->setTextInputSize(textInputWidth, textInputHeight);
-
-    ipAdress->setTextInputPos(middle + textInputWidth, backgroudMenuY + heightButton * 0 + offset * 1);
-    ipAdress->setTextInputSize(textInputWidth, textInputHeight);
-
-    joinButton->setButtonPos(middle, backgroudMenuY + heightButton * 1 + offset * 1);
-    joinButton->setButtonSize(widthButton, heightButton);
-
-    backButton->setButtonPos(middle, backgroudMenuY + heightButton * 2 + offset * 2);
-    backButton->setButtonSize(widthButton, heightButton);*/
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void JoinPartyMenu::changeLanguage(){

@@ -2,7 +2,7 @@
 
 Text::Text(const QString &text, qreal x, qreal y, int fontSize, QGraphicsItem *parent)
     : QGraphicsTextItem(text, parent) {
-    setDefaultTextColor(Qt::white);
+    setDefaultTextColor(Qt::black);
     setFont(QFont("Arial", fontSize));
     setPos(x, y);
 }
@@ -15,6 +15,8 @@ void Text::setFontSize(int fontSize) {
     QFont font = this->font();
     font.setPointSize(fontSize);
     setFont(font);
+
+    update();
 }
 
 void Text::setFontFamily(const QString &fontFamily) {
@@ -34,11 +36,9 @@ void Text::setBold(bool bold) {
 }
 
 void Text::setItemPosition(qreal x, qreal y) {
-    //this->setPos(x - this->boundingRect().width() / 2, y - this->boundingRect().height() / 2);
     QGraphicsTextItem::setPos(x, y);
 }
 
-void Text::setItemSize(qreal width, qreal height)
-{
-
+void Text::setItemSize(qreal width, qreal height) {
+    setFontSize(width / 12);
 }

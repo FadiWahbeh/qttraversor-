@@ -39,51 +39,32 @@ void InGameSettingsMenu::setup() {
 
     QObject::connect(soundButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("InGameSoundSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("InGameSoundSettingsMenu");
     });
 
     QObject::connect(displayButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("InGameDisplaySettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("InGameDisplaySettingsMenu");
     });
 
     QObject::connect(languageButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("InGameLanguageSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("InGameLanguageSettingsMenu");
     });
 
     QObject::connect(controlButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("InGameControlSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("InGameControlSettingsMenu");
     });
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("PauseMenu");
+        Widget::sceneData.menuManager->switchMenu("PauseMenu");
     });
 }
 
 void InGameSettingsMenu::resize() {
-
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
-
-    /*backgroundMenu->setPanelPos(viewX + middle - offset/2, viewY + backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    soundButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + offset/2);
-    soundButton->setButtonSize(widthButton, heightButton);
-
-    displayButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton + offset * 1);
-    displayButton->setButtonSize(widthButton, heightButton);
-
-    languageButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 2 + offset * 1.5);
-    languageButton->setButtonSize(widthButton, heightButton);
-
-    controlButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 3 + offset * 2);
-    controlButton->setButtonSize(widthButton, heightButton);
-
-    backButton->setButtonPos(viewX + middle, viewY + backgroudMenuY + heightButton * 4 + offset * 2.5);
-    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void InGameSettingsMenu::changeLanguage(){

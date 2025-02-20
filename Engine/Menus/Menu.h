@@ -16,12 +16,12 @@ public:
     virtual ~Menu();
 
     template <typename T>
-    void addItem(T *item, int row, int col, int widthFactor = 1, int heightFactor = 1) {
+    void addItem(T *item, int row, int col, float widthFactor = 1, float heightFactor = 1, bool forceRatio = false) {
         static_assert(std::is_base_of<Item, T>::value, "T doit hériter de Item");
         static_assert(std::is_base_of<QGraphicsItem, T>::value, "T doit hériter de QGraphicsItem");
 
         addToGroup(static_cast<QGraphicsItem*>(item));
-        items.append({static_cast<Item*>(item), row, col, widthFactor, heightFactor});
+        items.append({static_cast<Item*>(item), row, col, widthFactor, heightFactor, forceRatio});
     }
 
 
@@ -38,8 +38,9 @@ private:
         Item* item;
         int row;
         int col;
-        int widthFactor;
-        int heightFactor;
+        float widthFactor;
+        float heightFactor;
+        bool forceRatio;
     };
 
     QVector<LayoutItem> items;

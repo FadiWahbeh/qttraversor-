@@ -17,21 +17,17 @@ void SaveMenu::setup() {
     firstSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     firstSaveButton->setCornerRadius(15);
 
-
     secondSaveButton = new Button("Save 2", 0,0,200,200);
     secondSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     secondSaveButton->setCornerRadius(15);
-
 
     thirdSaveButton = new Button("Save 3", 0,0,200,200);
     thirdSaveButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     thirdSaveButton->setCornerRadius(15);
 
-
     backButton = new Button("Back", 0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-
 
     addToGroup(background);
 
@@ -39,7 +35,6 @@ void SaveMenu::setup() {
     addItem(secondSaveButton,1,0);
     addItem(thirdSaveButton,2,0);
     addItem(backButton,3,0);
-
 
     QObject::connect(firstSaveButton, &Button::clicked, []() {
     });
@@ -56,27 +51,8 @@ void SaveMenu::setup() {
     });
 }
 
-void SaveMenu::resize()
-{
-
+void SaveMenu::resize() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
-
-    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    firstSaveButton->setButtonPos(middle, backgroudMenuY + offset);
-    firstSaveButton->setButtonSize(widthButton, heightButton);
-
-    secondSaveButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
-    secondSaveButton->setButtonSize(widthButton, heightButton);
-
-    thirdSaveButton->setButtonPos(middle, backgroudMenuY + offset + 2 * (heightButton + offset/2));
-    thirdSaveButton->setButtonSize(widthButton, heightButton);
-
-    backButton->setButtonPos(middle, backgroudMenuY + offset + 3 * (heightButton + offset/2));
-    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void SaveMenu::changeLanguage(){

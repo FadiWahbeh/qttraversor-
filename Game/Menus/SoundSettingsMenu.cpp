@@ -26,29 +26,19 @@ void SoundSettingsMenu::setup() {
 
     gameSoundSlider = new Slider(0,0,200,200);
 
-    //gameSoundValue = new Text(QString::number(gameSoundSlider->getValue() * 100), sliderPos - widthButton/4, 3 * heightButton / 2 - 5,  16);
-    //addToGroup(gameSoundValue);
-
     musicSlider = new Slider(0,0,200,200);
 
-
-    //musicValue = new Text(QString::number(musicSlider->getValue() * 100), sliderPos - widthButton/4, 5 * heightButton / 2 - 5,  16);
-    //addToGroup(musicValue);
-
     soundEffectSlider = new Slider(0,0,200,200);
-
-    //soundEffectValue = new Text(QString::number(soundEffectSlider->getValue() * 100), sliderPos - widthButton/4, 7 * heightButton / 2 - 5,  16);
-    //addToGroup(soundEffectValue);
 
     addToGroup(background);
 
     addItem(gameSoundText,0,0);
+    addItem(gameSoundSlider,0,1,0.8,0.4);
     addItem(musicText,1,0);
+    addItem(musicSlider,1,1,0.8,0.4);
     addItem(soundEffectText,2,0);
+    addItem(soundEffectSlider,2,1,0.8,0.4);
     addItem(backButton,3,0);
-    addItem(gameSoundSlider,4,0);
-    addItem(musicSlider,5,0);
-    addItem(soundEffectSlider,6,0);
 
     QObject::connect(gameSoundSlider, &Slider::valueChanged, [](float value) {
         Widget::sceneData.soundManager->setCategoryVolume(SoundManager::Game, value);
@@ -68,44 +58,13 @@ void SoundSettingsMenu::setup() {
     });
 }
 
-void SoundSettingsMenu::resize()
-{
-
+void SoundSettingsMenu::resize() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
-    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    gameSoundText->setTextPos(middle, backgroudMenuY + offset);
-    gameSoundText->setFontSize(fontSize);
-
-    musicText->setTextPos(middle, backgroudMenuY + offset + heightButton + offset/2);
-    musicText->setFontSize(fontSize);
-
-    soundEffectText->setTextPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
-    soundEffectText->setFontSize(fontSize);
-
-    //gameSoundValue->setTextPos(middle + widthButton/3, 3 * heightButton / 2 - 5);
-    //musicValue->setTextPos(middle + widthButton/3, 5 * heightButton / 2 - 5);
-    //soundEffectValue->setTextPos(middle + widthButton/3, 7 * heightButton / 2 - 5);
-
-    gameSoundSlider->setSliderPos(middle * 1.5, backgroudMenuY + offset + 10);
-    gameSoundSlider->setSliderSize(widthButton/2, heightButton/4);
-
-    musicSlider->setSliderPos(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2 + 10);
-    musicSlider->setSliderSize(widthButton/2, heightButton/4);
-
-    soundEffectSlider->setSliderPos(middle * 1.5, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + 10);
-    soundEffectSlider->setSliderSize(widthButton/2, heightButton/4);
-
-    backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
-    backButton->setButtonSize(widthButton, heightButton);*/
-
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
-void SoundSettingsMenu::changeLanguage(){
+void SoundSettingsMenu::changeLanguage() {
     if(Widget::sceneData.language == "ENG")
     {
         gameSoundText->setText("Game Sound");

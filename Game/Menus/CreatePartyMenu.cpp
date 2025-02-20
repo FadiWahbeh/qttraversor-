@@ -44,14 +44,14 @@ void CreatePartyMenu::setup() {
 
     addToGroup(background);
 
-    addItem(startButton,0,0);
     addItem(mapText,1,0);
-    addItem(mapMultiChoiceButton,2,0);
-    addItem(difficultyText,3,0);
-    addItem(difficultyChoiceButton,4,0);
-    addItem(playerName,5,0);
-    addItem(connectedPlayerCount,6,0);
-    addItem(backButton,7,0);
+    addItem(mapMultiChoiceButton,1,1);
+    addItem(difficultyText,2,0);
+    addItem(difficultyChoiceButton,2,1);
+    addItem(playerName,3,0);
+    addItem(connectedPlayerCount,3,1);
+    addItem(startButton,4,0);
+    addItem(backButton,4,1);
 
     QObject::connect(playerName, &TextInput::textChanged, [](const QString &text) {
         Widget::sceneData.game->setPlayerName(text);

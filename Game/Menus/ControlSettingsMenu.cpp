@@ -10,7 +10,6 @@ ControlSettingsMenu::ControlSettingsMenu() : Menu() {
 }
 
 void ControlSettingsMenu::setup() {
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
 
@@ -42,7 +41,6 @@ void ControlSettingsMenu::setup() {
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
 
-
     addToGroup(background);
 
     addItem(upButton,0,0);
@@ -55,7 +53,6 @@ void ControlSettingsMenu::setup() {
     addItem(rightButtonValue,3,1);
     addItem(backButton,4,0);
 
-
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
         Widget::sceneData.menuManager->switchMenu("SettingsMenu");
@@ -64,42 +61,9 @@ void ControlSettingsMenu::setup() {
 
 
 void ControlSettingsMenu::resize() {
-
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    upButton->setTextPos(middle, backgroudMenuY + offset);
-    upButton->setFontSize(widthButton / 14);
-
-    upButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY + offset);
-    upButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
-
-    downButton->setTextPos(middle, backgroudMenuY * 2 + offset);
-    downButton->setFontSize(widthButton / 14);
-
-    downButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY * 2 + offset);
-    downButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
-
-    leftButton->setTextPos(middle, backgroudMenuY * 3 + offset);
-    leftButton->setFontSize(widthButton / 14);
-
-    leftButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY * 3 + offset);
-    leftButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
-
-    rightButton->setTextPos(middle, backgroudMenuY * 4 + offset);
-    rightButton->setFontSize(widthButton / 14);
-
-    rightButtonValue->setButtonPos(middle + widthButton/2, backgroudMenuY * 4 + offset);
-    rightButtonValue->setButtonSize(widthButton/2, heightButton/2 - 3);
-
-    backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2 + heightButton + offset/2);
-    backButton->setButtonSize(widthButton, heightButton);*/
 }
 
 void ControlSettingsMenu::changeLanguage(){

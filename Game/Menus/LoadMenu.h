@@ -23,7 +23,6 @@ private:
     Button *thirdSaveButton;
 
     Button *backButton;
-
 };
 
 #endif // LOADMENU_H

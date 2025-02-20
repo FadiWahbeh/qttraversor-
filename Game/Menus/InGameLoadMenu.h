@@ -21,11 +21,8 @@ private:
     Button *firstSaveButton;
     Button *secondSaveButton;
     Button *thirdSaveButton;
-    Button *forthSaveButton;
-
 
     Button *backButton;
-
 };
 
 #endif // INGAMELOADMENU_H

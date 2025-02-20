@@ -11,35 +11,28 @@ SettingsMenu::SettingsMenu() : Menu() {
 }
 
 void SettingsMenu::setup() {
-
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
-
 
     soundButton = new Button("Sound",0,0,200,200);
     soundButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     soundButton->setCornerRadius(15);
 
-
     displayButton = new Button("Display",0,0,200,200);
     displayButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     displayButton->setCornerRadius(15);
-
 
     languageButton = new Button("Language",0,0,200,200);
     languageButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     languageButton->setCornerRadius(15);
 
-
     controlButton = new Button("Control",0,0,200,200);
     controlButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     controlButton->setCornerRadius(15);
 
-
     backButton = new Button("Back",0,0,200,200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
-
 
     addToGroup(background);
 
@@ -75,28 +68,10 @@ void SettingsMenu::setup() {
     });
 }
 
-void SettingsMenu::resize()
-{
-
+void SettingsMenu::resize() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
-    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    soundButton->setButtonPos(middle, backgroudMenuY + offset + offset/2);
-    soundButton->setButtonSize(widthButton, heightButton);
-
-    displayButton->setButtonPos(middle, backgroudMenuY + offset + (heightButton + offset/2));
-    displayButton->setButtonSize(widthButton, heightButton);
-
-    languageButton->setButtonPos(middle, backgroudMenuY + offset + 2 * heightButton + offset/2);
-    languageButton->setButtonSize(widthButton, heightButton);
-
-    controlButton->setButtonPos(middle, backgroudMenuY + offset + 3 * heightButton + offset/2);
-    controlButton->setButtonSize(widthButton, heightButton);
-
-    backButton->setButtonPos(middle, backgroudMenuY + offset + 4 * heightButton + offset/2);
-    backButton->setButtonSize(widthButton, heightButton);*/
-
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void SettingsMenu::changeLanguage(){

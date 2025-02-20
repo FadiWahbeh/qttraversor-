@@ -38,19 +38,19 @@ void InGameControlSettingsMenu::setup() {
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
 
-    addItem(upButton);
-    addItem(upButtonValue,0,0);
-    addItem(downButton,1,0);
-    addItem(downButtonValue,2,0);
-    addItem(leftButton,3,0);
-    addItem(leftButtonValue,4,0);
-    addItem(leftButton,5,0);
-    addItem(rightButtonValue,6,0);
-    addItem(backButton ,7,0);
+    addItem(upButton, 0, 0);
+    addItem(upButtonValue, 0, 1);
+    addItem(downButton, 1, 0);
+    addItem(downButtonValue, 1, 1);
+    addItem(leftButton, 2, 0);
+    addItem(leftButtonValue, 2, 1);
+    addItem(leftButton, 3, 0);
+    addItem(rightButtonValue, 3, 1);
+    addItem(backButton, 4, 0);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("InGameSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
     });
 }
 

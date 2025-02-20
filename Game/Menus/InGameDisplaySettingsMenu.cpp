@@ -13,7 +13,6 @@ InGameDisplaySettingsMenu::InGameDisplaySettingsMenu() : Menu() {
 void InGameDisplaySettingsMenu::setup() {
     fullscreenText = new Text("Fullscreen", 0, 0, 20);
 
-
     fullscreenCheckbox = new Checkbox(0, 0, 200, 200);
     fullscreenCheckbox->setTexture(":/textures/checkbox_blue.png", ":/textures/checkbox_blue_crossed.png");
     fullscreenCheckbox->setCheckbox(Widget::sceneData.settings->value("application/fullscreen", false).toBool());
@@ -25,24 +24,24 @@ void InGameDisplaySettingsMenu::setup() {
     resolutionChoiceButton->setTexture(":/textures/button.png", ":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
     resolutionChoiceButton->setOption(Widget::sceneData.settings->value("application/resolution", "720x480").toString());
 
-    applyButton = new Button("Apply", middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2, widthButton, heightButton);
+    applyButton = new Button("Apply", 0, 0, 200, 200);
     applyButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/button_pressed.png");
     applyButton->setCornerRadius(15);
 
-    backButton = new Button("Back", middle, backgroudMenuY + heightButton * 3 + offset * 2, widthButton, heightButton);
+    backButton = new Button("Back", 0, 0, 200, 200);
     backButton->setTexture(":/textures/button.png", ":/textures/broken_button.png", ":/textures/broken_button_pressed.png");
     backButton->setCornerRadius(15);
 
     addItem(fullscreenText,0,0);
-    addItem(fullscreenCheckbox,1,0);
-    addItem(resolutionText,2,0);
-    addItem(resolutionChoiceButton,3,0);
-    addItem(applyButton,4,0);
-    addItem(backButton,5,0);
+    addItem(fullscreenCheckbox,0,1, 0.2, 0.2, true);
+    addItem(resolutionText,1,0);
+    addItem(resolutionChoiceButton,1,1, 0.8, 0.8);
+    addItem(applyButton,2,0);
+    addItem(backButton,3,0);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
-        Widget::sceneData.menuManager->enableOverlay("InGameSettingsMenu");
+        Widget::sceneData.menuManager->switchMenu("InGameSettingsMenu");
     });
 
     QObject::connect(applyButton, &Button::clicked, [this]() {

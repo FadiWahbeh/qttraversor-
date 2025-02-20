@@ -24,7 +24,6 @@ private:
     Button *thirdSaveButton;
 
     Button *backButton;
-
 };
 
 #endif // SAVEMENU_H

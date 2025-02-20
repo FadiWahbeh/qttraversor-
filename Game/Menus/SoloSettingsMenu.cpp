@@ -47,24 +47,10 @@ void SoloSettingsMenu::setup() {
     });
 }
 
-void SoloSettingsMenu::resize()
-{
-
+void SoloSettingsMenu::resize() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
-    /*background->setPanelSize(Widget::sceneData.width, Widget::sceneData.height);
-
-    backgroundMenu->setPanelPos(middle - offset/2, backgroudMenuY);
-    backgroundMenu->setPanelSize(widthButton + offset, backgroudMenuHeight);
-
-    newGameButton->setButtonPos(middle, backgroudMenuY + offset);
-    newGameButton->setButtonSize(widthButton, heightButton);
-
-    loadSaveButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2);
-    loadSaveButton->setButtonSize(widthButton, heightButton);
-
-    backButton->setButtonPos(middle, backgroudMenuY + offset + heightButton + offset/2 + heightButton + offset/2);
-    backButton->setButtonSize(widthButton, heightButton);*/
+    background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
 void SoloSettingsMenu::changeLanguage(){

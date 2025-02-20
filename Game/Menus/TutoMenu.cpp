@@ -27,12 +27,11 @@ void TutoMenu::setup() {
     });
 }
 
-void TutoMenu::resize()
-{
+void TutoMenu::resize() {
     background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
 }
 
-void TutoMenu::changeLanguage(){
+void TutoMenu::changeLanguage() {
     if(Widget::sceneData.language == "ENG")
     {
         background->setTexture(":/Tuto/tuto_eng_ENG.png");
