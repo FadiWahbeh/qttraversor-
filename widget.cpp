@@ -134,25 +134,20 @@ void Widget::changeLanguage(const QString &languageCode) {
 }
 
 void Widget::setResolution(bool fullscreen, const QString &resolution) {
+    if (fullscreen) {
+        sceneData.widget->showFullScreen();
+    } else {
+        sceneData.widget->showNormal();
+    }
+    sceneData.settings->setValue("application/fullscreen", fullscreen);
+
     if (!sceneData.resolutions.contains(resolution)) {
         qWarning() << "Résolution non reconnue:" << resolution;
         return;
     }
 
     QPair<int, int> newSize = sceneData.resolutions[resolution];
-    QSize currentSize = sceneData.widget->size();
-    //bool isCurrentlyFullscreen = sceneData.widget->isFullScreen();
-
-    //if (isCurrentlyFullscreen != fullscreen) {
-        if (fullscreen) {
-            sceneData.widget->showFullScreen();
-        } else {
-            sceneData.widget->showNormal();
-        }
-
-        sceneData.settings->setValue("application/fullscreen", fullscreen);
-    //}
-
+    //QSize currentSize = sceneData.widget->size();
     //if (currentSize.width() != newSize.first || currentSize.height() != newSize.second) {
         sceneData.widget->setFixedSize(newSize.first, newSize.second); // setFixedSize or resize
         sceneData.width = newSize.first;

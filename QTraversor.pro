@@ -105,12 +105,11 @@ HEADERS += \
 FORMS += \
     widget.ui
 
-TRANSLATIONS += \
-    QTraversor_fr_FR.ts
+# TRANSLATIONS +=
 
-CONFIG += lupdate
-CONFIG += lrelease
-CONFIG += embed_translations
+# CONFIG += lupdate
+# CONFIG += lrelease
+# CONFIG += embed_translations
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
