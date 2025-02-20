@@ -42,7 +42,7 @@ void DisplaySettingsMenu::setup() {
     addItem(resolutionText,1,0);
     addItem(resolutionChoiceButton,1,1, 1, 0.6);
     addItem(applyButton,2,0);
-    addItem(backButton,3,0);
+    addItem(backButton,2,1);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");

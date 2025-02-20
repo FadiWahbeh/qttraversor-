@@ -13,7 +13,7 @@ void LanguageSettingsMenu::setup() {
     background = new Panel(0,0, Widget::sceneData.width, Widget::sceneData.height);
     background->setTexture(":/textures/background.png");
 
-    languageText = new Text("SubTittle", 0,0,20);
+    languageText = new Text("Langage", 0,0,20);
 
     QStringList languageChoiceOption = { "ENG","FR" };
 
@@ -31,9 +31,9 @@ void LanguageSettingsMenu::setup() {
     addToGroup(background);
 
     addItem(languageText,0,0);
-    addItem(languageMultichoiceButton,0,1,0.8,0.8);
+    addItem(languageMultichoiceButton,0,1,1,0.6);
     addItem(applyButton,1,0);
-    addItem(backButton,2,0);
+    addItem(backButton,1,1);
 
     QObject::connect(backButton, &Button::clicked, []() {
         Widget::sceneData.soundManager->playSound("rclick");
@@ -57,13 +57,13 @@ void LanguageSettingsMenu::resize()
 void LanguageSettingsMenu::changeLanguage(){
     if(Widget::sceneData.language == "ENG")
     {   
-        languageText->setText("Subtittle");
+        languageText->setText("Langage");
         applyButton->setText("Apply");
         backButton->setText("Back");
     }
     else if(Widget::sceneData.language == "FR")
     {
-        languageText->setText("Sous-titre");
+        languageText->setText("Langage");
         applyButton->setText("Appliquer");
         backButton->setText("Retour");
     }

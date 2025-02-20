@@ -21,7 +21,7 @@ void CreatePartyMenu::setup() {
 
     mapText = new Text("Map", 0, 0,20);
 
-    QStringList mapMultiChoiceOption = { "Map 1", "Map 1", "Procedural" };
+    QStringList mapMultiChoiceOption = { "Map 1", "Map 2", "Procedural" };
 
     mapMultiChoiceButton = new MultiChoiceButton(0, 0, 200, 200, mapMultiChoiceOption);
     mapMultiChoiceButton->setTexture(":/textures/button.png",":/textures/checkbox_blue_left.png", ":/textures/checkbox_blue_right.png");
@@ -45,9 +45,9 @@ void CreatePartyMenu::setup() {
     addToGroup(background);
 
     addItem(mapText,1,0);
-    addItem(mapMultiChoiceButton,1,1);
+    addItem(mapMultiChoiceButton,1,1,1,0.6);
     addItem(difficultyText,2,0);
-    addItem(difficultyChoiceButton,2,1);
+    addItem(difficultyChoiceButton,2,1,1,0.6);
     addItem(playerName,3,0);
     addItem(connectedPlayerCount,3,1);
     addItem(startButton,4,0);

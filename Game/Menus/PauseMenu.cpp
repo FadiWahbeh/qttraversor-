@@ -74,12 +74,16 @@ void PauseMenu::changeLanguage(){
     {
         saveButton->setText("Save");
         loadSaveButton->setText("Load");
+        settingsButton->setText("Settings");
+        backButton->setText("Back");
         mainMenuButton->setText("Main Menu");
     }
     else if(Widget::sceneData.language == "FR")
     {
         saveButton->setText("Sauvegarder");
         loadSaveButton->setText("Charger");
+        settingsButton->setText("Paramètre");
+        backButton->setText("Retour");
         mainMenuButton->setText("Menu Principale");
     }
 };

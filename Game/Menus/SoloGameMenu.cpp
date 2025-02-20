@@ -36,12 +36,12 @@ void SoloGameMenu::setup() {
 
     addToGroup(background);
 
-    addItem(startButton,0,0);
     addItem(mapText,1,0);
-    addItem(mapMultiChoiceButton,1,1, 0.8, 0.8);
+    addItem(mapMultiChoiceButton,1,1, 1, 0.6);
     addItem(difficultyText,2,0);
-    addItem(difficultyChoiceButton,2,1,0.8,0.8);
-    addItem(backButton,3,0);
+    addItem(difficultyChoiceButton,2,1,1,0.6);
+    addItem(startButton,3,0);
+    addItem(backButton,3,1);
 
     QObject::connect(startButton, &Button::clicked, [this]() {
         Widget::sceneData.soundManager->playSound("rclick");

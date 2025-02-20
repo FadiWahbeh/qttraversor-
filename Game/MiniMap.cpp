@@ -4,7 +4,7 @@
 
 #include "widget.h"
 
-MiniMap::MiniMap(QGraphicsItem *parent) : QGraphicsItem(parent), m_collisionData({{}}), m_playerPos(QPoint(0, 0)), m_offset(20), m_mapWidth(0), m_mapHeight(0), m_miniMapSize(300) {
+MiniMap::MiniMap(QGraphicsItem *parent) : QGraphicsItem(parent), m_collisionData({{}}), m_playerPos(QPoint(0, 0)), m_offset(20), m_mapWidth(0), m_mapHeight(0), m_miniMapSize(240) {
     QPointF topLeft = Widget::sceneData.view->mapToScene(Widget::sceneData.view->viewport()->rect().topLeft());
     float offsetX = topLeft.x() + Widget::sceneData.width - m_miniMapSize - m_offset;
     float offsetY = topLeft.y() + m_offset;
