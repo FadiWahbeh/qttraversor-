@@ -70,6 +70,8 @@ QByteArray MapDataPacket::serialize() const {
 
     stream << cols << rows;
 
+    qDebug() << cols << " - " << rows;
+
     stream << bossPosition.x() << bossPosition.y();
     stream << playerStart.x() << playerStart.y();
 
@@ -171,9 +173,11 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     stream >> cols >> rows;
 
     if (cols <= 0 || rows <= 0) {
-        qWarning() << "Erreur : Dimensions invalides. Cols:" << cols << "Rows:" << rows;
+        qWarning() << "Erreur : Dimensions invalides (" << cols << "x" << rows << ")";
         return false;
     }
+
+    qDebug() << cols << " - " << rows;
 
     int bossX, bossY;
     stream >> bossX >> bossY;
@@ -259,10 +263,13 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
         treasureData.append(QPoint(x, y));
     }
 
-    tileData.clear();
-    collisionData.clear();
-    tileData.resize(rows, QVector<int>(cols, 0));
-    collisionData.resize(rows, QVector<int>(cols, 0));
+    tileData.resize(rows);
+    collisionData.resize(rows);
+
+    for (int j = 0; j < rows; ++j) {
+        tileData[j].resize(cols);
+        collisionData[j].resize(cols);
+    }
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
