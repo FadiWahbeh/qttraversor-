@@ -73,17 +73,6 @@ QByteArray MapDataPacket::serialize() const {
     stream << bossPosition.x() << bossPosition.y();
     stream << playerStart.x() << playerStart.y();
 
-    auto serializeMatrix = [&](const QVector<QVector<int>>& matrix) {
-        for (const QVector<int>& row : std::as_const(matrix)) {
-            for (int value : std::as_const(row)) {
-                stream << value;
-            }
-        }
-    };
-
-    serializeMatrix(tileData);
-    serializeMatrix(collisionData);
-
     if (trapData.size() < 0) {
         qWarning() << "Erreur : Nombre de pièges négatif détecté !";
         return QByteArray();
@@ -113,6 +102,17 @@ QByteArray MapDataPacket::serialize() const {
     for (const QPoint& position : std::as_const(treasureData)) {
         stream << position.x() << position.y();
     }
+
+    auto serializeMatrix = [&](const QVector<QVector<int>>& matrix) {
+        for (const QVector<int>& row : std::as_const(matrix)) {
+            for (int value : std::as_const(row)) {
+                stream << value;
+            }
+        }
+    };
+
+    serializeMatrix(tileData);
+    serializeMatrix(collisionData);
 
     if (stream.status() != QDataStream::Ok) {
         qWarning() << "Erreur : Problème rencontré lors de la sérialisation.";
@@ -188,31 +188,6 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     }
     playerStart = QPoint(playerStartX, playerStartY);
 
-    tileData.clear();
-    collisionData.clear();
-    tileData.resize(rows, QVector<int>(cols, 0));
-    collisionData.resize(rows, QVector<int>(cols, 0));
-
-    for (int j = 0; j < rows; ++j) {
-        for (int i = 0; i < cols; ++i) {
-            if (stream.atEnd()) {
-                qWarning() << "Erreur : Données incomplètes lors de la lecture de tileData.";
-                return false;
-            }
-            stream >> tileData[j][i];
-        }
-    }
-
-    for (int j = 0; j < rows; ++j) {
-        for (int i = 0; i < cols; ++i) {
-            if (stream.atEnd()) {
-                qWarning() << "Erreur : Données incomplètes lors de la lecture de collisionData.";
-                return false;
-            }
-            stream >> collisionData[j][i];
-        }
-    }
-
     qsizetype trapCount = 0;
     stream >> trapCount;
 
@@ -279,6 +254,31 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
         }
 
         treasureData.append(QPoint(x, y));
+    }
+
+    tileData.clear();
+    collisionData.clear();
+    tileData.resize(rows, QVector<int>(cols, 0));
+    collisionData.resize(rows, QVector<int>(cols, 0));
+
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            if (stream.atEnd()) {
+                qWarning() << "Erreur : Données incomplètes lors de la lecture de tileData.";
+                return false;
+            }
+            stream >> tileData[j][i];
+        }
+    }
+
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            if (stream.atEnd()) {
+                qWarning() << "Erreur : Données incomplètes lors de la lecture de collisionData.";
+                return false;
+            }
+            stream >> collisionData[j][i];
+        }
     }
 
     return true;
