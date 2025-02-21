@@ -5,6 +5,7 @@
 
 #include "Engine/Inputs/InputManager.h"
 #include "Engine/Network/Packets/PlayerPosPacket.h"
+#include "Engine/Network/Packets/PickKeyPacket.h"
 
 #include <QDebug>
 
@@ -349,12 +350,7 @@ void Game::update() {
                     Widget::sceneData.soundManager->playSound("walking");
                     centerCameraOnPlayer();
 
-                    if (m_currentMap->isKey(pos)) {
-                        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
-                        m_playerKeyCount++;
-                        Widget::sceneData.soundManager->playSound("collect");
-                        //hud->collectKey();
-                    }
+                    pickKey(pos);
 
                     if (m_currentMap->isDoor(pos)) {
                         if (m_playerKeyCount == m_keyCount) {
@@ -384,6 +380,17 @@ void Game::update() {
                 }
             }
         }
+    }
+}
+
+void Game::pickKey(const QPoint& position) {
+    if (m_currentMap->isKey(position)) {
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
+        m_playerKeyCount++;
+        Widget::sceneData.soundManager->playSound("collect");
+        PickKeyPacket pickKeyPacket(position);
+        Widget::sceneData.networkManager->sendPacketToServer(pickKeyPacket);
+        //hud->collectKey();
     }
 }
 

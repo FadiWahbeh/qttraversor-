@@ -6,6 +6,7 @@
 #include "Packets/MapDataPacket.h"
 #include "Packets/WaitToServerStartPacket.h"
 #include "Packets/PlayerDisconnectedPacket.h"
+#include "Packets/PickKeyPacket.h"
 
 #include "widget.h"
 
@@ -157,6 +158,15 @@ void NetworkManager::onDataReceived() {
         m_playerNames.remove(playerName);
 
         Widget::sceneData.game->removePlayer(playerName);
+    } else if (packetType == Packet::Type::PickKey) {
+        PickKeyPacket pickKeyPacket;
+        pickKeyPacket.deserialize(data);
+
+        Widget::sceneData.game->pickKey(pickKeyPacket.getPosition());
+
+        if (m_role == Server) {
+            sendToAll(pickKeyPacket);
+        }
     } else {
         qDebug() << "Invalid packet received, type:" << packetType;
     }
