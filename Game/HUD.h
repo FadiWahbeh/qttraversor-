@@ -16,7 +16,7 @@ public:
     void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override;
 
 private:
-    void updateKeysText();
+    //void updateKeysText();
 
     int m_lives;
     int m_totalKeys;
@@ -25,7 +25,7 @@ private:
     QPixmap m_heartTexture;
     QPixmap m_keyTexture;
 
-    QGraphicsTextItem* m_keysTextItem;
+    //QGraphicsTextItem* m_keysTextItem;
 };
 
 #endif // HUD_H

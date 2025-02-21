@@ -322,7 +322,7 @@ void Game::update() {
             int x = 0;
             int y = 0;
 
-            /*if (m_currentMap->isDammageTaken(m_currentPlayer->getPosition().toPoint())) {
+            if (m_currentMap->isDammageTaken(m_currentPlayer->getPosition().toPoint())) {
                 //hud->loseLife();
                 m_lives--;
 
@@ -334,7 +334,7 @@ void Game::update() {
                 Widget::sceneData.soundManager->playSound("failing");
                 m_currentPlayer->setPosition(m_currentMap->getPlayerStartPosition());
                 centerCameraOnPlayer();
-            }*/
+            }
 
             if (InputManager::instance().isKeyPressed(Qt::Key_Z)) y = -1;
             if (InputManager::instance().isKeyPressed(Qt::Key_Q)) x = -1;
@@ -344,7 +344,7 @@ void Game::update() {
             if (x != 0 || y != 0) {
                 int newX = m_currentPlayer->getPosition().x() + x;
                 int newY = m_currentPlayer->getPosition().y() + y;
-                //if (m_currentMap->canMoveTo(newX, newY)) {
+                if (m_currentMap->canMoveTo(newX, newY)) {
                     QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
                     Widget::sceneData.soundManager->playSound("walking");
@@ -376,7 +376,7 @@ void Game::update() {
                     }
 
                     m_canMove = false;
-                    m_moveCooldownTimer.start(180); //180
+                    m_moveCooldownTimer.start(160); //180
 
                     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
                         PlayerPosPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
@@ -386,7 +386,7 @@ void Game::update() {
                             Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
                         }
                     }
-                //}
+                }
             }
         }
     }
@@ -398,7 +398,6 @@ void Game::pickKey(const QPoint& position) {
         m_playerKeyCount++;
         Widget::sceneData.soundManager->playSound("collect");
         //hud->collectKey();
-        qDebug() << "CLEE";
     }
 }
 
