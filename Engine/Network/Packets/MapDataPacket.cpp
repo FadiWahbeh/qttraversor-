@@ -49,9 +49,6 @@ QByteArray MapDataPacket::serialize() const {
     QDataStream stream(&data, QIODevice::WriteOnly);
     stream.setByteOrder(QDataStream::LittleEndian);
 
-    qsizetype estimatedSize = 50 + (cols * rows * 8) + (trapData.size() * 12) + (decorData.size() * 12) + (treasureData.size() * 8);
-    data.reserve(estimatedSize);
-
     stream << static_cast<quint8>(getType())
            << name;
 
@@ -71,6 +68,18 @@ QByteArray MapDataPacket::serialize() const {
     }
 
     stream << cols << rows;
+
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            stream << tileData[j][i];
+        }
+    }
+
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            stream << collisionData[j][i];
+        }
+    }
 
     qDebug() << cols << " - " << rows;
 
@@ -105,18 +114,6 @@ QByteArray MapDataPacket::serialize() const {
     stream << treasureData.size();
     for (const QPoint& position : std::as_const(treasureData)) {
         stream << position.x() << position.y();
-    }
-
-    for (int j = 0; j < rows; ++j) {
-        for (int i = 0; i < cols; ++i) {
-            stream << tileData[j][i];
-        }
-    }
-
-    for (int j = 0; j < rows; ++j) {
-        for (int i = 0; i < cols; ++i) {
-            stream << collisionData[j][i];
-        }
     }
 
     if (stream.status() != QDataStream::Ok) {
@@ -175,6 +172,18 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     if (cols <= 0 || rows <= 0) {
         qWarning() << "Erreur : Dimensions invalides (" << cols << "x" << rows << ")";
         return false;
+    }
+
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            stream >> tileData[j][i];
+        }
+    }
+
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            stream >> collisionData[j][i];
+        }
     }
 
     qDebug() << cols << " - " << rows;
@@ -261,26 +270,6 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
         }
 
         treasureData.append(QPoint(x, y));
-    }
-
-    tileData.resize(rows);
-    collisionData.resize(rows);
-
-    for (int j = 0; j < rows; ++j) {
-        tileData[j].resize(cols);
-        collisionData[j].resize(cols);
-    }
-
-    for (int j = 0; j < rows; ++j) {
-        for (int i = 0; i < cols; ++i) {
-            stream >> tileData[j][i];
-        }
-    }
-
-    for (int j = 0; j < rows; ++j) {
-        for (int i = 0; i < cols; ++i) {
-            stream >> collisionData[j][i];
-        }
     }
 
     return true;
