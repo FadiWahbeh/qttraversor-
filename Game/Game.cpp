@@ -351,6 +351,8 @@ void Game::update() {
                     centerCameraOnPlayer();
 
                     pickKey(pos);
+                    PickKeyPacket pickKeyPacket(pos);
+                    Widget::sceneData.networkManager->sendPacketToServer(pickKeyPacket);
 
                     if (m_currentMap->isDoor(pos)) {
                         if (m_playerKeyCount == m_keyCount) {
@@ -388,8 +390,6 @@ void Game::pickKey(const QPoint& position) {
         m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
         m_playerKeyCount++;
         Widget::sceneData.soundManager->playSound("collect");
-        PickKeyPacket pickKeyPacket(position);
-        Widget::sceneData.networkManager->sendPacketToServer(pickKeyPacket);
         //hud->collectKey();
     }
 }
