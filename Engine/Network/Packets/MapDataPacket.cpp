@@ -275,20 +275,12 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
-            if (stream.atEnd()) {
-                qWarning() << "Erreur : Données incomplètes lors de la lecture de tileData.";
-                return false;
-            }
             stream >> tileData[j][i];
         }
     }
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
-            if (stream.atEnd()) {
-                qWarning() << "Erreur : Données incomplètes lors de la lecture de collisionData.";
-                return false;
-            }
             stream >> collisionData[j][i];
         }
     }
