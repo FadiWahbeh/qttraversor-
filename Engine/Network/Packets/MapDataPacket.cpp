@@ -70,6 +70,9 @@ QByteArray MapDataPacket::serialize() const {
 
     stream << cols << rows;
 
+    stream << bossPosition.x() << bossPosition.y();
+    stream << playerStart.x() << playerStart.y();
+
     auto serializeMatrix = [&](const QVector<QVector<int>>& matrix) {
         for (const QVector<int>& row : std::as_const(matrix)) {
             for (int value : std::as_const(row)) {
@@ -110,9 +113,6 @@ QByteArray MapDataPacket::serialize() const {
     for (const QPoint& position : std::as_const(treasureData)) {
         stream << position.x() << position.y();
     }
-
-    stream << bossPosition.x() << bossPosition.y();
-    stream << playerStart.x() << playerStart.y();
 
     if (stream.status() != QDataStream::Ok) {
         qWarning() << "Erreur : Problème rencontré lors de la sérialisation.";
@@ -171,6 +171,22 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
         qWarning() << "Erreur : Dimensions invalides. Cols:" << cols << "Rows:" << rows;
         return false;
     }
+
+    int bossX, bossY;
+    stream >> bossX >> bossY;
+    if (stream.status() != QDataStream::Ok) {
+        qWarning() << "Erreur lors de la lecture de la position du boss.";
+        return false;
+    }
+    bossPosition = QPoint(bossX, bossY);
+
+    int playerStartX, playerStartY;
+    stream >> playerStartX >> playerStartY;
+    if (stream.status() != QDataStream::Ok) {
+        qWarning() << "Erreur lors de la lecture de la position de départ du joueur.";
+        return false;
+    }
+    playerStart = QPoint(playerStartX, playerStartY);
 
     tileData.clear();
     collisionData.clear();
@@ -264,22 +280,6 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
 
         treasureData.append(QPoint(x, y));
     }
-
-    int bossX, bossY;
-    stream >> bossX >> bossY;
-    if (stream.status() != QDataStream::Ok) {
-        qWarning() << "Erreur lors de la lecture de la position du boss.";
-        return false;
-    }
-    bossPosition = QPoint(bossX, bossY);
-
-    int playerStartX, playerStartY;
-    stream >> playerStartX >> playerStartY;
-    if (stream.status() != QDataStream::Ok) {
-        qWarning() << "Erreur lors de la lecture de la position de départ du joueur.";
-        return false;
-    }
-    playerStart = QPoint(playerStartX, playerStartY);
 
     return true;
 }
