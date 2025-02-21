@@ -107,17 +107,15 @@ QByteArray MapDataPacket::serialize() const {
         stream << position.x() << position.y();
     }
 
-    for (int j = 0; j < Widget::sceneData.game->getCurrentMap()->getTileData().size(); ++j) {
-        const QVector<int>& row = Widget::sceneData.game->getCurrentMap()->getTileData()[j];
-        for (int i = 0; i < row.size(); ++i) {
-            stream << row[i];
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            stream << tileData[j][i];
         }
     }
 
-    for (int j = 0; j < collisionData.size(); ++j) {
-        const QVector<int>& row = collisionData[j];
-        for (int i = 0; i < row.size(); ++i) {
-            stream << row[i];
+    for (int j = 0; j < rows; ++j) {
+        for (int i = 0; i < cols; ++i) {
+            stream << collisionData[j][i];
         }
     }
 
