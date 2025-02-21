@@ -45,20 +45,33 @@ MapDataPacket::MapDataPacket(
 QByteArray MapDataPacket::serialize() const {
     QByteArray data;
     QDataStream stream(&data, QIODevice::WriteOnly);
+    stream.setByteOrder(QDataStream::LittleEndian);
+
+    data.reserve(1024);
 
     stream << static_cast<quint8>(getType())
-           << name
-           << playerNames.size();
+           << name;
 
-    for (const auto& playerName : playerNames) {
+    if (playerNames.size() < 0) {
+        qWarning() << "Erreur : Nombre de joueurs négatif détecté !";
+        return QByteArray();
+    }
+
+    stream << playerNames.size();
+    for (const QString& playerName : std::as_const(playerNames)) {
         stream << playerName;
+    }
+
+    if (cols <= 0 || rows <= 0) {
+        qWarning() << "Erreur : Dimensions invalides lors de la sérialisation. Cols:" << cols << " Rows:" << rows;
+        return QByteArray();
     }
 
     stream << cols << rows;
 
     auto serializeMatrix = [&](const QVector<QVector<int>>& matrix) {
-        for (const auto& row : matrix) {
-            for (int value : row) {
+        for (const QVector<int>& row : std::as_const(matrix)) {
+            for (int value : std::as_const(row)) {
                 stream << value;
             }
         }
@@ -67,32 +80,43 @@ QByteArray MapDataPacket::serialize() const {
     serializeMatrix(tileData);
     serializeMatrix(collisionData);
 
-    stream << trapData.size();
+    if (trapData.size() < 0) {
+        qWarning() << "Erreur : Nombre de pièges négatif détecté !";
+        return QByteArray();
+    }
 
-    for (TrapInfo trap : trapData) {
-        stream << trap.x;
-        stream << trap.y;
-        stream << trap.type;
+    stream << trapData.size();
+    for (const TrapInfo& trap : std::as_const(trapData)) {
+        stream << trap.x << trap.y << trap.type;
+    }
+
+    if (decorData.size() < 0) {
+        qWarning() << "Erreur : Nombre de décors négatif détecté !";
+        return QByteArray();
     }
 
     stream << decorData.size();
+    for (const DecorInfo& decor : std::as_const(decorData)) {
+        stream << decor.x << decor.y << decor.type;
+    }
 
-    for (DecorInfo decor : decorData) {
-        stream << decor.x;
-        stream << decor.y;
-        stream << decor.type;
+    if (treasureData.size() < 0) {
+        qWarning() << "Erreur : Nombre de trésors négatif détecté !";
+        return QByteArray();
     }
 
     stream << treasureData.size();
-
-    for (QPoint position : treasureData) {
-        stream << position.x();
-        stream << position.y();
+    for (const QPoint& position : std::as_const(treasureData)) {
+        stream << position.x() << position.y();
     }
 
     stream << bossPosition.x() << bossPosition.y();
-
     stream << playerStart.x() << playerStart.y();
+
+    if (stream.status() != QDataStream::Ok) {
+        qWarning() << "Erreur : Problème rencontré lors de la sérialisation.";
+        return QByteArray();
+    }
 
     return data;
 }
@@ -100,7 +124,7 @@ QByteArray MapDataPacket::serialize() const {
 
 bool MapDataPacket::deserialize(const QByteArray &data) {
     QDataStream stream(data);
-    stream.setByteOrder(QDataStream::LittleEndian); // Assurez-vous du bon ordre des octets
+    stream.setByteOrder(QDataStream::LittleEndian);
     quint8 type;
 
     if (data.size() < sizeof(type)) {
@@ -137,6 +161,8 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
         }
         playerNames.append(playerName);
     }
+
+    qDebug() << playerNames;
 
     stream >> cols >> rows;
 
@@ -256,5 +282,3 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
 
     return true;
 }
-
-
