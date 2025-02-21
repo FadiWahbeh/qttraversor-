@@ -322,7 +322,7 @@ void Game::update() {
             int x = 0;
             int y = 0;
 
-            if (m_currentMap->isDammageTaken(m_currentPlayer->getPosition().toPoint())) {
+            /*if (m_currentMap->isDammageTaken(m_currentPlayer->getPosition().toPoint())) {
                 //hud->loseLife();
                 m_lives--;
 
@@ -334,7 +334,7 @@ void Game::update() {
                 Widget::sceneData.soundManager->playSound("failing");
                 m_currentPlayer->setPosition(m_currentMap->getPlayerStartPosition());
                 centerCameraOnPlayer();
-            }
+            }*/
 
             if (InputManager::instance().isKeyPressed(Qt::Key_Z)) y = -1;
             if (InputManager::instance().isKeyPressed(Qt::Key_Q)) x = -1;
@@ -344,15 +344,22 @@ void Game::update() {
             if (x != 0 || y != 0) {
                 int newX = m_currentPlayer->getPosition().x() + x;
                 int newY = m_currentPlayer->getPosition().y() + y;
-                if (m_currentMap->canMoveTo(newX, newY)) {
+                //if (m_currentMap->canMoveTo(newX, newY)) {
                     QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
                     Widget::sceneData.soundManager->playSound("walking");
                     centerCameraOnPlayer();
 
                     pickKey(pos);
-                    PickKeyPacket pickKeyPacket(pos);
-                    Widget::sceneData.networkManager->sendPacketToServer(pickKeyPacket);
+
+                    if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
+                        PickKeyPacket pickKeyPacket(pos);
+                        if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
+                            Widget::sceneData.networkManager->sendToAll(pickKeyPacket);
+                        } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
+                            Widget::sceneData.networkManager->sendPacketToServer(pickKeyPacket);
+                        }
+                    }
 
                     if (m_currentMap->isDoor(pos)) {
                         if (m_playerKeyCount == m_keyCount) {
@@ -379,7 +386,7 @@ void Game::update() {
                             Widget::sceneData.networkManager->sendPacketToServer(playerPosPacket);
                         }
                     }
-                }
+                //}
             }
         }
     }
