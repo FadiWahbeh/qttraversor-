@@ -478,6 +478,14 @@ void Game::loadMap (const QString& name,
     Widget::sceneData.scene->setSceneRect(QRect(0, 0, m_currentMap->boundingRect().x(), m_currentMap->boundingRect().y()));
 }
 
+void Game::removePlayer(const QString& name) {
+    Player* player = m_players.take(name);
+    if (player) {
+        Widget::sceneData.scene->removeItem(player);
+    }
+    m_players.remove(name);
+}
+
 void Game::unloadMap() {
     if (m_currentMap) {
         Widget::sceneData.scene->removeItem(m_currentMap);

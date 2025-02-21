@@ -12,7 +12,8 @@ public:
         PlayerName,
         WaitToServerStart,
         StartGame,
-        MapData
+        MapData,
+        PlayerDisconnected
     };
 
     virtual ~Packet() = default;
@@ -20,8 +21,6 @@ public:
     virtual Type getType() const = 0;
     virtual QByteArray serialize() const = 0;
     virtual bool deserialize(const QByteArray &data) = 0;
-
-    //static Packet* createPacket(Type type, const QByteArray &data);
 };
 
 #endif // PACKET_H

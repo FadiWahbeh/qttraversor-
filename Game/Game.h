@@ -40,6 +40,8 @@ public:
     void update();
     void updateMap();
 
+    void removePlayer(const QString& name);
+
     Map* getCurrentMap() { return m_currentMap; }
     const MapInfo& getMapInfos(const QString& name) { return m_maps[name]; }
 

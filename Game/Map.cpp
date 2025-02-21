@@ -222,35 +222,25 @@ void Map::loadLevel(const QVector<QVector<int>>& tileData,
                     const QPoint& playerStart) {
     m_tileData.clear();
     m_tileData = tileData;
-    qDebug() << "TileData: " << tileData.size() << ", " << tileData[0].size();
 
     m_collisionData.clear();
     m_collisionData = collisionData;
-    qDebug() << "CollisionData: " << collisionData.size() << ", " << collisionData[0].size();
 
     m_trapData.clear();
     m_trapData = trapData;
-    qDebug() << "TrapData: " << trapData.size();
 
     m_decorData.clear();
     m_decorData = decorData;
-    qDebug() << "DecorData: " << decorData.size();
 
     m_treasureData.clear();
     m_treasureData = treasureData;
-    qDebug() << "TreasureData: " << treasureData.size();
 
     m_rows = m_tileData.size();
     m_cols = m_tileData[0].size();
-    qDebug() << "Cols: " << m_tileData.size() << ", Rows: " << m_tileData[0].size();
 
     m_bossPosition = bossPosition;
-    qDebug() << "BossPosition: " << bossPosition.x() << ", " << bossPosition.y();
 
     m_playerStartPosition = playerStart;
-    qDebug() << "PlayerStart: " << playerStart.x() << ", " << playerStart.y();
-
-    //loadLevel();
 }
 
 bool Map::canMoveTo(int x, int y) {
