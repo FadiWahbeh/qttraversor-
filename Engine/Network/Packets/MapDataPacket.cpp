@@ -103,16 +103,19 @@ QByteArray MapDataPacket::serialize() const {
         stream << position.x() << position.y();
     }
 
-    auto serializeMatrix = [&](const QVector<QVector<int>>& matrix) {
-        for (const QVector<int>& row : std::as_const(matrix)) {
-            for (int value : std::as_const(row)) {
-                stream << value;
-            }
+    for (int j = 0; j < tileData.size(); ++j) {
+        const QVector<int>& row = tileData[j];
+        for (int i = 0; i < row.size(); ++i) {
+            stream << row[i];
         }
-    };
+    }
 
-    serializeMatrix(tileData);
-    serializeMatrix(collisionData);
+    for (int j = 0; j < collisionData.size(); ++j) {
+        const QVector<int>& row = collisionData[j];
+        for (int i = 0; i < row.size(); ++i) {
+            stream << row[i];
+        }
+    }
 
     if (stream.status() != QDataStream::Ok) {
         qWarning() << "Erreur : Problème rencontré lors de la sérialisation.";
