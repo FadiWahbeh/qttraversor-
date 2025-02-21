@@ -105,15 +105,15 @@ QByteArray MapDataPacket::serialize() const {
         stream << position.x() << position.y();
     }
 
-    for (int j = 0; j < tileData.size(); ++j) {
-        const QVector<int>& row = tileData[j];
+    for (int j = 0; j < collisionData.size(); ++j) {
+        const QVector<int>& row = collisionData[j];
         for (int i = 0; i < row.size(); ++i) {
             stream << row[i];
         }
     }
 
-    for (int j = 0; j < collisionData.size(); ++j) {
-        const QVector<int>& row = collisionData[j];
+    for (int j = 0; j < tileData.size(); ++j) {
+        const QVector<int>& row = tileData[j];
         for (int i = 0; i < row.size(); ++i) {
             stream << row[i];
         }
@@ -273,21 +273,21 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
-            if (stream.atEnd()) {
-                qWarning() << "Erreur : Données incomplètes lors de la lecture de tileData.";
+            /*if (stream.atEnd()) {
+                qWarning() << "Erreur : Données incomplètes lors de la lecture de collisionData.";
                 return false;
-            }
-            stream >> tileData[j][i];
+            }*/
+            stream >> collisionData[j][i];
         }
     }
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
-            if (stream.atEnd()) {
-                qWarning() << "Erreur : Données incomplètes lors de la lecture de collisionData.";
+            /*if (stream.atEnd()) {
+                qWarning() << "Erreur : Données incomplètes lors de la lecture de tileData.";
                 return false;
-            }
-            stream >> collisionData[j][i];
+            }*/
+            stream >> tileData[j][i];
         }
     }
 
