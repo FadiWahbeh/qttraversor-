@@ -47,7 +47,8 @@ QByteArray MapDataPacket::serialize() const {
     QDataStream stream(&data, QIODevice::WriteOnly);
     stream.setByteOrder(QDataStream::LittleEndian);
 
-    data.reserve(1024);
+    qsizetype estimatedSize = 50 + (cols * rows * 8) + (trapData.size() * 12) + (decorData.size() * 12) + (treasureData.size() * 8);
+    data.reserve(estimatedSize);
 
     stream << static_cast<quint8>(getType())
            << name;
