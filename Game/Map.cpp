@@ -207,8 +207,7 @@ void Map::loadLevel() {
     }
 }
 
-void Map::loadLevel(const QString& name,
-                    const QVector<QVector<int>>& tileData,
+void Map::loadLevel(const QVector<QVector<int>>& tileData,
                     const QVector<QVector<int>>& collisionData,
                     const QVector<TrapInfo>& trapData,
                     const QVector<DecorInfo>& decorData,

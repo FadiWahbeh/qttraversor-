@@ -27,8 +27,7 @@ public:
     int getCellHeight() { return m_cellHeight; }
 
     void loadLevel();
-    void loadLevel(const QString& name,
-                   const QVector<QVector<int>>& tileData,
+    void loadLevel(const QVector<QVector<int>>& tileData,
                    const QVector<QVector<int>>& collisionData,
                    const QVector<TrapInfo>& trapData,
                    const QVector<DecorInfo>& decorData,

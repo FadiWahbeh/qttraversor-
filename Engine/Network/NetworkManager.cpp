@@ -132,7 +132,7 @@ void NetworkManager::onDataReceived() {
 
         m_state = InGame;
 
-        Widget::sceneData.game->loadMap(mapDataPacket.getMapName(), mapDataPacket.getTileData(), mapDataPacket.getCollisionData(), mapDataPacket.getPlayerStart());
+        Widget::sceneData.game->loadMap(mapDataPacket.getMapName(), mapDataPacket.getTileData(), mapDataPacket.getCollisionData(), mapDataPacket.getTrapData(), mapDataPacket.getDecorData(), mapDataPacket.getTreasureData(), mapDataPacket.getBossPosition(), mapDataPacket.getPlayerStart());
         Widget::sceneData.game->setPlayers(mapDataPacket.getPlayerNames());
     } else if (packetType == Packet::Type::PlayerPosition) {
         PlayerPosPacket playerPosPacket;
