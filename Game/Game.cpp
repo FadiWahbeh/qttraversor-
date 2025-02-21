@@ -391,6 +391,7 @@ void Game::pickKey(const QPoint& position) {
         m_playerKeyCount++;
         Widget::sceneData.soundManager->playSound("collect");
         //hud->collectKey();
+        qDebug() << "CLEE";
     }
 }
 
