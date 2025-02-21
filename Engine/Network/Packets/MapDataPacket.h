@@ -27,38 +27,38 @@ public:
     QByteArray serialize() const override;
     bool deserialize(const QByteArray &data) override;
 
-    const qreal& getCols() { return cols; }
-    const qreal& getRows() { return rows; }
+    const qreal& getCols() { return m_cols; }
+    const qreal& getRows() { return m_rows; }
 
-    const QVector<QVector<int>>& getTileData() const { return tileData; }
-    const QVector<QVector<int>>& getCollisionData() const { return collisionData; }
+    const QVector<QVector<int>>& getTileData() const { return m_tileData; }
+    const QVector<QVector<int>>& getCollisionData() const { return m_collisionData; }
 
-    const QVector<TrapInfo>& getTrapData() const { return trapData; }
-    const QVector<DecorInfo>& getDecorData() const { return decorData; }
-    const QVector<QPoint>& getTreasureData() const { return treasureData; }
+    const QVector<TrapInfo>& getTrapData() const { return m_trapData; }
+    const QVector<DecorInfo>& getDecorData() const { return m_decorData; }
+    const QVector<QPoint>& getTreasureData() const { return m_treasureData; }
 
-    QPoint getBossPosition() const { return bossPosition; }
-    QPoint getPlayerStart() const { return playerStart; }
+    QPoint getBossPosition() const { return m_bossPosition; }
+    QPoint getPlayerStart() const { return m_playerStart; }
 
-    const QString& getMapName() { return name; }
-    const QVector<QString>& getPlayerNames() { return playerNames; }
+    const QString& getMapName() { return m_name; }
+    const QVector<QString>& getPlayerNames() { return m_playerNames; }
 
 private:
-    QString name;
-    QVector<QString> playerNames;
+    QString m_name;
+    QVector<QString> m_playerNames;
 
-    QVector<QVector<int>> tileData;
-    QVector<QVector<int>> collisionData;
+    QVector<QVector<int>> m_tileData;
+    QVector<QVector<int>> m_collisionData;
 
-    QVector<TrapInfo> trapData;
-    QVector<DecorInfo> decorData;
-    QVector<QPoint> treasureData;
+    QVector<TrapInfo> m_trapData;
+    QVector<DecorInfo> m_decorData;
+    QVector<QPoint> m_treasureData;
 
-    QPoint bossPosition;
-    QPoint playerStart;
+    QPoint m_bossPosition;
+    QPoint m_playerStart;
 
-    qreal cols;
-    qreal rows;
+    qreal m_cols;
+    qreal m_rows;
 };
 
 #endif // MAPINFOSPACKET_H
