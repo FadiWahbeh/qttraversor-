@@ -97,7 +97,6 @@
         <file>textures/players/player_3_up_1.png</file>
         <file>textures/players/player_3_up_2.png</file>
         <file>sounds/rclick.wav</file>
-        <file>sounds/background.wav</file>
         <file>textures/maps/grass_2_bottom.png</file>
         <file>textures/maps/grass_2_full_1.png</file>
         <file>textures/maps/grass_2_full_2.png</file>
@@ -166,5 +165,6 @@
         <file>sounds/failing.wav</file>
         <file>sounds/walking.wav</file>
         <file>sounds/winning.wav</file>
+        <file>sounds/background.wav</file>
     </qresource>
 </RCC>

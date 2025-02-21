@@ -12,15 +12,16 @@
 class MapDataPacket : public Packet
 {
 public:
-    MapDataPacket(const QString& name = "",
-                  const QVector<QString>& playerNames = {},
-                  const QVector<QVector<int>>& tileData = {},
-                  const QVector<QVector<int>>& collisionData = {},
-                  const QVector<TrapInfo>& trapData = {},
-                  const QVector<DecorInfo>& decorData = {},
-                  const QVector<QPoint>& treasureData = {},
-                  const QPoint& bossPosition = QPoint(),
-                  const QPoint& playerStart = QPoint(0, 0));
+    MapDataPacket();
+    MapDataPacket(const QString& name,
+                  const QVector<QString>& playerNames,
+                  const QVector<QVector<int>>& tileData,
+                  const QVector<QVector<int>>& collisionData,
+                  const QVector<TrapInfo>& trapData,
+                  const QVector<DecorInfo>& decorData,
+                  const QVector<QPoint>& treasureData,
+                  const QPoint& bossPosition,
+                  const QPoint& playerStart);
 
     Type getType() const override { return Packet::Type::MapData; }
     QByteArray serialize() const override;

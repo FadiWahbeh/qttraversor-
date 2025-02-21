@@ -80,14 +80,24 @@ void NetworkManager::onNewConnection() {
 }
 
 void NetworkManager::onDataReceived() {
+    qDebug() << "COUCOU 1";
+
     QTcpSocket *senderSocket = qobject_cast<QTcpSocket *>(sender());
     if (!senderSocket) return;
+
+    qDebug() << "COUCOU 2";
 
     QByteArray data = senderSocket->readAll();
     QDataStream stream(data);
 
     quint8 packetType;
     stream >> packetType;
+
+    qDebug() << "COUCOU 3 : " << packetType;
+
+    if (packetType == Packet::Type::MapData) {
+        qDebug() << "COUCOU 3 : OOOOOH";
+    }
 
     if (packetType == Packet::Type::PlayerName) {
         PlayerNamePacket namePacket;
@@ -112,6 +122,9 @@ void NetworkManager::onDataReceived() {
         WaitToServerStartPacket waitToServerStartPacket;
         sendToClient(senderSocket, waitToServerStartPacket);
     } else if (packetType == Packet::Type::WaitToServerStart) {
+        WaitToServerStartPacket waitToServerStartPacket;
+        waitToServerStartPacket.deserialize(data);
+
         m_state = WaitServerToStart;
         emit stateChanged(m_state);
 
@@ -125,10 +138,15 @@ void NetworkManager::onDataReceived() {
         Widget::sceneData.game->loadMap(startGamePacket.getMapName());
         Widget::sceneData.game->setPlayers(startGamePacket.getPlayerNames());
     } else if (packetType == Packet::Type::MapData) {
+        qDebug() << "COUCOU 4";
         MapDataPacket mapDataPacket;
+        qDebug() << "COUCOU 5";
+
         if (!mapDataPacket.deserialize(data)) {
             qWarning() << "Map initialization error";
         }
+
+        qDebug() << "COUCOU 6";
 
         m_state = InGame;
 

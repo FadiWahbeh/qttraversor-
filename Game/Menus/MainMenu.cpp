@@ -75,6 +75,8 @@ void MainMenu::resize() {
     applyLayout(Widget::sceneData.width, Widget::sceneData.height);
 
     background->setItemSize(Widget::sceneData.width, Widget::sceneData.height);
+
+    settingsButton->setItemSize(Widget::sceneData.width/20, Widget::sceneData.width/20);
 }
 
 void MainMenu::changeLanguage(){

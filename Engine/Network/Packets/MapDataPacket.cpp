@@ -4,6 +4,20 @@
 #include <QIODevice>
 #include <QDebug>
 
+MapDataPacket::MapDataPacket() :
+    name(""),
+    playerNames({}),
+    tileData({{}}),
+    collisionData({{}}),
+    trapData({}),
+    decorData({}),
+    treasureData({}),
+    bossPosition(QPoint(0, 0)),
+    playerStart(QPoint(0, 0)),
+    cols(tileData.size()),
+    rows(tileData[0].size())
+{}
+
 MapDataPacket::MapDataPacket(
     const QString& name,
     const QVector<QString>& playerNames,
@@ -86,8 +100,13 @@ QByteArray MapDataPacket::serialize() const {
 
 bool MapDataPacket::deserialize(const QByteArray &data) {
     QDataStream stream(data);
+    stream.setByteOrder(QDataStream::LittleEndian); // Assurez-vous du bon ordre des octets
     quint8 type;
-    int playerX, playerY;
+
+    if (data.size() < sizeof(type)) {
+        qWarning() << "Erreur : paquet trop petit pour contenir un type valide.";
+        return false;
+    }
 
     stream >> type;
 
@@ -102,26 +121,51 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     qsizetype count;
     stream >> count;
 
+    if (count < 0) {
+        qWarning() << "Erreur : Nombre négatif de joueurs détecté !";
+        return false;
+    }
+
     playerNames.clear();
+    playerNames.reserve(count);
     for (qsizetype i = 0; i < count; ++i) {
         QString playerName;
         stream >> playerName;
+        if (stream.status() != QDataStream::Ok) {
+            qWarning() << "Erreur lors de la lecture des noms des joueurs.";
+            return false;
+        }
         playerNames.append(playerName);
     }
 
     stream >> cols >> rows;
 
+    if (cols <= 0 || rows <= 0) {
+        qWarning() << "Erreur : Dimensions invalides. Cols:" << cols << "Rows:" << rows;
+        return false;
+    }
+
+    tileData.clear();
+    collisionData.clear();
     tileData.resize(rows, QVector<int>(cols, 0));
     collisionData.resize(rows, QVector<int>(cols, 0));
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
+            if (stream.atEnd()) {
+                qWarning() << "Erreur : Données incomplètes lors de la lecture de tileData.";
+                return false;
+            }
             stream >> tileData[j][i];
         }
     }
 
     for (int j = 0; j < rows; ++j) {
         for (int i = 0; i < cols; ++i) {
+            if (stream.atEnd()) {
+                qWarning() << "Erreur : Données incomplètes lors de la lecture de collisionData.";
+                return false;
+            }
             stream >> collisionData[j][i];
         }
     }
@@ -129,45 +173,88 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
     qsizetype trapCount = 0;
     stream >> trapCount;
 
-    for (int i = 0; i < trapCount; i++) {
+    if (trapCount < 0) {
+        qWarning() << "Erreur : Nombre négatif de pièges détecté !";
+        return false;
+    }
+
+    trapData.clear();
+    trapData.reserve(trapCount);
+    for (qsizetype i = 0; i < trapCount; i++) {
         int x, y;
         TrapType type;
-        stream >> x;
-        stream >> y;
-        stream >> type;
+        stream >> x >> y >> type;
+
+        if (stream.status() != QDataStream::Ok) {
+            qWarning() << "Erreur lors de la lecture des pièges.";
+            return false;
+        }
+
         trapData.append({x, y, type});
     }
 
     qsizetype decorCount = 0;
     stream >> decorCount;
 
-    for (int i = 0; i < decorCount; i++) {
+    if (decorCount < 0) {
+        qWarning() << "Erreur : Nombre négatif de décors détecté !";
+        return false;
+    }
+
+    decorData.clear();
+    decorData.reserve(decorCount);
+    for (qsizetype i = 0; i < decorCount; i++) {
         int x, y;
         DecorType type;
-        stream >> x;
-        stream >> y;
-        stream >> type;
+        stream >> x >> y >> type;
+
+        if (stream.status() != QDataStream::Ok) {
+            qWarning() << "Erreur lors de la lecture des décors.";
+            return false;
+        }
+
         decorData.append({x, y, type});
     }
 
     qsizetype treasureCount = 0;
     stream >> treasureCount;
 
-    for (int i = 0; i < treasureCount; i++) {
+    if (treasureCount < 0) {
+        qWarning() << "Erreur : Nombre négatif de trésors détecté !";
+        return false;
+    }
+
+    treasureData.clear();
+    treasureData.reserve(treasureCount);
+    for (qsizetype i = 0; i < treasureCount; i++) {
         int x, y;
-        stream >> x;
-        stream >> y;
+        stream >> x >> y;
+
+        if (stream.status() != QDataStream::Ok) {
+            qWarning() << "Erreur lors de la lecture des trésors.";
+            return false;
+        }
+
         treasureData.append(QPoint(x, y));
     }
 
     int bossX, bossY;
-    stream >> bossX << bossY;
+    stream >> bossX >> bossY;
+    if (stream.status() != QDataStream::Ok) {
+        qWarning() << "Erreur lors de la lecture de la position du boss.";
+        return false;
+    }
     bossPosition = QPoint(bossX, bossY);
 
     int playerStartX, playerStartY;
-    stream >> playerStartX << playerStartY;
+    stream >> playerStartX >> playerStartY;
+    if (stream.status() != QDataStream::Ok) {
+        qWarning() << "Erreur lors de la lecture de la position de départ du joueur.";
+        return false;
+    }
     playerStart = QPoint(playerStartX, playerStartY);
 
     return true;
 }
+
 
