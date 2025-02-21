@@ -94,4 +94,5 @@
 -spawn 15 15
 -boss 15 2
 -treasure 2 15
--treasure 20 15
+-treasure 17 15
+-treasure 4 4
