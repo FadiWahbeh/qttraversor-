@@ -13,7 +13,8 @@ public:
         WaitToServerStart,
         StartGame,
         MapData,
-        PlayerDisconnected
+        PlayerDisconnected,
+        PickKey
     };
 
     virtual ~Packet() = default;

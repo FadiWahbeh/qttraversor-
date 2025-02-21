@@ -67,6 +67,7 @@ HEADERS += \
     Engine/Network/Packet.h \
     Engine/Network/Packets/MapDataReceivedPacket.h \
     Engine/Network/Packets/MapInfosPacket.h \
+    Engine/Network/Packets/PickKeyPacket.h \
     Engine/Network/Packets/PlayerDisconnectedPacket.h \
     Engine/Network/Packets/PlayerNamePacket.h \
     Engine/Network/Packets/PlayerPosPacket.h \

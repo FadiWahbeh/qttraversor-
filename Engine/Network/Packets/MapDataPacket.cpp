@@ -4,8 +4,6 @@
 #include <QIODevice>
 #include <QDebug>
 
-#include "widget.h"
-
 MapDataPacket::MapDataPacket() :
     m_name(""),
     m_playerNames({}),

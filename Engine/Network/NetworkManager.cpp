@@ -201,8 +201,12 @@ void NetworkManager::onDisconnected() {
 
     qDebug() << "Player" << playerName << "disconnected";
 
+    Widget::sceneData.game->removePlayer(playerName);
+
     emit playerDisconnected(senderSocket);
     emit playerCountChanged(m_playerNames.size());
+
+    sendToAll(PlayerDisconnectedPacket(playerName));
 }
 
 void NetworkManager::sendToAll(const Packet &packet) {
