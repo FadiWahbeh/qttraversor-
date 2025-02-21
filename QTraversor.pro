@@ -19,6 +19,7 @@ SOURCES += \
     Engine/Sounds/SoundManager.cpp \
     Engine/Widgets/Button.cpp \
     Game/Game.cpp \
+    Game/HUD.cpp \
     Game/Map.cpp \
     Game/MapGenerator/DungeonProceduralGenerator.cpp \
     Game/MapGenerator/ProceduralGenerationAlgorithms.cpp \
@@ -73,7 +74,9 @@ HEADERS += \
     Engine/Sounds/SoundManager.h \
     Engine/Widgets/Button.h \
     Engine/Widgets/Item.h \
+    Game/Decor.h \
     Game/Game.h \
+    Game/HUD.h \
     Game/Map.h \
     Game/MapGenerator/DungeonProceduralGenerator.h \
     Game/MapGenerator/ProceduralGenerationAlgorithms.h \
@@ -113,6 +116,7 @@ HEADERS += \
     Game/Menus/TutoMenu.h \
     Game/Menus/test.h \
     Game/Player.h \
+    Game/Trap.h \
     widget.h
 
 FORMS += \

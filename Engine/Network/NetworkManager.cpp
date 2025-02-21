@@ -171,6 +171,7 @@ void NetworkManager::addServerPlayer(const QString &playerName)
 
     emit playerConnected(nullptr, playerName);
     emit playerCountChanged(m_playerNames.size());
+    emit stateChanged(m_state);
 }
 
 
@@ -185,8 +186,8 @@ void NetworkManager::onDisconnected() {
     senderSocket->deleteLater();
 
     qDebug() << "Player" << playerName << "disconnected";
-    emit playerDisconnected(senderSocket);
 
+    emit playerDisconnected(senderSocket);
     emit playerCountChanged(m_playerNames.size());
 }
 

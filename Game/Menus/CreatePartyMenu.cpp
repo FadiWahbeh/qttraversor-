@@ -65,9 +65,20 @@ void CreatePartyMenu::setup() {
 
         if (Widget::sceneData.game->getMapInfos(mapMultiChoiceButton->getCurrentOption()).procedural) {
             Map* map = Widget::sceneData.game->getCurrentMap();
-            const QVector<QVector<int>> tileData = map->getTileData();
-            const QVector<QVector<int>> collisionData = map->getCollisionData();
-            MapDataPacket mapDataPacket(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames(), tileData.size(), tileData[0].size(), tileData, collisionData, map->getPlayerStartPosition());
+            const QVector<QVector<int>>& tileData = map->getTileData();
+            const QVector<QVector<int>>& collisionData = map->getCollisionData();
+            const QVector<TrapInfo>& trapData = map->getTrapData();
+            const QVector<DecorInfo>& decorData = map->getDecorData();
+            const QVector<QPoint>& treasureData = map->getTreasureData();
+            MapDataPacket mapDataPacket(mapMultiChoiceButton->getCurrentOption(),
+                                        Widget::sceneData.networkManager->getPlayerNames(),
+                                        tileData,
+                                        collisionData,
+                                        trapData,
+                                        decorData,
+                                        treasureData,
+                                        map->getBossPosition(),
+                                        map->getPlayerStartPosition());
             Widget::sceneData.networkManager->sendToAll(mapDataPacket);
         } else {
             StartGamePacket startGamePacker(mapMultiChoiceButton->getCurrentOption(), Widget::sceneData.networkManager->getPlayerNames());

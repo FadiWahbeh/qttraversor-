@@ -4,9 +4,15 @@
 #include <QGraphicsItem>
 #include <QString>
 
+#include "Game/Trap.h"
+#include "Game/Decor.h"
+
 struct MapInfo {
     QString filePath;
     QVector<QPixmap> textures;
+    QVector<QPixmap> collectable;
+    QMap<TrapType, QVector<QPixmap>> trapTextures;
+    QMap<DecorType, QVector<QPixmap>> decorTextures;
     bool procedural;
 };
 
@@ -21,25 +27,41 @@ public:
     int getCellHeight() { return m_cellHeight; }
 
     void loadLevel();
-    void loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart);
+    void loadLevel(const QString& name,
+                   const QVector<QVector<int>>& tileData,
+                   const QVector<QVector<int>>& collisionData,
+                   const QVector<TrapInfo>& trapData,
+                   const QVector<DecorInfo>& decorData,
+                   const QVector<QPoint>& treasureData,
+                   const QPoint& bossPosition,
+                   const QPoint& playerStart);
 
     bool canMoveTo(int x, int y);
 
-    QPoint getPlayerStartPosition() { return m_playerStartPosition; }
+    bool isKey(const QPoint& position);
+    bool isDoor(const QPoint& position);
+    bool isDammageTaken(const QPoint& position);
+
+    void updateMap();
 
     const QVector<QVector<int>>& getTileData() { return m_tileData; }
     const QVector<QVector<int>>& getCollisionData() { return m_collisionData; }
+    const QVector<TrapInfo>& getTrapData() { return m_trapData; }
+    const QVector<DecorInfo>& getDecorData() { return m_decorData; }
+    const QVector<QPoint>& getTreasureData() { return m_treasureData; }
+    const QPoint& getBossPosition() { return m_bossPosition; }
+    const QPoint& getPlayerStartPosition() { return m_playerStartPosition; }
 
     const MapInfo& getMapInfos() { return m_mapInfos; }
-
-    const QPoint& getBossPosition() { return m_bossPosition; }
-    const QPoint& getShopPosition() { return m_shopPosition; }
-    const QPoint& getTreasurePosition() { return m_treasurePosition; }
 
 private:
     QVector<QVector<int>> m_tileData;
     QVector<QVector<int>> m_collisionData;
     QVector<QVector<int>> m_itemData;
+
+    QVector<TrapInfo> m_trapData;
+    QVector<DecorInfo> m_decorData;
+    QVector<QPoint> m_treasureData;
 
     QSet<QPair<QPoint, QPoint>> connectedRooms;
 
@@ -54,8 +76,8 @@ private:
     float m_cellHeight;
 
     QPoint m_bossPosition;
-    QPoint m_shopPosition;
-    QPoint m_treasurePosition;
+
+    int animCount;
 };
 
 #endif // MAP_H

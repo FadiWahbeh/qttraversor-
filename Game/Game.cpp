@@ -8,7 +8,7 @@
 
 #include <QDebug>
 
-Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
+Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false), m_playerKeyCount(0), m_keyCount(0), m_lives(3) {
     const int numCharacters = 4;
 
     playerSprites.resize(numCharacters);
@@ -38,6 +38,11 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
             QPixmap(QString(":/textures/players/player_%1_left_2.png").arg(i))
         };
     }
+
+    QVector<QPixmap> collectable_textures = {
+        QPixmap(":/textures/collectables/key.png"),                 //0
+        QPixmap(":/textures/collectables/door.png")                 //1
+    };
 
     QVector<QPixmap> setTextures_1 = {
         QPixmap(":/textures/maps/grass_1.png"),                     //0
@@ -102,14 +107,191 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false) {
         QPixmap(":/textures/maps/dirt.png")                         //12
     };
 
-    m_maps.insert("Map 1", { ":/levels/level1.txt",  setTextures_1, false});
-    m_maps.insert("Map 2", { ":/levels/level2.txt",  setTextures_2, false});
-    m_maps.insert("Procedural", { "",  rogue_like_textures, true});
+    QMap<TrapType, QVector<QPixmap>> trap_textures = {
+        {
+            TrapType::TRAP_1,
+            {
+                QPixmap(":/textures/traps/trap_0_0.png"),
+                QPixmap(":/textures/traps/trap_0_1.png")
+            }
+        },
+        {
+            TrapType::TRAP_2,
+            {
+                QPixmap(":/textures/traps/trap_1_0.png"),
+                QPixmap(":/textures/traps/trap_1_1.png")
+            }
+        },
+        {
+            TrapType::TRAP_3,
+            {
+                QPixmap(":/textures/traps/trap_2_0.png"),
+                QPixmap(":/textures/traps/trap_2_1.png")
+            }
+        },
+        {
+            TrapType::TRAP_4,
+            {
+                QPixmap(":/textures/traps/trap_3_0.png"),
+                QPixmap(":/textures/traps/trap_3_1.png")
+            }
+        }
+    };
 
-    //m_miniMap = new MiniMap();
+    QMap<DecorType, QVector<QPixmap>> decor_textures = {
+        {
+            DecorType::JAR_1,
+            {
+                QPixmap(":/textures/decors/jar_0_0.png"),
+                QPixmap(":/textures/decors/jar_0_1.png")
+            }
+        },
+        {
+            DecorType::JAR_2,
+            {
+                QPixmap(":/textures/decors/jar_1_0.png"),
+                QPixmap(":/textures/decors/jar_1_1.png")
+            }
+        },
+        {
+            DecorType::JAR_3,
+            {
+                QPixmap(":/textures/decors/jar_2_0.png"),
+                QPixmap(":/textures/decors/jar_2_1.png")
+            }
+        },
+        {
+            DecorType::JAR_4,
+            {
+                QPixmap(":/textures/decors/jar_3_0.png"),
+                QPixmap(":/textures/decors/jar_3_1.png")
+            }
+        },
+        {
+            DecorType::SKULL_1,
+            {
+                QPixmap(":/textures/decors/skull_0_0.png"),
+                QPixmap(":/textures/decors/skull_0_1.png")
+            }
+        },
+        {
+            DecorType::SKULL_2,
+            {
+                QPixmap(":/textures/decors/skull_1_0.png"),
+                QPixmap(":/textures/decors/skull_1_1.png")
+            }
+        },
+        {
+            DecorType::SKULL_3,
+            {
+                QPixmap(":/textures/decors/skull_2_0.png"),
+                QPixmap(":/textures/decors/skull_2_1.png")
+            }
+        },
+        {
+            DecorType::SKULL_4,
+            {
+                QPixmap(":/textures/decors/skull_3_0.png"),
+                QPixmap(":/textures/decors/skull_3_1.png")
+            }
+        },
+        {
+            DecorType::SKULL_5,
+            {
+                QPixmap(":/textures/decors/skull_4_0.png"),
+                QPixmap(":/textures/decors/skull_4_1.png")
+            }
+        },
+        {
+            DecorType::SKULL_6,
+            {
+                QPixmap(":/textures/decors/skull_5_0.png"),
+                QPixmap(":/textures/decors/skull_5_1.png")
+            }
+        },
+        {
+            DecorType::BONE_1,
+            {
+                QPixmap(":/textures/decors/bone_0_0.png"),
+                QPixmap(":/textures/decors/bone_0_1.png")
+            }
+        },
+        {
+            DecorType::BONE_2,
+            {
+                QPixmap(":/textures/decors/bone_1_0.png"),
+                QPixmap(":/textures/decors/bone_1_1.png")
+            }
+        },
+        {
+            DecorType::BONE_3,
+            {
+                QPixmap(":/textures/decors/bone_2_0.png"),
+                QPixmap(":/textures/decors/bone_2_1.png")
+            }
+        },
+        {
+            DecorType::BONE_4,
+            {
+                QPixmap(":/textures/decors/bone_3_0.png"),
+                QPixmap(":/textures/decors/bone_3_1.png")
+            }
+        },
+        {
+            DecorType::BONE_5,
+            {
+                QPixmap(":/textures/decors/bone_4_0.png"),
+                QPixmap(":/textures/decors/bone_4_1.png")
+            }
+        },
+        {
+            DecorType::BONE_6,
+            {
+                QPixmap(":/textures/decors/bone_5_0.png"),
+                QPixmap(":/textures/decors/bone_5_1.png")
+            }
+        },
+        {
+            DecorType::CANDLE_1,
+            {
+                QPixmap(":/textures/decors/candle_0_0.png"),
+                QPixmap(":/textures/decors/candle_0_1.png")
+            }
+        },
+        {
+            DecorType::CANDLE_2,
+            {
+                QPixmap(":/textures/decors/candle_1_0.png"),
+                QPixmap(":/textures/decors/candle_1_1.png")
+            }
+        },
+        {
+            DecorType::CANDLE_3,
+            {
+                QPixmap(":/textures/decors/candle_2_0.png"),
+                QPixmap(":/textures/decors/candle_2_1.png")
+            }
+        },
+        {
+            DecorType::CANDLE_4,
+            {
+                QPixmap(":/textures/decors/candle_3_0.png"),
+                QPixmap(":/textures/decors/candle_3_1.png")
+            }
+        }
+    };
+
+    m_maps.insert("Map 1", { ":/levels/level1.txt",  setTextures_1, collectable_textures, trap_textures, decor_textures, false});
+    m_maps.insert("Map 2", { ":/levels/level2.txt",  setTextures_2, collectable_textures, trap_textures, decor_textures, false});
+    m_maps.insert("Procedural", { "",  rogue_like_textures, collectable_textures, trap_textures, decor_textures, true});
+
+    m_miniMap = new MiniMap();
 
     connect(&m_updateTimer, &QTimer::timeout, this, &Game::update);
     m_updateTimer.start(32);
+
+    connect(&m_updateMapTimer, &QTimer::timeout, this, &Game::updateMap);
+    m_updateMapTimer.start(1000);
 
     m_moveCooldownTimer.setSingleShot(true);
     connect(&m_moveCooldownTimer, &QTimer::timeout, this, [this]() {
@@ -133,9 +315,25 @@ void Game::update() {
     }
 
     if (m_currentMap && !m_pauseMenu && m_canMove) {
+        m_currentMap->update();
+
         if (m_currentPlayer) {
             int x = 0;
             int y = 0;
+
+            if (m_currentMap->isDammageTaken(m_currentPlayer->getPosition().toPoint())) {
+                //hud->loseLife();
+                m_lives--;
+
+                if (m_lives <= 0) {
+                    unloadMap();
+                    Widget::sceneData.menuManager->switchMenu("MainMenu");
+                }
+
+                Widget::sceneData.soundManager->playSound("failing");
+                m_currentPlayer->setPosition(m_currentMap->getPlayerStartPosition());
+                centerCameraOnPlayer();
+            }
 
             if (InputManager::instance().isKeyPressed(Qt::Key_Z)) y = -1;
             if (InputManager::instance().isKeyPressed(Qt::Key_Q)) x = -1;
@@ -148,14 +346,32 @@ void Game::update() {
                 if (m_currentMap->canMoveTo(newX, newY)) {
                     QPoint pos(newX, newY);
                     m_currentPlayer->setPosition(pos);
+                    Widget::sceneData.soundManager->playSound("walking");
                     centerCameraOnPlayer();
+
+                    if (m_currentMap->isKey(pos)) {
+                        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
+                        m_playerKeyCount++;
+                        Widget::sceneData.soundManager->playSound("collect");
+                        //hud->collectKey();
+                    }
+
+                    if (m_currentMap->isDoor(pos)) {
+                        if (m_playerKeyCount == m_keyCount) {
+                            unloadMap();
+                            Widget::sceneData.soundManager->playSound("winning");
+                            Widget::sceneData.menuManager->switchMenu("MainMenu");
+                        }
+                    }
 
                     Widget::sceneData.menuManager->resizeMenus();
 
-                    //m_miniMap->updateMiniMap(pos);
+                    if (m_miniMap) {
+                        m_miniMap->updateMiniMap(pos);
+                    }
 
                     m_canMove = false;
-                    m_moveCooldownTimer.start(180);
+                    m_moveCooldownTimer.start(180); //180
 
                     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
                         PlayerPosPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
@@ -168,6 +384,12 @@ void Game::update() {
                 }
             }
         }
+    }
+}
+
+void Game::updateMap() {
+    if (m_currentMap) {
+        m_currentMap->updateMap();
     }
 }
 
@@ -206,31 +428,52 @@ void Game::loadMap(const QString& name) {
     m_currentMap = new Map(m_maps[name]);
     m_currentMap->loadLevel();
 
+    m_keyCount = m_currentMap->getTreasureData().size();
+
+    //hud = new HUD(m_lives, m_keyCount);
+
     Widget::sceneData.scene->addItem(m_currentMap);
+    //Widget::sceneData.scene->addItem(hud);
 
-    //m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
-    //Widget::sceneData.scene->addItem(m_miniMap);
+    if (m_miniMap) {
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
+        Widget::sceneData.scene->addItem(m_miniMap);
 
-    //if (m_currentPlayer) {
-        //m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
-    //}
+        if (m_currentPlayer) {
+            m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
+        }
+    }
 
     Widget::sceneData.scene->setSceneRect(m_currentMap->boundingRect());
 }
 
-void Game::loadMap(const QString& name, const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart) {
+void Game::loadMap (const QString& name,
+                    const QVector<QVector<int>>& tileData,
+                    const QVector<QVector<int>>& collisionData,
+                    const QVector<TrapInfo>& trapData,
+                    const QVector<DecorInfo>& decorData,
+                    const QVector<QPoint>& treasureData,
+                    const QPoint& bossPosition,
+                    const QPoint& playerStart) {
     closePauseMenu();
     m_currentMap = new Map(m_maps[name]);
-    m_currentMap->loadLevel(tileData, collisionData, playerStart);
+    m_currentMap->loadLevel(tileData, collisionData, trapData, decorData, treasureData, bossPosition, playerStart);
+
+    m_keyCount = m_currentMap->getTreasureData().size();
+
+    //hud = new HUD(m_lives, m_keyCount);
 
     Widget::sceneData.scene->addItem(m_currentMap);
+    //Widget::sceneData.scene->addItem(hud);
 
-    //m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getBossPosition(), m_currentMap->getShopPosition(), m_currentMap->getTreasurePosition());
-    //Widget::sceneData.scene->addItem(m_miniMap);
+    if (m_miniMap) {
+        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
+        Widget::sceneData.scene->addItem(m_miniMap);
 
-    //if (m_currentPlayer) {
-        //m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
-    //}
+        if (m_currentPlayer) {
+            m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
+        }
+    }
 
     Widget::sceneData.scene->setSceneRect(QRect(0, 0, m_currentMap->boundingRect().x(), m_currentMap->boundingRect().y()));
 }
@@ -239,9 +482,9 @@ void Game::unloadMap() {
     if (m_currentMap) {
         Widget::sceneData.scene->removeItem(m_currentMap);
     }
-    //if (m_miniMap) {
-        //Widget::sceneData.scene->removeItem(m_miniMap);
-    //}
+    if (m_miniMap) {
+        Widget::sceneData.scene->removeItem(m_miniMap);
+    }
 
     for (const QString& name : m_players.keys()) {
         Widget::sceneData.scene->removeItem(m_players[name]);

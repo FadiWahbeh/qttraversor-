@@ -4,8 +4,29 @@
 #include <QIODevice>
 #include <QDebug>
 
-MapDataPacket::MapDataPacket(const QString& name, const QVector<QString>& playerNames, int rows, int cols, const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart)
-    : rows(rows), cols(cols), tileData(tileData), collisionData(collisionData), playerStart(playerStart), name(name), playerNames(playerNames) {}
+MapDataPacket::MapDataPacket(
+    const QString& name,
+    const QVector<QString>& playerNames,
+    const QVector<QVector<int>>& tileData,
+    const QVector<QVector<int>>& collisionData,
+    const QVector<TrapInfo>& trapData,
+    const QVector<DecorInfo>& decorData,
+    const QVector<QPoint>& treasureData,
+    const QPoint& bossPosition,
+    const QPoint& playerStart) :
+
+    name(name),
+    playerNames(playerNames),
+    tileData(tileData),
+    collisionData(collisionData),
+    trapData(trapData),
+    decorData(decorData),
+    treasureData(treasureData),
+    bossPosition(bossPosition),
+    playerStart(playerStart),
+    cols(tileData.size()),
+    rows(tileData[0].size())
+{}
 
 QByteArray MapDataPacket::serialize() const {
     QByteArray data;
@@ -19,7 +40,7 @@ QByteArray MapDataPacket::serialize() const {
         stream << playerName;
     }
 
-    stream << cols << rows << playerStart.x() << playerStart.y();
+    stream << cols << rows;
 
     auto serializeMatrix = [&](const QVector<QVector<int>>& matrix) {
         for (const auto& row : matrix) {
@@ -31,6 +52,33 @@ QByteArray MapDataPacket::serialize() const {
 
     serializeMatrix(tileData);
     serializeMatrix(collisionData);
+
+    stream << trapData.size();
+
+    for (TrapInfo trap : trapData) {
+        stream << trap.x;
+        stream << trap.y;
+        stream << trap.type;
+    }
+
+    stream << decorData.size();
+
+    for (DecorInfo decor : decorData) {
+        stream << decor.x;
+        stream << decor.y;
+        stream << decor.type;
+    }
+
+    stream << treasureData.size();
+
+    for (QPoint position : treasureData) {
+        stream << position.x();
+        stream << position.y();
+    }
+
+    stream << bossPosition.x() << bossPosition.y();
+
+    stream << playerStart.x() << playerStart.y();
 
     return data;
 }
@@ -61,9 +109,7 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
         playerNames.append(playerName);
     }
 
-    stream >> cols >> rows >> playerX >> playerY;
-
-    playerStart = QPoint(playerX, playerY);
+    stream >> cols >> rows;
 
     tileData.resize(rows, QVector<int>(cols, 0));
     collisionData.resize(rows, QVector<int>(cols, 0));
@@ -79,6 +125,48 @@ bool MapDataPacket::deserialize(const QByteArray &data) {
             stream >> collisionData[j][i];
         }
     }
+
+    qsizetype trapCount = 0;
+    stream >> trapCount;
+
+    for (int i = 0; i < trapCount; i++) {
+        int x, y;
+        TrapType type;
+        stream >> x;
+        stream >> y;
+        stream >> type;
+        trapData.append({x, y, type});
+    }
+
+    qsizetype decorCount = 0;
+    stream >> decorCount;
+
+    for (int i = 0; i < decorCount; i++) {
+        int x, y;
+        DecorType type;
+        stream >> x;
+        stream >> y;
+        stream >> type;
+        decorData.append({x, y, type});
+    }
+
+    qsizetype treasureCount = 0;
+    stream >> treasureCount;
+
+    for (int i = 0; i < treasureCount; i++) {
+        int x, y;
+        stream >> x;
+        stream >> y;
+        treasureData.append(QPoint(x, y));
+    }
+
+    int bossX, bossY;
+    stream >> bossX << bossY;
+    bossPosition = QPoint(bossX, bossY);
+
+    int playerStartX, playerStartY;
+    stream >> playerStartX << playerStartY;
+    playerStart = QPoint(playerStartX, playerStartY);
 
     return true;
 }

@@ -79,6 +79,11 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.soundManager->addSound("rclick", ":/sounds/rclick.wav", SoundManager::Effect);
 
+    sceneData.soundManager->addSound("winning", ":/sounds/winning.wav", SoundManager::Game);
+    sceneData.soundManager->addSound("failing", ":/sounds/failing.wav", SoundManager::Game);
+    sceneData.soundManager->addSound("walking", ":/sounds/walking.wav", SoundManager::Game);
+    sceneData.soundManager->addSound("collect", ":/sounds/collect.wav", SoundManager::Game);
+
     sceneData.soundManager->startBackgroundMusic("background", ":/sounds/background.wav");
 
 

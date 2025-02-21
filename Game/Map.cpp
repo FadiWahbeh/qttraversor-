@@ -4,6 +4,8 @@
 #include <QRandomGenerator>
 #include <QtMath>
 #include <QString>
+#include <QTimer>
+#include <QPainter>
 
 #include "widget.h"
 
@@ -14,6 +16,7 @@ Map::Map(const MapInfo &infos, QGraphicsItem *parent) :
     m_tileData({{}}),
     m_collisionData({{}}),
     m_itemData({{}}),
+    m_treasureData({{}}),
     connectedRooms({}),
     m_mapInfos(infos),
     m_playerStartPosition(QPoint(0, 0)),
@@ -22,9 +25,7 @@ Map::Map(const MapInfo &infos, QGraphicsItem *parent) :
     m_cellWidth(64),
     m_cellHeight(64),
     m_bossPosition(QPoint(0, 0)),
-    m_shopPosition(QPoint(0, 0)),
-    m_treasurePosition(QPoint(0, 0)) {
-
+    animCount(0) {
 }
 
 QRectF Map::boundingRect() const {
@@ -37,14 +38,6 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
 
     painter->setRenderHint(QPainter::SmoothPixmapTransform, false);
 
-    //if (!m_mapInfos.procedural) {
-    //    m_cellWidth = std::round(static_cast<float>(Widget::sceneData.width) / static_cast<float>(m_cols));
-    //    m_cellHeight = std::round(static_cast<float>(Widget::sceneData.height) / static_cast<float>(m_rows));
-    //}
-
-    //m_cellWidth = Widget::sceneData.width / 20;
-    //m_cellHeight = Widget::sceneData.width / 20;
-
     for (int row = 0; row < m_rows; ++row) {
         for (int col = 0; col < m_cols; ++col) {
             int tileIndex = m_tileData[row][col];
@@ -53,6 +46,66 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
             }
         }
     }
+
+    for (const TrapInfo& trap : m_trapData) {
+        if (trap.x < m_cols && trap.y < m_rows) {
+            if (m_mapInfos.trapTextures.contains(trap.type)) {
+                if (!m_mapInfos.trapTextures[trap.type].isEmpty()) {
+                    const QPixmap& texture = m_mapInfos.trapTextures[trap.type].at(animCount);
+
+                    if (!texture.isNull()) {
+                        painter->drawPixmap(int(trap.x * m_cellWidth), int(trap.y * m_cellHeight), m_cellWidth, m_cellHeight, texture);
+                    } else {
+                        qDebug() << "Erreur: Texture NULL pour le piège de type" << trap.type;
+                    }
+                } else {
+                    qDebug() << "Erreur: Liste de textures vides" << trap.type;
+                }
+            } else {
+                qDebug() << "Erreur: Aucune texture trouvée pour le piège de type" << trap.type;
+            }
+        } else {
+            qDebug() << "Erreur: Position du piège hors des limites de la carte:" << trap.x << trap.y;
+        }
+    }
+
+    for (const DecorInfo& decor : m_decorData) {
+        if (decor.x < m_cols && decor.y < m_rows) {
+            if (m_mapInfos.decorTextures.contains(decor.type)) {
+                if (!m_mapInfos.decorTextures[decor.type].isEmpty()) {
+                    const QPixmap& texture = m_mapInfos.decorTextures[decor.type].at(animCount);
+
+                    if (!texture.isNull()) {
+                        painter->drawPixmap(int(decor.x * m_cellWidth), int(decor.y * m_cellHeight), m_cellWidth, m_cellHeight, texture);
+                    } else {
+                        qDebug() << "Erreur: Texture NULL pour le piège de type" << decor.type;
+                    }
+                } else {
+                    qDebug() << "Erreur: Liste de textures vides" << decor.type;
+                }
+            } else {
+                qDebug() << "Erreur: Aucune texture trouvée pour le piège de type" << decor.type;
+            }
+        } else {
+            qDebug() << "Erreur: Position du piège hors des limites de la carte:" << decor.x << decor.y;
+        }
+    }
+
+    for (const QPoint& pos : m_treasureData) {
+        painter->drawPixmap(int(pos.x() * m_cellWidth), int(pos.y() * m_cellHeight), m_cellWidth, m_cellHeight, m_mapInfos.collectable[0]);
+    }
+
+    painter->drawPixmap(int(m_bossPosition.x() * m_cellWidth), int(m_bossPosition.y() * m_cellHeight), m_cellWidth, m_cellHeight, m_mapInfos.collectable[1]);
+}
+
+void Map::updateMap() {
+    animCount++;
+
+    if (animCount > 1) {
+        animCount = 0;
+    }
+
+    QGraphicsItem::update();
 }
 
 void Map::loadLevel() {
@@ -65,8 +118,10 @@ void Map::loadLevel() {
 
         m_playerStartPosition = dungeonProceduralGenerator.getStartPosition();
         m_bossPosition = dungeonProceduralGenerator.getBossPosition();
-        m_shopPosition = dungeonProceduralGenerator.getShopPosition();
-        m_treasurePosition = dungeonProceduralGenerator.getTreasurePosition();
+        m_treasureData = dungeonProceduralGenerator.getTreasureData();
+
+        m_trapData = dungeonProceduralGenerator.getTrapData();
+        m_decorData = dungeonProceduralGenerator.getDecorData();
 
         if (!m_tileData.isEmpty() && !m_tileData[0].isEmpty()) {
             m_rows = m_tileData.size() - 1;
@@ -138,14 +193,10 @@ void Map::loadLevel() {
                 qreal x = lineSplited[1].toInt();
                 qreal y = lineSplited[2].toInt();
                 m_bossPosition = QPoint(x, y);
-            } else if (id == "-shop") {
-                qreal x = lineSplited[1].toInt();
-                qreal y = lineSplited[2].toInt();
-                m_shopPosition = QPoint(x, y);
             } else if (id == "-treasure") {
                 qreal x = lineSplited[1].toInt();
                 qreal y = lineSplited[2].toInt();
-                m_treasurePosition = QPoint(x, y);
+                m_treasureData.append(QPoint(x, y));
             }
         }
 
@@ -156,15 +207,33 @@ void Map::loadLevel() {
     }
 }
 
-void Map::loadLevel(const QVector<QVector<int>>& tileData, const QVector<QVector<int>>& collisionData, const QPoint& playerStart) {
+void Map::loadLevel(const QString& name,
+                    const QVector<QVector<int>>& tileData,
+                    const QVector<QVector<int>>& collisionData,
+                    const QVector<TrapInfo>& trapData,
+                    const QVector<DecorInfo>& decorData,
+                    const QVector<QPoint>& treasureData,
+                    const QPoint& bossPosition,
+                    const QPoint& playerStart) {
     m_tileData.clear();
     m_tileData = tileData;
 
     m_collisionData.clear();
     m_collisionData = collisionData;
 
+    m_trapData.clear();
+    m_trapData = trapData;
+
+    m_decorData.clear();
+    m_decorData = decorData;
+
+    m_treasureData.clear();
+    m_treasureData = treasureData;
+
     m_rows = m_tileData.size();
     m_cols = m_tileData[0].size();
+
+    m_bossPosition = bossPosition;
 
     m_playerStartPosition = playerStart;
 }
@@ -175,4 +244,28 @@ bool Map::canMoveTo(int x, int y) {
     }
 
     return m_collisionData[y][x] == 0;
+}
+
+bool Map::isKey(const QPoint& position) {
+    if (m_treasureData.contains(position)) {
+        m_treasureData.removeOne(position);
+        return true;
+    }
+
+    return false;
+}
+
+bool Map::isDoor(const QPoint& position) {
+    return m_bossPosition == position;
+}
+
+bool Map::isDammageTaken(const QPoint& position) {
+    if (animCount == 0) {
+        for (TrapInfo trap : m_trapData) {
+            if (trap.x == position.x() && trap.y == position.y()) {
+                return true;
+            }
+        }
+    }
+    return false;
 }

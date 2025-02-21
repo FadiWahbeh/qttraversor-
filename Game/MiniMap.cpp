@@ -47,26 +47,24 @@ void MiniMap::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
     float bossY = m_bossPosition.y() * cellHeight + cellHeight/2;
     painter->drawEllipse(QPointF(bossX, bossY), cellWidth, cellHeight);
 
-    painter->setBrush(Qt::green);
-    float shopX = m_shopPosition.x() * cellWidth + cellWidth/2;
-    float shopY = m_shopPosition.y() * cellHeight + cellHeight/2;
-    painter->drawEllipse(QPointF(shopX, shopY), cellWidth, cellHeight);
-
     painter->setBrush(Qt::yellow);
-    float treasureX = m_treasurePosition.x() * cellWidth + cellWidth/2;
-    float treasureY = m_treasurePosition.y() * cellHeight + cellHeight/2;
-    painter->drawEllipse(QPointF(treasureX, treasureY), cellWidth, cellHeight);
+    for (const QPoint& pos : m_treasureData) {
+        float treasureX = pos.x() * cellWidth + cellWidth/2;
+        float treasureY = pos.y() * cellHeight + cellHeight/2;
+        painter->drawEllipse(QPointF(treasureX, treasureY), cellWidth, cellHeight);
+    }
 }
 
-void MiniMap::loadMap(const QVector<QVector<int>> &collisionData, QPoint bossPosition, QPoint shopPosition, QPoint treasurePosition) {
+void MiniMap::loadMap(const QVector<QVector<int>> &collisionData, QVector<QPoint> treasureData, QPoint bossPosition) {
     prepareGeometryChange();
+
     m_collisionData = collisionData;
+    m_treasureData = treasureData;
+
     m_mapWidth = m_collisionData.size();
     m_mapHeight = m_collisionData[0].size();
 
     m_bossPosition = bossPosition;
-    m_shopPosition = shopPosition;
-    m_treasurePosition = treasurePosition;
 }
 
 void MiniMap::updateMiniMap(QPoint playerPosition) {

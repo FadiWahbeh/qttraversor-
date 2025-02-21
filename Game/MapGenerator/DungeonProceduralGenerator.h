@@ -6,6 +6,10 @@
 #include <QList>
 #include <QVector>
 #include <QRect>
+#include <QPixmap>
+
+#include "Game/Trap.h"
+#include "Game/Decor.h"
 
 struct BSPNode {
     QRect room;
@@ -23,11 +27,12 @@ public:
     const QVector<QVector<int>>& getCollisionData();
     const QVector<QVector<int>>& getItemData();
 
-    const QPoint& getStartPosition();
+    const QVector<TrapInfo>& getTrapData();
+    const QVector<DecorInfo>& getDecorData();
+    const QVector<QPoint>& getTreasureData();
 
+    const QPoint& getStartPosition();
     const QPoint& getBossPosition();
-    const QPoint& getShopPosition();
-    const QPoint& getTreasurePosition();
 
 private:
     void splitBSP(BSPNode* node, int minSize, QVector<BSPNode*>& leaves);
@@ -42,6 +47,11 @@ private:
     QSet<QPoint> findWallsInDirection(QSet<QPoint> floorPositions, QList<QPoint> directionList);
     bool isPointValid(const QPoint& point) const;
     QSet<QPoint> createCorridor(QPoint first, QPoint second);
+    QVector<TrapInfo> generateTraps(const QSet<QPoint>& floorPositions, qreal spawnProbability);
+    QVector<DecorInfo> generateDecors(const QSet<QPoint>& floorPositions, qreal spawnProbability);
+
+    TrapType getRandomTrapType();
+    DecorType getRandomDecorType();
 
 private:
     QPoint m_startPosition;
@@ -51,17 +61,21 @@ private:
     int m_minDungeonSize;
     int m_maxDungeonSize;
     int m_offset;
+    int m_iterations;
+    int m_walkLength;
     bool m_randomWalkRooms;
+    bool m_startRandomlyEachIteration;
 
     QVector<QVector<int>> m_tileData;
     QVector<QVector<int>> m_collisionData;
     QVector<QVector<int>> m_itemData;
 
-    QPoint m_playerStartPosition;
+    QVector<TrapInfo> m_trapData;
+    QVector<DecorInfo> m_decorData;
+    QVector<QPoint> m_treasureData;
 
+    QPoint m_playerStartPosition;
     QPoint m_bossPosition;
-    QPoint m_shopPosition;
-    QPoint m_treasurePosition;
 };
 
 #endif // DUNGEONPROCEDURALGENERATOR_H

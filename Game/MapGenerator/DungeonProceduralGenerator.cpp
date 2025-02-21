@@ -13,12 +13,12 @@ DungeonProceduralGenerator::DungeonProceduralGenerator() :
     m_minDungeonSize(100),
     m_maxDungeonSize(100),
     m_offset(2),
+    m_iterations(50),
+    m_walkLength(50),
     m_randomWalkRooms(true),
+    m_startRandomlyEachIteration(false),
     m_playerStartPosition(QPoint(0, 0)),
-    m_bossPosition(QPoint(0, 0)),
-    m_shopPosition(QPoint(0, 0)),
-    m_treasurePosition(QPoint(0, 0)) {
-
+    m_bossPosition(QPoint(0, 0)) {
 }
 
 const QVector<QVector<int>>& DungeonProceduralGenerator::getTileData() {
@@ -29,6 +29,10 @@ const QVector<QVector<int>>& DungeonProceduralGenerator::getCollisionData() {
     return m_collisionData;
 }
 
+const QVector<QPoint>& DungeonProceduralGenerator::getTreasureData() {
+    return m_treasureData;
+}
+
 const QPoint& DungeonProceduralGenerator::getStartPosition() {
     return m_playerStartPosition;
 }
@@ -37,12 +41,12 @@ const QPoint& DungeonProceduralGenerator::getBossPosition() {
     return m_bossPosition;
 }
 
-const QPoint& DungeonProceduralGenerator::getShopPosition() {
-    return m_shopPosition;
+const QVector<TrapInfo>& DungeonProceduralGenerator::getTrapData() {
+    return m_trapData;
 }
 
-const QPoint& DungeonProceduralGenerator::getTreasurePosition() {
-    return m_treasurePosition;
+const QVector<DecorInfo>& DungeonProceduralGenerator::getDecorData() {
+    return m_decorData;
 }
 
 void DungeonProceduralGenerator::generateDungeon() {
@@ -93,6 +97,9 @@ void DungeonProceduralGenerator::generateDungeon() {
             qWarning() << "Floor position out of bounds:" << pos;
         }
     }
+
+    m_trapData = generateTraps(floorPositions, 0.05);
+    m_decorData = generateDecors(floorPositions, 0.05);
 
     QPair<QPair<QList<QPoint>, QList<QString>>, QPair<QList<QPoint>, QList<QString>>> wallInfos = generateWalls(floorPositions);
 
@@ -194,18 +201,69 @@ void DungeonProceduralGenerator::generateDungeon() {
         m_playerStartPosition = rooms.first().center();
         m_bossPosition = rooms.last().center();
 
-        if (rooms.size() > 2) {
-            m_shopPosition = rooms[QRandomGenerator::global()->bounded(1, rooms.size() - 1)].center();
-            m_treasurePosition = rooms[QRandomGenerator::global()->bounded(1, rooms.size() - 1)].center();
-        } else {
-            qWarning() << "Not enough rooms for shop and treasure";
+        QVector<QPoint> temp;
+
+        for(int i = 0; i < 3; i++) {
+            QPoint roomPosition = rooms[QRandomGenerator::global()->bounded(1, rooms.size() - 1)].center();
+            if (!temp.contains(roomPosition)) {
+                m_treasureData.append(roomPosition);
+                temp.append(roomPosition);
+            }
         }
     } else {
         qWarning() << "No rooms generated, aborting";
         return;
     }
 
+    qDebug() << m_treasureData;
+
     delete root;
+}
+
+QVector<TrapInfo> DungeonProceduralGenerator::generateTraps(const QSet<QPoint>& floorPositions, qreal spawnProbability) {
+   QVector<TrapInfo> trapPositions;
+
+    if (spawnProbability <= 0.0 || spawnProbability > 1.0) {
+        return trapPositions;
+    }
+
+    for (const QPoint& pos : floorPositions) {
+        if (QRandomGenerator::global()->generateDouble() < spawnProbability) {
+            TrapType type = getRandomTrapType();
+            trapPositions.append({pos.x(), pos.y(), type});
+        }
+    }
+
+    return trapPositions;
+}
+
+QVector<DecorInfo> DungeonProceduralGenerator::generateDecors(const QSet<QPoint>& floorPositions, qreal spawnProbability) {
+    QVector<DecorInfo> decorPositions;
+
+    if (spawnProbability <= 0.0 || spawnProbability > 1.0) {
+        return decorPositions;
+    }
+
+    for (const QPoint& pos : floorPositions) {
+        if (QRandomGenerator::global()->generateDouble() < spawnProbability) {
+            DecorType type = getRandomDecorType();
+            decorPositions.append({pos.x(), pos.y(), type});
+        }
+    }
+
+    return decorPositions;
+}
+
+TrapType DungeonProceduralGenerator::getRandomTrapType() {
+    int trapCount = TrapType::TRAP_COUNT;
+    int randomIndex = QRandomGenerator::global()->bounded(trapCount);
+    return static_cast<TrapType>(randomIndex);
+}
+
+DecorType DungeonProceduralGenerator::getRandomDecorType() {
+    int decorCount = DecorType::DECOR_COUNT;
+    int randomIndex = QRandomGenerator::global()->bounded(decorCount);
+    return static_cast<DecorType>(randomIndex);
 }
 
 void DungeonProceduralGenerator::splitBSP(BSPNode* node, int minSize, QVector<BSPNode*>& leaves) {
@@ -268,7 +326,6 @@ void DungeonProceduralGenerator::splitBSP(BSPNode* node, int minSize, QVector<BS
 
 QSet<QPoint> DungeonProceduralGenerator::createRoomsRandomly(QVector<QRect> rooms) {
     QSet<QPoint> floor;
-    const int m_offset = 2;
 
     for (int i = 0; i < rooms.count(); i++) {
         QRect roomBounds = rooms[i];
@@ -481,9 +538,6 @@ QSet<QPoint> DungeonProceduralGenerator::findWallsInDirection(QSet<QPoint> floor
 QSet<QPoint> DungeonProceduralGenerator::runRandomWalk(QPoint position) {
     QPoint currentPosition = position;
     QSet<QPoint> floorPositions;
-    const int m_iterations = 50;
-    const int m_walkLength = 50;
-    const bool m_startRandomlyEachIteration = false;
 
     for (int i = 0; i < m_iterations; i++) {
         QSet<QPoint> path = ProceduralGenerationAlgorithms::simpleRandomWalk(currentPosition, m_walkLength);

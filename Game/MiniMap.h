@@ -12,19 +12,17 @@ public:
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
-    void loadMap(const QVector<QVector<int>> &collisionData, QPoint bossPosition, QPoint shopPosition, QPoint treasurePosition);
+    void loadMap(const QVector<QVector<int>> &collisionData, QVector<QPoint> treasureData, QPoint bossPosition);
     void updateMiniMap(QPoint playerPosition);
 
     int getMiniMapSize() { return m_miniMapSize; }
 
 private:
     QVector<QVector<int>> m_collisionData;
+    QVector<QPoint> m_treasureData;
 
     QPoint m_playerPos;
-
     QPoint m_bossPosition;
-    QPoint m_shopPosition;
-    QPoint m_treasurePosition;
 
     qreal m_offset;
 
