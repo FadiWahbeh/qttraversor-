@@ -35,7 +35,9 @@ public:
                    const QPoint& bossPosition,
                    const QPoint& playerStart);
 
-    bool canMoveTo(int x, int y);
+    void unloadLevel();
+
+    QPair<bool, bool> canMoveTo(QPointF position);
 
     bool isKey(const QPoint& position);
     bool isDoor(const QPoint& position);

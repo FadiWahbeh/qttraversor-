@@ -125,6 +125,8 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.view->resize(this->size());
     sceneData.view->show();
+
+    show();
 }
 
 void Widget::setResolution(bool fullscreen, const QString &resolution) {

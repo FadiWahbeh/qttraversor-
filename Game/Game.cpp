@@ -9,31 +9,31 @@
 
 #include <QDebug>
 
-Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false), m_playerKeyCount(0), m_keyCount(0), m_lives(3) {
+Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false), m_playerKeyCount(0), m_keyCount(0), m_lives(3), m_deltaTime(0) {
     const int numCharacters = 4;
 
     playerSprites.resize(numCharacters);
 
     for (int i = 0; i < numCharacters; ++i) {
-        playerSprites[i][UP] = {
+        playerSprites[i][Direction::UP] = {
             QPixmap(QString(":/textures/players/player_%1_up_0.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_up_1.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_up_2.png").arg(i))
         };
 
-        playerSprites[i][DOWN] = {
+        playerSprites[i][Direction::DOWN] = {
             QPixmap(QString(":/textures/players/player_%1_down_0.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_down_1.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_down_2.png").arg(i))
         };
 
-        playerSprites[i][RIGHT] = {
+        playerSprites[i][Direction::RIGHT] = {
             QPixmap(QString(":/textures/players/player_%1_right_0.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_right_1.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_right_2.png").arg(i))
         };
 
-        playerSprites[i][LEFT] = {
+        playerSprites[i][Direction::LEFT] = {
             QPixmap(QString(":/textures/players/player_%1_left_0.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_left_1.png").arg(i)),
             QPixmap(QString(":/textures/players/player_%1_left_2.png").arg(i))
@@ -282,22 +282,21 @@ Game::Game() : m_currentMap(nullptr), m_playerName(""), m_pauseMenu(false), m_pl
         }
     };
 
-    m_maps.insert("Map 1", { ":/levels/level1.txt",  setTextures_1, collectable_textures, trap_textures, decor_textures, false});
-    m_maps.insert("Map 2", { ":/levels/level2.txt",  setTextures_2, collectable_textures, trap_textures, decor_textures, false});
-    m_maps.insert("Procedural", { "",  rogue_like_textures, collectable_textures, trap_textures, decor_textures, true});
+    m_maps.insert("Map 1", { ":/levels/level1.txt", setTextures_1, collectable_textures, trap_textures, decor_textures, false});
+    m_maps.insert("Map 2", { ":/levels/level2.txt", setTextures_2, collectable_textures, trap_textures, decor_textures, false});
+    m_maps.insert("Procedural", { "", rogue_like_textures, collectable_textures, trap_textures, decor_textures, true});
 
     m_miniMap = new MiniMap();
 
+    Widget::sceneData.scene->addItem(m_miniMap);
+
     connect(&m_updateTimer, &QTimer::timeout, this, &Game::update);
-    m_updateTimer.start(32);
+    m_updateTimer.start(16);
 
     connect(&m_updateMapTimer, &QTimer::timeout, this, &Game::updateMap);
     m_updateMapTimer.start(1000);
 
-    m_moveCooldownTimer.setSingleShot(true);
-    connect(&m_moveCooldownTimer, &QTimer::timeout, this, [this]() {
-        m_canMove = true;
-    });
+    m_timer.start();
 }
 
 Game::~Game() {
@@ -310,20 +309,24 @@ void Game::closePauseMenu() {
 }
 
 void Game::update() {
+    qint64 elapsed = m_timer.elapsed();
+    m_deltaTime = elapsed / 1000.0f;
+    m_timer.restart();
+
     if (InputManager::instance().isKeyPressed(Qt::Key_Escape)) {
         m_pauseMenu = true;
         Widget::sceneData.menuManager->switchMenu("PauseMenu");
     }
 
-    if (m_currentMap && !m_pauseMenu && m_canMove) {
+    if (m_currentMap && !m_pauseMenu) {
         m_currentMap->update();
 
         if (m_currentPlayer) {
-            int x = 0;
-            int y = 0;
+            int moveX = 0;
+            int moveY = 0;
 
             if (m_currentMap->isDammageTaken(m_currentPlayer->getPosition().toPoint())) {
-                //hud->loseLife();
+                m_miniMap->loseLife();
                 m_lives--;
 
                 if (m_lives <= 0) {
@@ -336,24 +339,43 @@ void Game::update() {
                 centerCameraOnPlayer();
             }
 
-            if (InputManager::instance().isKeyPressed(Qt::Key_Z)) y = -1;
-            if (InputManager::instance().isKeyPressed(Qt::Key_Q)) x = -1;
-            if (InputManager::instance().isKeyPressed(Qt::Key_S)) y = 1;
-            if (InputManager::instance().isKeyPressed(Qt::Key_D)) x = 1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_Z)) moveY = -1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_Q)) moveX = -1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_S)) moveY = 1;
+            if (InputManager::instance().isKeyPressed(Qt::Key_D)) moveX = 1;
 
-            if (x != 0 || y != 0) {
-                int newX = m_currentPlayer->getPosition().x() + x;
-                int newY = m_currentPlayer->getPosition().y() + y;
-                if (m_currentMap->canMoveTo(newX, newY)) {
-                    QPoint pos(newX, newY);
-                    m_currentPlayer->setPosition(pos);
+            if (moveX != 0 || moveY != 0) {
+                QPointF direction(moveX, moveY);
+                double magnitude = std::sqrt(direction.x() * direction.x() + direction.y() * direction.y());
+
+                if (magnitude > 0) {
+                    direction /= magnitude;
+                } else {
+                    direction = QPointF(0, 0);
+                }
+
+                QPointF newPos = m_currentPlayer->getPosition();
+                QPointF deltaMove = direction * 10.0 * m_deltaTime;
+
+                QPair<bool, bool> moved = m_currentMap->canMoveTo(newPos + deltaMove);
+
+                if (moved.first && moved.second) {
+                    newPos += deltaMove;
+                } else if (moved.first) {
+                    newPos.setX(newPos.x() + deltaMove.x());
+                } else if (moved.second) {
+                    newPos.setY(newPos.y() + deltaMove.y());
+                }
+
+                if (moved.first || moved.second) {
+                    m_currentPlayer->setPosition(newPos);
                     Widget::sceneData.soundManager->playSound("walking");
                     centerCameraOnPlayer();
 
-                    pickKey(pos);
+                    pickKey(m_currentPlayer->getPosition().toPoint());
 
                     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
-                        PickKeyPacket pickKeyPacket(pos);
+                        PickKeyPacket pickKeyPacket(m_currentPlayer->getPosition().toPoint());
                         if (Widget::sceneData.networkManager->getRole() == NetworkManager::Server) {
                             Widget::sceneData.networkManager->sendToAll(pickKeyPacket);
                         } else if (Widget::sceneData.networkManager->getRole() == NetworkManager::Client) {
@@ -361,7 +383,7 @@ void Game::update() {
                         }
                     }
 
-                    if (m_currentMap->isDoor(pos)) {
+                    if (m_currentMap->isDoor(m_currentPlayer->getPosition().toPoint())) {
                         if (m_playerKeyCount == m_keyCount) {
                             unloadMap();
                             Widget::sceneData.soundManager->playSound("winning");
@@ -372,11 +394,8 @@ void Game::update() {
                     Widget::sceneData.menuManager->resizeMenus();
 
                     if (m_miniMap) {
-                        m_miniMap->updateMiniMap(pos);
+                        m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
                     }
-
-                    m_canMove = false;
-                    m_moveCooldownTimer.start(160); //180
 
                     if (Widget::sceneData.networkManager->getState() == NetworkManager::InGame) {
                         PlayerPosPacket playerPosPacket(m_playerName, m_currentPlayer->getPosition());
@@ -397,7 +416,7 @@ void Game::pickKey(const QPoint& position) {
         m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
         m_playerKeyCount++;
         Widget::sceneData.soundManager->playSound("collect");
-        //hud->collectKey();
+        m_miniMap->collectKey();
     }
 }
 
@@ -416,8 +435,11 @@ void Game::setPlayers(const QVector<QString>& names) {
         if (names[i] == m_playerName) {
             m_currentPlayer = m_players[names[i]];
             centerCameraOnPlayer();
+            m_miniMap->updateMiniMap(m_currentMap->getPlayerStartPosition());
         }
     }
+
+    Widget::sceneData.menuManager->resizeMenus();
 }
 
 void Game::setPlayerName(const QString& playerName) {
@@ -444,19 +466,10 @@ void Game::loadMap(const QString& name) {
 
     m_keyCount = m_currentMap->getTreasureData().size();
 
-    //hud = new HUD(m_lives, m_keyCount);
-
     Widget::sceneData.scene->addItem(m_currentMap);
-    //Widget::sceneData.scene->addItem(hud);
 
-    if (m_miniMap) {
-        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
-        Widget::sceneData.scene->addItem(m_miniMap);
-
-        if (m_currentPlayer) {
-            m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
-        }
-    }
+    m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
+    m_miniMap->loadHUD(m_lives, m_keyCount);
 
     Widget::sceneData.scene->setSceneRect(m_currentMap->boundingRect());
 }
@@ -475,19 +488,10 @@ void Game::loadMap (const QString& name,
 
     m_keyCount = m_currentMap->getTreasureData().size();
 
-    //hud = new HUD(m_lives, m_keyCount);
-
     Widget::sceneData.scene->addItem(m_currentMap);
-    //Widget::sceneData.scene->addItem(hud);
 
-    if (m_miniMap) {
-        m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
-        Widget::sceneData.scene->addItem(m_miniMap);
-
-        if (m_currentPlayer) {
-            m_miniMap->updateMiniMap(m_currentPlayer->getPosition().toPoint());
-        }
-    }
+    m_miniMap->loadMap(m_currentMap->getCollisionData(), m_currentMap->getTreasureData(), m_currentMap->getBossPosition());
+    m_miniMap->loadHUD(m_lives, m_keyCount);
 
     Widget::sceneData.scene->setSceneRect(QRect(0, 0, m_currentMap->boundingRect().x(), m_currentMap->boundingRect().y()));
 }
@@ -503,10 +507,11 @@ void Game::removePlayer(const QString& name) {
 void Game::unloadMap() {
     if (m_currentMap) {
         Widget::sceneData.scene->removeItem(m_currentMap);
+        m_currentMap->unloadLevel();
     }
-    if (m_miniMap) {
-        Widget::sceneData.scene->removeItem(m_miniMap);
-    }
+
+    m_miniMap->unloadMap();
+    m_miniMap->unloadHUD();
 
     for (const QString& name : m_players.keys()) {
         Widget::sceneData.scene->removeItem(m_players[name]);

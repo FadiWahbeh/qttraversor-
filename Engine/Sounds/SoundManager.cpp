@@ -5,9 +5,9 @@
 #include <QFile>
 
 SoundManager::SoundManager(QObject *parent) : QObject(parent), backgroundMusic(new QSoundEffect(this)) {
-    categoryVolumes[Music] = 0.5;
-    categoryVolumes[Effect] = 0.5;
-    categoryVolumes[Game] = 0.5;
+    categoryVolumes[Music] = 0.1;
+    categoryVolumes[Effect] = 0.1;
+    categoryVolumes[Game] = 0.1;
 }
 
 void SoundManager::addSound(const QString &id, const QString &resourcePath, SoundCategory category) {

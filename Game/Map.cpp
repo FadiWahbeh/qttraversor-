@@ -7,9 +7,9 @@
 #include <QTimer>
 #include <QPainter>
 
-#include "widget.h"
-
 #include "MapGenerator/DungeonProceduralGenerator.h"
+
+#define NEGATIVE QPoint(-1, -1)
 
 Map::Map(const MapInfo &infos, QGraphicsItem *parent) :
     QGraphicsItem(parent),
@@ -19,12 +19,12 @@ Map::Map(const MapInfo &infos, QGraphicsItem *parent) :
     m_treasureData({{}}),
     connectedRooms({}),
     m_mapInfos(infos),
-    m_playerStartPosition(QPoint(0, 0)),
+    m_playerStartPosition(QPoint(-1, -1)),
     m_rows(0),
     m_cols(0),
     m_cellWidth(64),
     m_cellHeight(64),
-    m_bossPosition(QPoint(0, 0)),
+    m_bossPosition(QPoint(-1, -1)),
     animCount(0) {
 }
 
@@ -95,7 +95,9 @@ void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
         painter->drawPixmap(int(pos.x() * m_cellWidth), int(pos.y() * m_cellHeight), m_cellWidth, m_cellHeight, m_mapInfos.collectable[0]);
     }
 
-    painter->drawPixmap(int(m_bossPosition.x() * m_cellWidth), int(m_bossPosition.y() * m_cellHeight), m_cellWidth, m_cellHeight, m_mapInfos.collectable[1]);
+    if (m_bossPosition != NEGATIVE) {
+        painter->drawPixmap(int(m_bossPosition.x() * m_cellWidth), int(m_bossPosition.y() * m_cellHeight), m_cellWidth, m_cellHeight, m_mapInfos.collectable[1]);
+    }
 }
 
 void Map::updateMap() {
@@ -243,12 +245,52 @@ void Map::loadLevel(const QVector<QVector<int>>& tileData,
     m_playerStartPosition = playerStart;
 }
 
-bool Map::canMoveTo(int x, int y) {
-    if (y < 0 || y >= m_rows || x < 0 || x >= m_cols) {
-        return false;
+void Map::unloadLevel() {
+    m_tileData.clear();
+    m_collisionData.clear();
+    m_trapData.clear();
+    m_decorData.clear();
+    m_treasureData.clear();
+
+    m_rows = 0;
+    m_cols = 0;
+
+    m_bossPosition = QPoint(-1, -1);
+
+    m_playerStartPosition = QPoint(-1, -1);
+}
+
+QPair<bool, bool> Map::canMoveTo(QPointF position) {
+    float playerLeft = position.x() * m_cellWidth + 5;
+    float playerRight = position.x() * m_cellWidth + m_cellWidth - 5;
+    float playerTop = position.y() * m_cellHeight + 5;
+    float playerBottom = position.y() * m_cellHeight + m_cellHeight - 5;
+
+    bool canMoveHorizontally = true;
+    bool canMoveVertically = true;
+
+    for (int y = 0; y < m_rows; ++y) {
+        for (int x = 0; x < m_cols; ++x) {
+            if (m_collisionData[y][x] == 1) {
+                float tileLeft = x * m_cellWidth;
+                float tileRight = tileLeft + m_cellWidth;
+                float tileTop = y * m_cellHeight;
+                float tileBottom = tileTop + m_cellHeight;
+
+                if (playerRight > tileLeft && playerLeft < tileRight &&
+                    playerBottom > tileTop && playerTop < tileBottom) {
+                    canMoveHorizontally = false;
+                }
+
+                if (playerBottom > tileTop && playerTop < tileBottom &&
+                    playerRight > tileLeft && playerLeft < tileRight) {
+                    canMoveVertically = false;
+                }
+            }
+        }
     }
 
-    return m_collisionData[y][x] == 0;
+    return QPair<bool, bool>(canMoveHorizontally, canMoveVertically);
 }
 
 bool Map::isKey(const QPoint& position) {

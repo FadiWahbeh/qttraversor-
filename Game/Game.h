@@ -6,6 +6,7 @@
 #include <QSet>
 #include <QTimer>
 #include <QObject>
+#include <QElapsedTimer>
 
 #include "Map.h"
 #include "Player.h"
@@ -34,7 +35,6 @@ public:
     const QString& getPlayerName() { return m_playerName; }
 
     void setPlayers(const QVector<QString>& names);
-
     void setPlayerPos(const QString& playerName, QPointF position);
 
     void update();
@@ -53,27 +53,28 @@ private:
     void centerCameraOnPlayer();
 
     QMap<QString, MapInfo> m_maps;
-    Map* m_currentMap;
 
-    //HUD* hud;
+    Map* m_currentMap;
+    MiniMap* m_miniMap;
+    HUD* m_hud;
 
     QString m_playerName;
+
     Player* m_currentPlayer;
     QMap<QString, Player*> m_players;
 
-    MiniMap *m_miniMap;
-
     bool m_pauseMenu;
-    bool m_canMove = true;
 
     int m_playerKeyCount;
     int m_keyCount;
-
     int m_lives;
 
+    float m_deltaTime;
+
     QTimer m_updateTimer;
-    QTimer m_moveCooldownTimer;
     QTimer m_updateMapTimer;
+
+    QElapsedTimer m_timer;
 
     QVector<QMap<Direction, QVector<QPixmap>>> playerSprites;
 };

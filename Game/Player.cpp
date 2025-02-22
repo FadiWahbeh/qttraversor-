@@ -3,7 +3,13 @@
 #include <QPainter>
 #include <QDebug>
 
-Player::Player(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent) : QGraphicsRectItem(0, 0, width, height, parent), deltaX(width), deltaY(height), direction(DOWN), animeFrame(0) {
+Player::Player(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent) :
+    QGraphicsRectItem(0, 0, width, height, parent),
+    m_width(width),
+    m_height(height),
+    direction(DOWN),
+    m_speed(100.0),
+    animeFrame(0) {
     setX(x * width);
     setY(y * height);
 }
@@ -76,9 +82,9 @@ void Player::setPosition(QPointF position) {
         direction = UP;
     }
 
-    setPos(QPointF(position.x() * deltaX, position.y() * deltaY));
+    setPos(QPointF(position.x() * m_width, position.y() * m_height));
 }
 
 QPointF Player::getPosition() {
-    return QPointF(x() / deltaX, y() / deltaY);
+    return QPointF(x() / m_width, y() / m_height);
 }

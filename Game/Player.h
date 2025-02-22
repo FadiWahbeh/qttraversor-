@@ -12,6 +12,7 @@
 #include <QSet>
 #include <QMap>
 #include <QVector>
+#include <QPointF>
 
 enum Direction {
     UP,
@@ -26,22 +27,24 @@ class Player : public QObject, public QGraphicsRectItem {
 public:
     explicit Player(qreal x, qreal y, qreal width, qreal height, QGraphicsItem *parent = nullptr);
 
-    void setPosition(QPointF position);
     QPointF getPosition();
 
-    qreal getDeltaX() { return deltaX; }
-    qreal getDeltaY() { return deltaY; }
-
     void setPlayerTextures(const QMap<Direction, QVector<QPixmap>>& textures);
+    void setPosition(QPointF position);
+
+    qreal getWidth() { return m_width; }
+    qreal getHeight() { return m_height; }
 
 protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
-    qreal deltaX;
-    qreal deltaY;
+    qreal m_width;
+    qreal m_height;
 
     Direction direction;
+
+    float m_speed;
 
     qreal animeFrame;
     QMap<Direction, QVector<QPixmap>> sprites;

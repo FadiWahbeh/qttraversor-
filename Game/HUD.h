@@ -6,10 +6,15 @@
 
 class HUD : public QGraphicsItem {
 public:
-    HUD(int lives, int totalKeys, QGraphicsItem* parent = nullptr);
+    HUD(QGraphicsItem* parent = nullptr);
+
+    void load(int lives, int totalKeys);
+    void unload();
 
     void loseLife();
     void collectKey();
+
+    void updateHUD();
 
     QRectF boundingRect() const override;
 
