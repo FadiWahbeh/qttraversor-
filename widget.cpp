@@ -4,6 +4,7 @@
 #include <QTranslator>
 #include <QLocale>
 #include <QFile>
+#include <QObject>
 
 #include "Engine/Inputs/InputManager.h"
 
@@ -46,6 +47,15 @@ Widget::Widget(unsigned int width, unsigned int height, QWidget *parent)
 
     sceneData.width = width;
     sceneData.height = height;
+
+    sceneData.eosManager = new EOSManager();
+    sceneData.eosManager->initialize();
+
+    /*QObject::connect(&sceneData.eosManager, &EOSManager::sessionCreated, [](bool success) {
+        qDebug() << "Session creation status:" << success;
+    });*/
+
+    sceneData.eosManager->createSession("MyGameSession");
 
     sceneData.scene = new QGraphicsScene(this);
     sceneData.scene->setSceneRect(0, 0, sceneData.width, sceneData.height);

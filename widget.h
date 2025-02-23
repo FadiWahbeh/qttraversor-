@@ -18,6 +18,7 @@
 #include "Engine/Menus/MenuManager.h"
 #include "Engine/Sounds/SoundManager.h"
 #include "Engine/Network/NetworkManager.h"
+#include "Engine/EOS/EOSManager.h"
 
 #include "Game/Game.h"
 
@@ -52,6 +53,8 @@ public:
         Game *game;
 
         QString language;
+
+        EOSManager* eosManager;
     };
     static SceneData sceneData;
 

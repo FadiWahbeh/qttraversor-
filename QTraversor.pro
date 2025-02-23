@@ -63,8 +63,6 @@ HEADERS += \
     Engine/Menus/SplashScreen.h \
     Engine/Network/NetworkManager.h \
     Engine/Network/Packet.h \
-    Engine/Network/Packets/MapDataReceivedPacket.h \
-    Engine/Network/Packets/MapInfosPacket.h \
     Engine/Network/Packets/PickKeyPacket.h \
     Engine/Network/Packets/PlayerDisconnectedPacket.h \
     Engine/Network/Packets/PlayerNamePacket.h \
@@ -114,10 +112,13 @@ HEADERS += \
     Game/Menus/WaitingMenu.h \
     Game/MiniMap.h \
     Game/Menus/TutoMenu.h \
-    Game/Menus/test.h \
     Game/Player.h \
     Game/Trap.h \
     widget.h
+
+INCLUDEPATH += C:/EOS_SDK/EOS/Include
+
+LIBS += C:/EOS_SDK/EOS/Lib/EOSSDK-Win64-Shipping.lib
 
 FORMS += \
     widget.ui
