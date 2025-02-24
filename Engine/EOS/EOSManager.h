@@ -3,10 +3,10 @@
 
 #include <QObject>
 
-#include <eos_sdk.h>
+/*#include <eos_sdk.h>
 #include <eos_logging.h>
 #include <eos_auth.h>
-#include <eos_sessions.h>
+#include <eos_sessions.h>*/
 
 class EOSManager : public QObject {
     Q_OBJECT
@@ -22,16 +22,16 @@ public:
     //void findSession();
 
 signals:
-    void sessionCreated(bool success);
+    //void sessionCreated(bool success);
     //void sessionFound(bool success, const QString& sessionId);
 
 private:
-    EOS_HPlatform platformHandle = nullptr;
-    EOS_HAuth authHandle = nullptr;
-    EOS_HSessions sessionHandle = nullptr;
+    //EOS_HPlatform platformHandle = nullptr;
+    //EOS_HAuth authHandle = nullptr;
+    //EOS_HSessions sessionHandle = nullptr;
     //EOS_HMatchmaking matchmakingHandle = nullptr;
 
-    static void onCreateSessionCallback(const EOS_Sessions_UpdateSessionCallbackInfo* Data);
+    //static void onCreateSessionCallback(const EOS_Sessions_UpdateSessionCallbackInfo* Data);
     //static void onFindSessionCallback(const EOS_Matchmaking_FindSessionsCallbackInfo* Data);
 };
 

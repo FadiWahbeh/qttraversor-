@@ -35,7 +35,7 @@ EOSManager::~EOSManager()
 
 bool EOSManager::initialize()
 {
-    EOS_InitializeOptions options = {};
+    /*EOS_InitializeOptions options = {};
     options.ApiVersion = EOS_INITIALIZE_API_LATEST;
     options.ProductName = "MyGame";
     options.ProductVersion = "1.0";
@@ -63,22 +63,22 @@ bool EOSManager::initialize()
     sessionHandle = EOS_Platform_GetSessionsInterface(platformHandle);
     //matchmakingHandle = EOS_Platform_GetMatchmakingInterface(platformHandle);
 
-    qDebug() << "EOS initialized successfully!";
+    qDebug() << "EOS initialized successfully!";*/
     return true;
 }
 
 void EOSManager::shutdown()
 {
-    if (platformHandle) {
+    /*if (platformHandle) {
         EOS_Platform_Release(platformHandle);
         platformHandle = nullptr;
     }
-    EOS_Shutdown();
+    EOS_Shutdown();*/
 }
 
 void EOSManager::createSession(const QString& sessionName)
 {
-    EOS_Sessions_CreateSessionModificationOptions options = {};
+    /*EOS_Sessions_CreateSessionModificationOptions options = {};
     options.ApiVersion = EOS_SESSIONS_CREATESESSIONMODIFICATION_API_LATEST;
     options.SessionName = sessionName.toUtf8().constData();
     options.MaxPlayers = 4;
@@ -96,10 +96,10 @@ void EOSManager::createSession(const QString& sessionName)
     updateOptions.ApiVersion = EOS_SESSIONS_UPDATESESSION_API_LATEST;
     updateOptions.SessionModificationHandle = sessionMod;
 
-    EOS_Sessions_UpdateSession(sessionHandle, &updateOptions, this, &EOSManager::onCreateSessionCallback);
+    EOS_Sessions_UpdateSession(sessionHandle, &updateOptions, this, &EOSManager::onCreateSessionCallback);*/
 }
 
-void EOSManager::onCreateSessionCallback(const EOS_Sessions_UpdateSessionCallbackInfo* Data)
+/*void EOSManager::onCreateSessionCallback(const EOS_Sessions_UpdateSessionCallbackInfo* Data)
 {
     if (Data->ResultCode == EOS_EResult::EOS_Success) {
         qDebug() << "Session created successfully!";
@@ -109,7 +109,7 @@ void EOSManager::onCreateSessionCallback(const EOS_Sessions_UpdateSessionCallbac
         qWarning() << "Failed to create session!";
         emit static_cast<EOSManager*>(Data->ClientData)->sessionCreated(false);
     }
-}
+}*/
 
 /*void EOSManager::findSession()
 {

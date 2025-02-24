@@ -116,9 +116,9 @@ HEADERS += \
     Game/Trap.h \
     widget.h
 
-INCLUDEPATH += C:/EOS_SDK/EOS/Include
+#INCLUDEPATH += C:/EOS_SDK/EOS/Include
 
-LIBS += C:/EOS_SDK/EOS/Lib/EOSSDK-Win64-Shipping.lib
+#LIBS += C:/EOS_SDK/EOS/Lib/EOSSDK-Win64-Shipping.lib
 
 FORMS += \
     widget.ui
